@@ -29,7 +29,7 @@ from templates import get_elder_suggestion, get_family_card, normalize_language
 from tts import synthesize_speech
 
 app = FastAPI(
-    title="Voice Health Check-In API",
+    title="feattle-in API",
     version="0.3.0",
     description=(
         "Voice-first health check-in API covering fever, respiratory, "

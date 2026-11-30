@@ -3,23 +3,70 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Voice Health Check-In | Family Care Helper</title>
+  <title>feattle-in | Voice Self-Health Companion</title>
   <style>
     :root {
-      --target-size: 36px;
-      --bg-page: #f2f5f3;
-      --bg-card: #ffffff;
-      --text-main: #1b2420;
-      --text-muted: #4b5b53;
-      --calm-primary: #146c5c;
-      --calm-primary-hover: #0e5447;
-      --calm-listening: #1565c0;
-      --calm-surface: #eef6f3;
-      --calm-border: #c5ded6;
-      --focus-ring: #0d47a1;
-      --whatsapp-header: #075e54;
-      --whatsapp-bg: #efeae2;
-      --whatsapp-bubble: #ffffff;
+      color-scheme: light dark;
+      --target-size: 40px;
+
+      /* Calm Botanical Care Palette — zero alarming red/yellow/green traffic lights */
+      --bg-page: #f3f7f5;
+      --bg-surface: #ffffff;
+      --bg-subtle: #edf4f1;
+      --bg-code: #f4f7f6;
+      --bg-whatsapp: #eae6df;
+
+      --text-main: #15221d;
+      --text-muted: #455950;
+      --text-on-accent: #ffffff;
+
+      --accent: #0f6b58;
+      --accent-hover: #0a5344;
+      --accent-soft: #e0f1ec;
+      --accent-border: #9ec8bc;
+      --listening: #16599c;
+      --listening-ring: rgba(22, 89, 156, 0.28);
+
+      --wa-bar: #0c5f4f;
+      --care-tag-bg: #e7f0ec;
+      --care-tag-text: #114c3f;
+      --care-tag-border: #b8d3c9;
+
+      --border-hairline: #d4e2db;
+      --focus-ring: #0c4a8a;
+      --shadow-card: 0 6px 24px rgba(15, 42, 34, 0.06);
+      --radius-lg: 1.25rem;
+      --radius-md: 0.85rem;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-page: #101815;
+        --bg-surface: #17221e;
+        --bg-subtle: #1d2c26;
+        --bg-code: #141d1a;
+        --bg-whatsapp: #141c19;
+
+        --text-main: #edf4f0;
+        --text-muted: #abc0b5;
+        --text-on-accent: #ffffff;
+
+        --accent: #1e8770;
+        --accent-hover: #249e83;
+        --accent-soft: #1a352d;
+        --accent-border: #2e6656;
+        --listening: #2b75bd;
+        --listening-ring: rgba(43, 117, 189, 0.35);
+
+        --wa-bar: #134e43;
+        --care-tag-bg: #20372f;
+        --care-tag-text: #c2e8dc;
+        --care-tag-border: #335c4e;
+
+        --border-hairline: #283a33;
+        --focus-ring: #7ab8ff;
+        --shadow-card: 0 8px 28px rgba(0, 0, 0, 0.32);
+      }
     }
 
     @media (pointer: coarse) {
@@ -39,37 +86,49 @@
       background: var(--bg-page);
       color: var(--text-main);
       min-block-size: 100vh;
-      line-height: 1.5;
+      line-height: 1.55;
       overflow-wrap: break-word;
-      padding: 1rem;
+      padding: clamp(0.85rem, 3vw, 1.5rem);
     }
 
     header, main, footer {
       inline-size: 100%;
-      max-inline-size: 32rem;
+      max-inline-size: 34rem;
       margin-inline: auto;
     }
 
+    /* ── Header ── */
     header {
       text-align: center;
-      margin-block: 0.75rem 1.25rem;
+      margin-block: 0.35rem 1.35rem;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--care-tag-text);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-block-end: 0.65rem;
     }
 
     h1 {
-      font-size: clamp(1.5rem, 4vw, 1.9rem);
-      font-weight: 700;
+      font-size: clamp(1.55rem, 4.2vw, 2rem);
+      font-weight: 750;
+      letter-spacing: -0.015em;
       color: var(--text-main);
       text-wrap: balance;
       margin-block-end: 0.35rem;
     }
 
-    h2, h3 {
-      text-wrap: balance;
-    }
-
-    p, li {
-      text-wrap: pretty;
-    }
+    h2, h3 { text-wrap: balance; }
+    p, li { text-wrap: pretty; }
 
     .subtitle {
       color: var(--text-muted);
@@ -87,145 +146,184 @@
       font-family: inherit;
     }
 
+    .icon-svg {
+      inline-size: 1.1em;
+      block-size: 1.1em;
+      flex-shrink: 0;
+    }
+
+    /* ── Cards ── */
     .card {
-      background: var(--bg-card);
-      border-radius: 1rem;
-      padding: 1.5rem;
-      box-shadow: 0 2px 14px rgba(16, 40, 30, 0.08);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.15rem, 3.5vw, 1.6rem);
+      box-shadow: var(--shadow-card);
       margin-block-end: 1.25rem;
     }
 
-    /* ── 1. Elder Section (Always Calm, Large Touch Targets) ── */
+    /* ── 1. Primary Elder Voice Check-In Card ── */
     .elder-section {
       text-align: center;
-      border: 1px solid #dfe8e3;
     }
 
     .elder-section h2 {
-      font-size: 1.25rem;
-      margin-block-end: 0.75rem;
-      color: #164038;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-block-end: 0.9rem;
     }
 
     .lang-bar {
-      display: flex;
+      display: inline-flex;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-block-end: 1.25rem;
+      gap: 0.4rem;
+      padding: 0.3rem;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      margin-block-end: 1.35rem;
     }
 
     .lang-btn {
-      padding: 0.5rem 1rem;
+      padding: 0.45rem 1.05rem;
       border-radius: 999px;
-      border: 2px solid var(--calm-border);
-      background: #ffffff;
+      border: 1px solid transparent;
+      background: transparent;
       color: var(--text-main);
       font-size: 0.95rem;
       font-weight: 600;
       cursor: pointer;
       touch-action: manipulation;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .lang-btn:hover:not([aria-pressed="true"]) {
+      background: var(--bg-surface);
+      border-color: var(--border-hairline);
     }
 
     .lang-btn[aria-pressed="true"] {
-      background: var(--calm-primary);
-      border-color: var(--calm-primary);
-      color: #ffffff;
+      background: var(--accent);
+      color: var(--text-on-accent);
+      border-color: var(--accent);
+    }
+
+    .mic-wrap {
+      display: flex;
+      justify-content: center;
+      margin-block: 0.25rem 0.9rem;
     }
 
     .mic-btn {
-      inline-size: 148px;
-      block-size: 148px;
+      inline-size: 154px;
+      block-size: 154px;
       border-radius: 50%;
-      border: none;
-      background: var(--calm-primary);
-      color: #ffffff;
-      font-size: 3.4rem;
+      border: 4px solid var(--accent-soft);
+      background: var(--accent);
+      color: var(--text-on-accent);
       cursor: pointer;
-      margin: 0.5rem auto 0.75rem;
       display: inline-flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 0.2rem;
-      box-shadow: 0 8px 20px rgba(20, 108, 92, 0.25);
-      transition: transform 0.2s ease, background-color 0.2s ease;
+      gap: 0.35rem;
+      box-shadow: 0 10px 26px rgba(15, 107, 88, 0.24);
+      transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
       touch-action: manipulation;
     }
 
+    .mic-btn svg {
+      inline-size: 2.75rem;
+      block-size: 2.75rem;
+    }
+
     .mic-btn:hover {
-      background: var(--calm-primary-hover);
+      background: var(--accent-hover);
+      transform: translateY(-1px);
     }
 
     .mic-btn:active {
       transform: scale(0.97);
     }
 
-    .mic-btn .mic-btn-text {
-      font-size: 0.95rem;
+    .mic-btn-text {
+      font-size: 1rem;
       font-weight: 700;
-      letter-spacing: 0.01em;
+      letter-spacing: 0.015em;
     }
 
     .mic-btn.recording {
-      background: var(--calm-listening);
-      box-shadow: 0 0 0 0 rgba(21, 101, 192, 0.35);
-      animation: calm-pulse 1.5s infinite;
+      background: var(--listening);
+      border-color: rgba(255, 255, 255, 0.35);
+      box-shadow: 0 0 0 0 var(--listening-ring);
+      animation: calm-pulse 1.6s infinite;
     }
 
     @keyframes calm-pulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(21, 101, 192, 0.35); }
-      50% { box-shadow: 0 0 0 18px rgba(21, 101, 192, 0); }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .mic-btn.recording {
-        animation: none;
-        outline: 4px solid #90caf9;
-      }
-      .mic-btn { transition: none; }
+      0%, 100% { box-shadow: 0 0 0 0 var(--listening-ring); }
+      50% { box-shadow: 0 0 0 18px rgba(22, 89, 156, 0); }
     }
 
     .mic-hint {
-      color: var(--text-muted);
+      color: var(--text-main);
       font-size: 1.05rem;
       font-weight: 500;
       min-block-size: 1.6em;
+      margin-block-end: 0.35rem;
+    }
+
+    .consent-note {
+      color: var(--text-muted);
+      font-size: 0.85rem;
       margin-block-end: 0.75rem;
     }
 
     .status-banner {
-      margin-block: 0.5rem 0.75rem;
-      padding: 0.65rem 0.9rem;
-      border-radius: 0.65rem;
-      background: #eef4f8;
-      color: #1c3a52;
+      margin-block: 0.65rem 0.85rem;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-main);
       font-size: 0.95rem;
       text-align: center;
     }
 
-    /* ── Calm Suggestion Box (NO colors, NO alarms, NO exclamation marks) ── */
+    /* ── Calm Care Suggestion Box (Elder Output) ── */
     .elder-reply {
-      margin-block: 1rem 1.25rem;
+      margin-block: 1.1rem 0.25rem;
       padding: 1.25rem;
-      border-radius: 0.9rem;
-      background: var(--calm-surface);
-      border: 2px solid var(--calm-border);
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--accent-border);
       text-align: left;
     }
 
+    .elder-reply-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-block-end: 0.6rem;
+    }
+
     .elder-reply h3 {
-      font-size: 1rem;
-      color: #164038;
-      margin-block-end: 0.5rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--care-tag-text);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
     }
 
     .elder-suggestion-text {
       font-size: 1.25rem;
-      line-height: 1.6;
+      line-height: 1.65;
       font-weight: 500;
-      color: #122923;
-      margin-block-end: 0.9rem;
+      color: var(--text-main);
+      margin-block-end: 1rem;
     }
 
     .voice-controls {
@@ -236,196 +334,42 @@
     }
 
     .voice-btn {
-      padding: 0.65rem 1.1rem;
-      border-radius: 0.65rem;
-      border: 2px solid var(--calm-primary);
-      background: #ffffff;
-      color: var(--calm-primary);
-      font-size: 0.95rem;
-      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 1.05rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--accent);
+      background: var(--bg-surface);
+      color: var(--accent);
+      font-size: 0.92rem;
+      font-weight: 700;
       cursor: pointer;
       touch-action: manipulation;
     }
 
     .voice-btn:hover {
-      background: #e1f1ec;
+      background: var(--accent-soft);
     }
 
     .voice-state {
       font-size: 0.85rem;
       color: var(--text-muted);
+      font-weight: 500;
     }
 
-    /* ── Calm Demo Triggers ── */
-    .demo-block {
-      margin-block-start: 1.1rem;
-      padding-block-start: 1rem;
-      border-block-start: 1px solid #e6ece9;
-    }
-
-    .demo-caption {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-block-end: 0.5rem;
-    }
-
-    .demo-buttons {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    .demo-btn {
-      padding: 0.65rem 0.9rem;
-      border-radius: 0.6rem;
-      border: 1.5px solid #cbd6d0;
-      background: #fafcfb;
-      color: var(--text-main);
-      cursor: pointer;
-      font-size: 0.9rem;
-      font-weight: 600;
-      touch-action: manipulation;
-    }
-
-    .demo-btn:hover {
-      border-color: var(--calm-primary);
-      background: #f0f7f4;
-    }
-
-    .issue-tester {
-      margin-block-start: 1rem;
-      padding-block-start: 1rem;
-      border-block-start: 1px solid #e6ece9;
-      text-align: left;
-    }
-
-    .issue-tester label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-block-end: 0.4rem;
-    }
-
-    .issue-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      align-items: center;
-    }
-
-    .issue-select {
-      flex: 1 1 12rem;
-      min-inline-size: 0;
-      padding: 0.6rem 0.65rem;
-      border: 1.5px solid #c9d4ce;
-      border-radius: 0.55rem;
-      font-size: 0.9rem;
-      background: #ffffff;
-      color: var(--text-main);
-    }
-
-    .issue-btn {
-      padding: 0.6rem 0.95rem;
-      border-radius: 0.55rem;
-      border: 1.5px solid var(--calm-primary);
-      background: var(--calm-primary);
-      color: #ffffff;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      touch-action: manipulation;
-    }
-
-    .issue-btn:hover { background: var(--calm-primary-hover); }
-
-    .domains-details {
-      margin-block-start: 1rem;
-      text-align: left;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    .domains-details summary {
-      cursor: pointer;
-      font-weight: 600;
-      color: var(--text-main);
-      padding-block: 0.25rem;
-    }
-
-    .domains-list {
-      margin-block-start: 0.5rem;
-      padding-inline-start: 1.2rem;
-      line-height: 1.5;
-    }
-
-    .domains-list li { margin-block-end: 0.3rem; }
-
-    /* ── 2. Under the Hood (Caregiver / Rule Engine Trace) ── */
-    .debug-section h2 {
-      font-size: 1.15rem;
-      margin-block-end: 0.75rem;
-    }
-
-    .trace-row {
-      margin-block-start: 0.55rem;
-      font-size: 0.92rem;
-    }
-
-    .level-badge {
-      display: inline-block;
-      padding: 0.25rem 0.85rem;
-      border-radius: 999px;
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 0.9rem;
-      vertical-align: middle;
-    }
-
-    .level-GREEN { background: #2e7d32; }
-    .level-YELLOW { background: #f9a825; color: #222222; }
-    .level-RED { background: #c62828; }
-
-    .debug-details {
-      margin-block-start: 0.85rem;
-    }
-
-    .debug-details summary {
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 0.9rem;
-    }
-
-    pre {
-      background: #f6f8f7;
-      padding: 0.8rem;
-      border-radius: 0.5rem;
-      overflow-x: auto;
-      font-size: 0.8rem;
-      margin-block-start: 0.5rem;
-      border: 1px solid #e1e7e4;
-    }
-
-    code {
-      overflow-wrap: anywhere;
-      white-space: pre-wrap;
-    }
-
-    /* ── 3. Family Alert Card (WhatsApp Message Panel Style) ── */
+    /* ── 2. Family Care Card (Clean WhatsApp-ready Summary, NO Traffic Lights) ── */
     .family-card {
       padding: 0;
       overflow: hidden;
-      background: var(--whatsapp-bg);
-      border: 1px solid #d5cfc7;
+      background: var(--bg-whatsapp);
+      border: 1px solid var(--border-hairline);
     }
 
     .wa-header {
-      background: var(--whatsapp-header);
+      background: var(--wa-bar);
       color: #ffffff;
-      padding: 0.85rem 1.2rem;
+      padding: 0.9rem 1.25rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -434,21 +378,25 @@
     }
 
     .wa-title {
-      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.98rem;
       font-weight: 700;
     }
 
     .wa-tag {
       font-size: 0.78rem;
       font-weight: 700;
-      padding: 0.2rem 0.65rem;
+      padding: 0.25rem 0.7rem;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28);
       color: #ffffff;
     }
 
     .wa-body {
-      padding: 1rem;
+      padding: 1rem 1.1rem 1.15rem;
     }
 
     .wa-actions {
@@ -466,13 +414,16 @@
     }
 
     .copy-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
       min-block-size: var(--target-size);
       min-inline-size: var(--target-size);
       padding: 0.5rem 0.95rem;
-      border-radius: 0.55rem;
-      border: 1.5px solid var(--whatsapp-header);
-      background: #ffffff;
-      color: var(--whatsapp-header);
+      border-radius: 0.65rem;
+      border: 1.5px solid var(--accent);
+      background: var(--bg-surface);
+      color: var(--accent);
       font-size: 0.9rem;
       font-weight: 700;
       cursor: pointer;
@@ -480,28 +431,20 @@
       transition: background-color 0.15s ease, border-color 0.15s ease;
     }
 
-    .copy-button:hover {
-      background: #e6f2ef;
-    }
+    .copy-button:hover { background: var(--accent-soft); }
 
     .copy-button[data-copied] {
-      background: #e6f2ef;
-      border-color: #146c5c;
-      color: #0e5447;
-    }
-
-    .copy-button[data-failed] {
-      background: #fdf2f2;
-      border-color: #b71c1c;
-      color: #7f1d1d;
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--care-tag-text);
     }
 
     .copy-tip {
       font-size: 0.85rem;
       font-weight: 600;
-      color: #0e5447;
-      background: #ffffff;
-      border: 1px solid #b7d8ce;
+      color: var(--care-tag-text);
+      background: var(--bg-surface);
+      border: 1px solid var(--accent-border);
       border-radius: 999px;
       padding: 0.2rem 0.65rem;
       opacity: 0;
@@ -509,99 +452,285 @@
       pointer-events: none;
     }
 
-    .copy-button:is([data-copied], [data-failed]) + .copy-tip {
-      opacity: 1;
-    }
-
-    .copy-button[data-failed] + .copy-tip {
-      color: #7f1d1d;
-      border-color: #e5b4b4;
-      background: #fdf2f2;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .copy-button,
-      .copy-tip {
-        transition: none;
-      }
-    }
+    .copy-button:is([data-copied], [data-failed]) + .copy-tip { opacity: 1; }
 
     .wa-bubble {
-      background: var(--whatsapp-bubble);
-      border-radius: 0.75rem;
-      padding: 1.1rem;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-      border-inline-start: 5px solid #2e7d32;
+      background: var(--bg-surface);
+      border-radius: var(--radius-md);
+      padding: 1.2rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      border: 1px solid var(--border-hairline);
+      border-inline-start: 4px solid var(--accent);
     }
 
-    .family-card.yellow-bg .wa-bubble { border-inline-start-color: #f9a825; }
-    .family-card.red-bg .wa-bubble { border-inline-start-color: #c62828; }
-
     .wa-bubble h2 {
-      font-size: 1.1rem;
-      margin-block-end: 0.75rem;
-      color: #16241d;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-block-end: 0.85rem;
+      color: var(--text-main);
     }
 
     .wa-subhead {
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       font-weight: 700;
       color: var(--text-muted);
       text-transform: uppercase;
-      letter-spacing: 0.03em;
-      margin-block: 0.85rem 0.35rem;
+      letter-spacing: 0.04em;
+      margin-block: 0.9rem 0.4rem;
     }
 
     .wa-bubble ul, .wa-bubble ol {
       padding-inline-start: 1.25rem;
-      font-size: 0.95rem;
-      line-height: 1.5;
+      font-size: 0.96rem;
+      line-height: 1.55;
     }
 
-    .wa-bubble li {
-      margin-block-end: 0.3rem;
-    }
+    .wa-bubble li { margin-block-end: 0.35rem; }
 
     .doctor-questions-box {
-      background: #f1f8f5;
-      border: 1px solid #cde4da;
-      border-radius: 0.6rem;
-      padding: 0.75rem 0.9rem;
-      margin-block-start: 0.75rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--accent-border);
+      border-radius: 0.7rem;
+      padding: 0.85rem 1rem;
+      margin-block-start: 0.95rem;
     }
 
     .doctor-questions-box .wa-subhead {
       margin-block-start: 0;
-      color: #114b3e;
+      color: var(--care-tag-text);
     }
 
     .not-stated-note {
-      font-size: 0.82rem;
-      color: #5c6b63;
-      margin-block-start: 0.75rem;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-block-start: 0.85rem;
     }
 
     .disclaimer {
-      font-size: 0.8rem;
-      color: #4b5550;
+      font-size: 0.82rem;
+      color: var(--text-muted);
       margin-block-start: 0.9rem;
-      padding-block-start: 0.65rem;
-      border-block-start: 1px solid #e7ece9;
+      padding-block-start: 0.75rem;
+      border-block-start: 1px solid var(--border-hairline);
       font-weight: 600;
     }
 
-    .disclaimer-en,
-    .disclaimer-local {
-      display: block;
+    .disclaimer-en, .disclaimer-local { display: block; }
+    .disclaimer-local { margin-block-start: 0.25rem; }
+
+    /* ── 3. Secondary Disclosures (Content-First Accordions per modern-web-guidance) ── */
+    .accordion-group {
+      display: grid;
+      gap: 0.75rem;
+      margin-block-end: 1.25rem;
     }
 
-    .disclaimer-local {
-      margin-block-start: 0.25rem;
+    .accordion-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      box-shadow: 0 2px 10px rgba(15, 42, 34, 0.04);
+      overflow: hidden;
+    }
+
+    .accordion-item > summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.9rem 1.1rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      min-block-size: var(--target-size);
+      user-select: none;
+    }
+
+    .accordion-item > summary::-webkit-details-marker { display: none; }
+
+    .accordion-item > summary:hover {
+      background: var(--bg-subtle);
+    }
+
+    .accordion-item > summary::before {
+      content: "";
+      inline-size: 1em;
+      block-size: 1em;
+      flex-shrink: 0;
+      background-color: currentColor;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat center / contain;
+      rotate: -90deg;
+    }
+
+    .accordion-item[open] > summary::before {
+      rotate: 0deg;
+    }
+
+    .accordion-item[open] > summary {
+      border-block-end: 1px solid var(--border-hairline);
+    }
+
+    .accordion-item::details-content {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      contain: layout;
+    }
+
+    .accordion-item:not([open])::details-content {
+      block-size: 0;
+    }
+
+    .accordion-body {
+      padding: 1rem 1.15rem 1.15rem;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .accordion-item > summary::before {
+        transition: rotate 0.2s ease;
+      }
+      .accordion-item::details-content {
+        transition: block-size, content-visibility, display;
+        transition-duration: 0.28s;
+        transition-timing-function: ease-in-out;
+        transition-behavior: allow-discrete;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mic-btn.recording {
+        animation: none;
+        outline: 4px solid var(--listening-ring);
+      }
+      .mic-btn, .lang-btn, .copy-button, .copy-tip { transition: none; }
+    }
+
+    .demo-caption {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-block-end: 0.55rem;
+    }
+
+    .demo-buttons {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-block-end: 1rem;
+    }
+
+    .demo-btn {
+      padding: 0.55rem 0.9rem;
+      border-radius: 0.6rem;
+      border: 1.5px solid var(--border-hairline);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      touch-action: manipulation;
+    }
+
+    .demo-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .issue-tester {
+      padding-block-start: 0.95rem;
+      border-block-start: 1px solid var(--border-hairline);
+      margin-block-end: 0.95rem;
+    }
+
+    .issue-tester label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-block-end: 0.45rem;
+    }
+
+    .issue-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .issue-select {
+      flex: 1 1 12rem;
+      min-inline-size: 0;
+      padding: 0.55rem 0.65rem;
+      border: 1.5px solid var(--border-hairline);
+      border-radius: 0.6rem;
+      font-size: 0.9rem;
+      background: var(--bg-surface);
+      color: var(--text-main);
+    }
+
+    .issue-btn {
+      padding: 0.55rem 1rem;
+      border-radius: 0.6rem;
+      border: 1.5px solid var(--accent);
+      background: var(--accent);
+      color: var(--text-on-accent);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      touch-action: manipulation;
+    }
+
+    .issue-btn:hover { background: var(--accent-hover); }
+
+    .domains-list {
+      margin-block-start: 0.5rem;
+      padding-inline-start: 1.2rem;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .domains-list li { margin-block-end: 0.3rem; }
+
+    /* ── Technical Inspection Body (Monochrome, ZERO RED/YELLOW/GREEN pills) ── */
+    .trace-row {
+      margin-block-end: 0.6rem;
+      font-size: 0.92rem;
+    }
+
+    .care-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      background: var(--care-tag-bg);
+      color: var(--care-tag-text);
+      border: 1px solid var(--care-tag-border);
+      font-weight: 700;
+      font-size: 0.85rem;
+      vertical-align: middle;
+    }
+
+    pre {
+      background: var(--bg-code);
+      padding: 0.85rem;
+      border-radius: 0.6rem;
+      overflow-x: auto;
+      font-size: 0.8rem;
+      margin-block-start: 0.55rem;
+      border: 1px solid var(--border-hairline);
+      color: var(--text-main);
+    }
+
+    code {
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
     }
 
     footer {
       text-align: center;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--text-muted);
       padding-block: 0.5rem 1.5rem;
     }
@@ -610,17 +739,36 @@
       opacity: 0.72;
       pointer-events: none;
     }
+
+    @media (forced-colors: active) {
+      .card, .accordion-item, .wa-bubble, .elder-reply, .care-pill, .lang-bar {
+        border: 1px solid CanvasText;
+        box-shadow: none;
+      }
+      .mic-btn, .lang-btn[aria-pressed="true"], .issue-btn {
+        border: 2px solid ButtonText;
+      }
+      :where(button, select, summary):focus-visible {
+        outline: 3px solid Highlight;
+      }
+    }
   </style>
 </head>
 <body>
 
   <header>
-    <h1>Voice Health Check-In</h1>
+    <div class="brand-pill">
+      <svg class="icon-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 21s-7-4.5-9-9.5C1.6 8 3.6 4.5 7.2 4.5c2 0 3.7 1.1 4.8 2.6 1.1-1.5 2.8-2.6 4.8-2.6 3.6 0 5.6 3.5 4.2 7-2 5-9 9.5-9 9.5z"/>
+      </svg>
+      <span>feattle-in · Self-Care Guide</span>
+    </div>
+    <h1>feattle-in</h1>
     <p class="subtitle">Tap once and speak calmly in Telugu, Hindi, or English</p>
   </header>
 
   <main>
-    <!-- ── 1. Elder Section (Calm Voice Interaction & Gentle Suggestions) ── -->
+    <!-- ── 1. Primary Elder Section (Calm Voice Interaction & Spoken Guidance) ── -->
     <section class="card elder-section" aria-labelledby="elderSectionHeading">
       <h2 id="elderSectionHeading">How Are You Feeling Today?</h2>
 
@@ -630,103 +778,88 @@
         <button type="button" class="lang-btn" data-lang="te" aria-pressed="false" lang="te">తెలుగు</button>
       </div>
 
-      <button
-        type="button"
-        class="mic-btn"
-        id="micBtn"
-        aria-pressed="false"
-        aria-describedby="micLabel"
-        aria-label="Tap to start speaking about how you feel"
-      >
-        <span aria-hidden="true">🎤</span>
-        <span class="mic-btn-text" id="micBtnText">Speak</span>
-      </button>
+      <div class="mic-wrap">
+        <button
+          type="button"
+          class="mic-btn"
+          id="micBtn"
+          aria-pressed="false"
+          aria-describedby="micLabel consentNotice"
+          aria-label="Tap to start speaking about how you feel"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="2" width="6" height="12" rx="3"/>
+            <path d="M5 10v2a7 7 0 0 0 14 0v-2"/>
+            <line x1="12" y1="19" x2="12" y2="22"/>
+            <line x1="8" y1="22" x2="16" y2="22"/>
+          </svg>
+          <span class="mic-btn-text" id="micBtnText">Speak</span>
+        </button>
+      </div>
 
       <p class="mic-hint" id="micLabel">Tap the circle and speak for up to 15 seconds</p>
-      <p class="mic-hint" id="consentNotice" style="font-size:0.85rem;color:#556;margin-top:0.25rem;">Your check-in summary will be shared with your family.</p>
+      <p class="consent-note" id="consentNotice">Your voice summary helps prepare a care note you can share with family.</p>
 
       <div class="status-banner" id="statusBanner" aria-live="polite" hidden></div>
 
-      <!-- Calm Elder Reply Card -->
+      <!-- Calm Spoken Guidance -->
       <div class="elder-reply" id="elderReplyCard" hidden>
-        <h3>Suggestion for You</h3>
+        <div class="elder-reply-head">
+          <h3>Calm Suggestion for You</h3>
+        </div>
         <p class="elder-suggestion-text" id="elderSuggestionText"></p>
         <div class="voice-controls">
           <button type="button" class="voice-btn" id="replayVoiceBtn">
-            <span aria-hidden="true">🔊</span> Hear Advice Again
+            <svg class="icon-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+            </svg>
+            <span>Hear Advice Again</span>
           </button>
           <button type="button" class="voice-btn" id="stopVoiceBtn" hidden>
-            <span aria-hidden="true">⏹</span> Stop Voice
+            <svg class="icon-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6" y="6" width="12" height="12" rx="2"/>
+            </svg>
+            <span>Stop Voice</span>
           </button>
           <span class="voice-state" id="voiceStateText" aria-live="polite"></span>
         </div>
       </div>
-
-      <!-- Quick Demo Examples (calm labels — no alarming colors in elder panel) -->
-      <div class="demo-block">
-        <p class="demo-caption">Quick Check-In Examples</p>
-        <div class="demo-buttons" id="coreDemoButtons">
-          <button type="button" class="demo-btn" data-scenario="green">Mild 1-Day Example</button>
-          <button type="button" class="demo-btn" data-scenario="yellow">3-Day Unwell Example</button>
-          <button type="button" class="demo-btn" data-scenario="red">Same-Day Check Example</button>
-        </div>
-      </div>
-
-      <div class="issue-tester">
-        <label for="healthIssueSelect">Test Another Health Domain Example</label>
-        <div class="issue-row">
-          <select id="healthIssueSelect" class="issue-select">
-            <option value="">Loading examples…</option>
-          </select>
-          <button type="button" class="issue-btn" id="testHealthIssueBtn">Try Example</button>
-        </div>
-      </div>
-
-      <details class="domains-details" id="domainsDetails">
-        <summary id="domainsSummary">Supported Health Domains</summary>
-        <ul class="domains-list" id="domainsList">
-          <li>Loading supported health domains…</li>
-        </ul>
-      </details>
     </section>
 
-    <!-- ── 2. Under the Hood (Caregiver / Rule Engine Trace) ── -->
-    <section class="card debug-section" id="debugSection" hidden aria-labelledby="debugHeading">
-      <h2 id="debugHeading">Under the Hood</h2>
-      <p class="trace-row"><strong>Transcript:</strong> <span id="transcript">—</span></p>
-      <p class="trace-row"><strong>Detected Language:</strong> <span id="detectedLang">—</span></p>
-      <p class="trace-row">
-        <strong>Rule Result:</strong>
-        <span id="levelBadge" class="level-badge">—</span>
-      </p>
-      <p class="trace-row"><strong>Matched Domains:</strong> <span id="riskCategories">—</span></p>
-      <p class="trace-row" id="riskReason">—</p>
-      <details class="debug-details">
-        <summary>Extracted JSON</summary>
-        <pre role="region" aria-label="Extracted structured JSON" tabindex="0"><code id="extractedJson">{}</code></pre>
-      </details>
-    </section>
-
-    <!-- ── 3. Family Alert Card (WhatsApp Message Panel) ── -->
+    <!-- ── 2. Family Care Card (WhatsApp-Ready Care Summary) ── -->
     <section class="card family-card" id="familyCard" hidden aria-labelledby="familyHeadline">
       <div class="wa-header">
-        <span class="wa-title">Family Summary Card</span>
-        <span class="wa-tag" id="familyLevelTag">SUMMARY</span>
+        <span class="wa-title">
+          <svg class="icon-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+          <span>Family Care Summary</span>
+        </span>
+        <span class="wa-tag" id="familyCareTag">Care Guidance</span>
       </div>
       <div class="wa-body">
         <div class="wa-actions">
           <span class="copy">
-            <button type="button" class="copy-button" command="--copy" commandfor="familyCopyTarget">Copy for WhatsApp</button>
+            <button type="button" class="copy-button" command="--copy" commandfor="familyCopyTarget">
+              <svg class="icon-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              <span>Copy for WhatsApp</span>
+            </button>
             <span class="copy-tip" role="status"></span>
           </span>
         </div>
+
         <div class="wa-bubble" id="familyCopyTarget">
           <h2 id="familyHeadline">—</h2>
 
-          <h3 class="wa-subhead">Reasons</h3>
+          <h3 class="wa-subhead">Key Details Noted</h3>
           <ul id="familyReasons"></ul>
 
-          <h3 class="wa-subhead">What to do today</h3>
+          <h3 class="wa-subhead">Recommended Care Steps</h3>
           <ul id="familyActions"></ul>
 
           <div class="doctor-questions-box">
@@ -739,10 +872,55 @@
         </div>
       </div>
     </section>
+
+    <!-- ── 3. Secondary Tools & Technical Inspection (Collapsed by Default) ── -->
+    <section class="accordion-group" aria-label="Examples and technical details">
+      <details class="accordion-item" id="examplesAccordion">
+        <summary>Quick Examples &amp; Health Domains</summary>
+        <div class="accordion-body">
+          <p class="demo-caption">Sample Voice Scenarios</p>
+          <div class="demo-buttons" id="coreDemoButtons">
+            <button type="button" class="demo-btn" data-scenario="green">Mild 1-Day Example</button>
+            <button type="button" class="demo-btn" data-scenario="yellow">3-Day Unwell Example</button>
+            <button type="button" class="demo-btn" data-scenario="red">Same-Day Care Example</button>
+          </div>
+
+          <div class="issue-tester">
+            <label for="healthIssueSelect">Health Domain Example</label>
+            <div class="issue-row">
+              <select id="healthIssueSelect" class="issue-select">
+                <option value="">Loading examples…</option>
+              </select>
+              <button type="button" class="issue-btn" id="testHealthIssueBtn">Try Example</button>
+            </div>
+          </div>
+
+          <p class="demo-caption" id="domainsSummary">Supported Health Domains</p>
+          <ul class="domains-list" id="domainsList">
+            <li>Loading supported health domains…</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="accordion-item" id="debugSection" hidden>
+        <summary id="debugHeading">Check-In Details (Under the Hood)</summary>
+        <div class="accordion-body">
+          <p class="trace-row"><strong>Transcript:</strong> <span id="transcript">—</span></p>
+          <p class="trace-row"><strong>Detected Language:</strong> <span id="detectedLang">—</span></p>
+          <p class="trace-row">
+            <strong>Care Path:</strong>
+            <span id="carePathPill" class="care-pill">—</span>
+          </p>
+          <p class="trace-row"><strong>Matched Domains:</strong> <span id="riskCategories">—</span></p>
+          <p class="trace-row" id="riskReason">—</p>
+          <pre role="region" aria-label="Extracted structured JSON" tabindex="0"><code id="extractedJson">{}</code></pre>
+        </div>
+      </details>
+    </section>
   </main>
 
   <footer>
-    Thresholds are illustrative (WHO Integrated Care for Older People / MoHFW India primary-care red-flag screening patterns; verify clinically before production). This is a guide, not a diagnosis. Please see a doctor.
+    Heuristic screening guidance pending clinician review. This is a guide, not a diagnosis. Please see a doctor.
   </footer>
 
   <script>
@@ -884,6 +1062,23 @@
       });
     }
 
+    function careLabelForRisk(risk) {
+      if (!risk) return 'Care Guidance';
+      if (risk.emergency) return 'Immediate Care Support';
+      const lvl = String(risk.level || '').toUpperCase();
+      if (lvl === 'RED') return 'Same-Day Clinic Care';
+      if (lvl === 'YELLOW') return 'Doctor Check Recommended';
+      return 'Home Comfort Care';
+    }
+
+    function stripTrafficLightWords(text) {
+      return String(text || '')
+        .replace(/\b(RED|YELLOW|GREEN|EMERGENCY)\b/gi, '')
+        .replace(/^\s*[—–-]\s*/, '')
+        .replace(/\s{2,}/g, ' ')
+        .trim();
+    }
+
     async function loadHealthOptions() {
       const select = document.getElementById('healthIssueSelect');
       const domainsSummary = document.getElementById('domainsSummary');
@@ -902,7 +1097,7 @@
           healthIssues.forEach(s => {
             const opt = document.createElement('option');
             opt.value = s.id;
-            opt.textContent = s.label;
+            opt.textContent = stripTrafficLightWords(s.label.replace(/\s*\((GREEN|YELLOW|RED|instant RED)\)/gi, ''));
             select.appendChild(opt);
           });
         }
@@ -978,7 +1173,9 @@
     }
 
     function renderResult(data) {
-      // 1. Calm Elder Suggestion Panel + Auto Voice Reply
+      const careLabel = careLabelForRisk(data.risk);
+
+      // 1. Calm Elder Suggestion Panel + Spoken Reply
       const replyCard = document.getElementById('elderReplyCard');
       const suggestionEl = document.getElementById('elderSuggestionText');
       currentElderText = data.elder_text || 'Please visit a doctor to be safe.';
@@ -991,38 +1188,13 @@
 
       playElderReplyAudio(currentElderAudio, currentElderText, currentElderLang);
 
-      // 2. Under the Hood (Caregiver / Judge View)
-      const dbg = document.getElementById('debugSection');
-      dbg.hidden = false;
-      document.getElementById('debugHeading').textContent = data.demo_mode
-        ? 'Under the Hood (Demo Mode)'
-        : 'Under the Hood';
-      document.getElementById('transcript').textContent = data.transcript || '—';
-      document.getElementById('detectedLang').textContent = data.language || '—';
-
-      const badge = document.getElementById('levelBadge');
-      const emergencyTag = data.risk.emergency ? ' · EMERGENCY' : '';
-      badge.textContent = `${data.risk.level}${emergencyTag} (score ${data.risk.score})`;
-      badge.className = `level-badge level-${data.risk.level}`;
-
-      const cats = Array.isArray(data.risk.categories) && data.risk.categories.length
-        ? data.risk.categories.join(', ')
-        : 'general';
-      document.getElementById('riskCategories').textContent = cats;
-      document.getElementById('riskReason').textContent =
-        `${data.risk.level} because: ${data.risk.reasons.join(' + ') || 'no escalation factors'}`;
-      document.getElementById('extractedJson').textContent = JSON.stringify(data.extracted, null, 2);
-
-      // 3. Family Alert Card (WhatsApp Message Panel)
+      // 2. Family Care Card (Unified Calm Visuals — NO RED/YELLOW/GREEN alerts)
       const card = document.getElementById('familyCard');
       card.hidden = false;
-      card.classList.remove('yellow-bg', 'red-bg');
-      if (data.risk.level === 'YELLOW') card.classList.add('yellow-bg');
-      if (data.risk.level === 'RED') card.classList.add('red-bg');
 
       const fc = data.family_card || {};
-      document.getElementById('familyLevelTag').textContent = `${data.risk.level} · Score ${data.risk.score}`;
-      document.getElementById('familyHeadline').textContent = fc.headline || 'Family Health Check-In Summary';
+      document.getElementById('familyCareTag').textContent = careLabel;
+      document.getElementById('familyHeadline').textContent = fc.headline || 'Family Care Summary';
 
       fillList(
         document.getElementById('familyReasons'),
@@ -1065,6 +1237,27 @@
         localLine.textContent = fc.disclaimer_local;
         disclaimerEl.appendChild(localLine);
       }
+
+      // 3. Technical Check-In Details (Collapsed disclosure, no RED/YELLOW/GREEN badges)
+      const dbg = document.getElementById('debugSection');
+      dbg.hidden = false;
+      document.getElementById('debugHeading').textContent = data.demo_mode
+        ? 'Check-In Details (Demo Mode)'
+        : 'Check-In Details (Under the Hood)';
+      document.getElementById('transcript').textContent = data.transcript || '—';
+      document.getElementById('detectedLang').textContent = data.language || '—';
+      document.getElementById('carePathPill').textContent = careLabel;
+
+      const cats = Array.isArray(data.risk.categories) && data.risk.categories.length
+        ? data.risk.categories.join(', ')
+        : 'general';
+      document.getElementById('riskCategories').textContent = cats;
+      document.getElementById('riskReason').textContent =
+        `${careLabel}: ${data.risk.reasons.join(' + ') || 'routine comfort check-in'}`;
+      document.getElementById('extractedJson').textContent = JSON.stringify(data.extracted, null, 2);
+
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      replyCard.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
     }
 
     // ── Microphone recording flow (Tap to start, Tap again or 18s auto-stop) ──
@@ -1102,7 +1295,7 @@
 
     async function startRecording() {
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
-        setStatus('Voice recording is not supported in this browser. Please try one of the check-in examples below.');
+        setStatus('Voice recording is not supported in this browser. Open Quick Examples below to try a sample.');
         return;
       }
 
@@ -1158,11 +1351,11 @@
       } catch (err) {
         cleanupRecordingUI();
         console.error('Mic error:', err);
-        setStatus('Microphone permission was not granted. Please allow microphone access or use an example below.');
+        setStatus('Microphone permission was not granted. Allow microphone access or try an example below.');
       }
     }
 
-    // ── Event listeners (no inline onclick) ──
+    // ── Event listeners ──
     micBtn.addEventListener('click', () => {
       if (mediaRecorder && mediaRecorder.state === 'recording') {
         stopRecording();
@@ -1256,7 +1449,7 @@
       }
     }, true);
 
-    if (!('CommandEvent' in window)) {
+    if (!('commandForElement' in HTMLButtonElement.prototype)) {
       document.addEventListener('click', (event) => {
         if (event.defaultPrevented) return;
         const button = event.target.closest('button[command="--copy"]');

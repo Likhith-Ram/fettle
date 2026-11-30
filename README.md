@@ -1,6 +1,6 @@
-# Voice Health Check-In
+# feattle-in
 
-Voice-first family health check-in prototype for older Indian adults and their families ("India Runs on Voice"). An elder taps one large mic button, speaks in Telugu, Hindi, or English, hears calm spoken suggestions back (no alarming traffic-light labels shown to the elder), and the adult child sees a structured summary card with 2 doctor questions.
+Voice-first self-health-checking and calm care guidance app for Telugu, Hindi, and English speakers ("India Runs on Voice"). Users tap one mic button, describe how they feel (with age, symptom duration, or home medicines taken), hear calm spoken suggestions back without any false-alarm Red/Yellow/Green badges, and get a shareable care summary with 2 doctor questions.
 
 ## Key Safety Architecture
 
