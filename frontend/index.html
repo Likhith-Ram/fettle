@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voice Health Check-In | Family Care Helper</title>
+  <style>
+    :root {
+      --target-size: 36px;
+      --bg-page: #f2f5f3;
+      --bg-card: #ffffff;
+      --text-main: #1b2420;
+      --text-muted: #4b5b53;
+      --calm-primary: #146c5c;
+      --calm-primary-hover: #0e5447;
+      --calm-listening: #1565c0;
+      --calm-surface: #eef6f3;
+      --calm-border: #c5ded6;
+      --focus-ring: #0d47a1;
+      --whatsapp-header: #075e54;
+      --whatsapp-bg: #efeae2;
+      --whatsapp-bubble: #ffffff;
+    }
+
+    @media (pointer: coarse) {
+      :root { --target-size: 48px; }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    [hidden] { display: none !important; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Telugu", "Noto Sans Devanagari", sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      min-block-size: 100vh;
+      line-height: 1.5;
+      overflow-wrap: break-word;
+      padding: 1rem;
+    }
+
+    header, main, footer {
+      inline-size: 100%;
+      max-inline-size: 32rem;
+      margin-inline: auto;
+    }
+
+    header {
+      text-align: center;
+      margin-block: 0.75rem 1.25rem;
+    }
+
+    h1 {
+      font-size: clamp(1.5rem, 4vw, 1.9rem);
+      font-weight: 700;
+      color: var(--text-main);
+      text-wrap: balance;
+      margin-block-end: 0.35rem;
+    }
+
+    h2, h3 {
+      text-wrap: balance;
+    }
+
+    p, li {
+      text-wrap: pretty;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    :where(button, select, input, a, summary, [tabindex="0"]):focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 3px;
+    }
+
+    :where(button, select) {
+      min-block-size: var(--target-size);
+      min-inline-size: var(--target-size);
+      font-family: inherit;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      box-shadow: 0 2px 14px rgba(16, 40, 30, 0.08);
+      margin-block-end: 1.25rem;
+    }
+
+    /* ── 1. Elder Section (Always Calm, Large Touch Targets) ── */
+    .elder-section {
+      text-align: center;
+      border: 1px solid #dfe8e3;
+    }
+
+    .elder-section h2 {
+      font-size: 1.25rem;
+      margin-block-end: 0.75rem;
+      color: #164038;
+    }
+
+    .lang-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-block-end: 1.25rem;
+    }
+
+    .lang-btn {
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      border: 2px solid var(--calm-border);
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .lang-btn[aria-pressed="true"] {
+      background: var(--calm-primary);
+      border-color: var(--calm-primary);
+      color: #ffffff;
+    }
+
+    .mic-btn {
+      inline-size: 148px;
+      block-size: 148px;
+      border-radius: 50%;
+      border: none;
+      background: var(--calm-primary);
+      color: #ffffff;
+      font-size: 3.4rem;
+      cursor: pointer;
+      margin: 0.5rem auto 0.75rem;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.2rem;
+      box-shadow: 0 8px 20px rgba(20, 108, 92, 0.25);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+      touch-action: manipulation;
+    }
+
+    .mic-btn:hover {
+      background: var(--calm-primary-hover);
+    }
+
+    .mic-btn:active {
+      transform: scale(0.97);
+    }
+
+    .mic-btn .mic-btn-text {
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .mic-btn.recording {
+      background: var(--calm-listening);
+      box-shadow: 0 0 0 0 rgba(21, 101, 192, 0.35);
+      animation: calm-pulse 1.5s infinite;
+    }
+
+    @keyframes calm-pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(21, 101, 192, 0.35); }
+      50% { box-shadow: 0 0 0 18px rgba(21, 101, 192, 0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mic-btn.recording {
+        animation: none;
+        outline: 4px solid #90caf9;
+      }
+      .mic-btn { transition: none; }
+    }
+
+    .mic-hint {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      font-weight: 500;
+      min-block-size: 1.6em;
+      margin-block-end: 0.75rem;
+    }
+
+    .status-banner {
+      margin-block: 0.5rem 0.75rem;
+      padding: 0.65rem 0.9rem;
+      border-radius: 0.65rem;
+      background: #eef4f8;
+      color: #1c3a52;
+      font-size: 0.95rem;
+      text-align: center;
+    }
+
+    /* ── Calm Suggestion Box (NO colors, NO alarms, NO exclamation marks) ── */
+    .elder-reply {
+      margin-block: 1rem 1.25rem;
+      padding: 1.25rem;
+      border-radius: 0.9rem;
+      background: var(--calm-surface);
+      border: 2px solid var(--calm-border);
+      text-align: left;
+    }
+
+    .elder-reply h3 {
+      font-size: 1rem;
+      color: #164038;
+      margin-block-end: 0.5rem;
+    }
+
+    .elder-suggestion-text {
+      font-size: 1.25rem;
+      line-height: 1.6;
+      font-weight: 500;
+      color: #122923;
+      margin-block-end: 0.9rem;
+    }
+
+    .voice-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .voice-btn {
+      padding: 0.65rem 1.1rem;
+      border-radius: 0.65rem;
+      border: 2px solid var(--calm-primary);
+      background: #ffffff;
+      color: var(--calm-primary);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .voice-btn:hover {
+      background: #e1f1ec;
+    }
+
+    .voice-state {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* ── Calm Demo Triggers ── */
+    .demo-block {
+      margin-block-start: 1.1rem;
+      padding-block-start: 1rem;
+      border-block-start: 1px solid #e6ece9;
+    }
+
+    .demo-caption {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-block-end: 0.5rem;
+    }
+
+    .demo-buttons {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .demo-btn {
+      padding: 0.65rem 0.9rem;
+      border-radius: 0.6rem;
+      border: 1.5px solid #cbd6d0;
+      background: #fafcfb;
+      color: var(--text-main);
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      touch-action: manipulation;
+    }
+
+    .demo-btn:hover {
+      border-color: var(--calm-primary);
+      background: #f0f7f4;
+    }
+
+    .issue-tester {
+      margin-block-start: 1rem;
+      padding-block-start: 1rem;
+      border-block-start: 1px solid #e6ece9;
+      text-align: left;
+    }
+
+    .issue-tester label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-block-end: 0.4rem;
+    }
+
+    .issue-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .issue-select {
+      flex: 1 1 12rem;
+      min-inline-size: 0;
+      padding: 0.6rem 0.65rem;
+      border: 1.5px solid #c9d4ce;
+      border-radius: 0.55rem;
+      font-size: 0.9rem;
+      background: #ffffff;
+      color: var(--text-main);
+    }
+
+    .issue-btn {
+      padding: 0.6rem 0.95rem;
+      border-radius: 0.55rem;
+      border: 1.5px solid var(--calm-primary);
+      background: var(--calm-primary);
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      touch-action: manipulation;
+    }
+
+    .issue-btn:hover { background: var(--calm-primary-hover); }
+
+    .domains-details {
+      margin-block-start: 1rem;
+      text-align: left;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .domains-details summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text-main);
+      padding-block: 0.25rem;
+    }
+
+    .domains-list {
+      margin-block-start: 0.5rem;
+      padding-inline-start: 1.2rem;
+      line-height: 1.5;
+    }
+
+    .domains-list li { margin-block-end: 0.3rem; }
+
+    /* ── 2. Under the Hood (Caregiver / Rule Engine Trace) ── */
+    .debug-section h2 {
+      font-size: 1.15rem;
+      margin-block-end: 0.75rem;
+    }
+
+    .trace-row {
+      margin-block-start: 0.55rem;
+      font-size: 0.92rem;
+    }
+
+    .level-badge {
+      display: inline-block;
+      padding: 0.25rem 0.85rem;
+      border-radius: 999px;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      vertical-align: middle;
+    }
+
+    .level-GREEN { background: #2e7d32; }
+    .level-YELLOW { background: #f9a825; color: #222222; }
+    .level-RED { background: #c62828; }
+
+    .debug-details {
+      margin-block-start: 0.85rem;
+    }
+
+    .debug-details summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    pre {
+      background: #f6f8f7;
+      padding: 0.8rem;
+      border-radius: 0.5rem;
+      overflow-x: auto;
+      font-size: 0.8rem;
+      margin-block-start: 0.5rem;
+      border: 1px solid #e1e7e4;
+    }
+
+    code {
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+    }
+
+    /* ── 3. Family Alert Card (WhatsApp Message Panel Style) ── */
+    .family-card {
+      padding: 0;
+      overflow: hidden;
+      background: var(--whatsapp-bg);
+      border: 1px solid #d5cfc7;
+    }
+
+    .wa-header {
+      background: var(--whatsapp-header);
+      color: #ffffff;
+      padding: 0.85rem 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .wa-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .wa-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+    }
+
+    .wa-body {
+      padding: 1rem;
+    }
+
+    .wa-actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-block-end: 0.75rem;
+    }
+
+    .copy {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .copy-button {
+      min-block-size: var(--target-size);
+      min-inline-size: var(--target-size);
+      padding: 0.5rem 0.95rem;
+      border-radius: 0.55rem;
+      border: 1.5px solid var(--whatsapp-header);
+      background: #ffffff;
+      color: var(--whatsapp-header);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .copy-button:hover {
+      background: #e6f2ef;
+    }
+
+    .copy-button[data-copied] {
+      background: #e6f2ef;
+      border-color: #146c5c;
+      color: #0e5447;
+    }
+
+    .copy-button[data-failed] {
+      background: #fdf2f2;
+      border-color: #b71c1c;
+      color: #7f1d1d;
+    }
+
+    .copy-tip {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #0e5447;
+      background: #ffffff;
+      border: 1px solid #b7d8ce;
+      border-radius: 999px;
+      padding: 0.2rem 0.65rem;
+      opacity: 0;
+      transition: opacity 0.18s ease;
+      pointer-events: none;
+    }
+
+    .copy-button:is([data-copied], [data-failed]) + .copy-tip {
+      opacity: 1;
+    }
+
+    .copy-button[data-failed] + .copy-tip {
+      color: #7f1d1d;
+      border-color: #e5b4b4;
+      background: #fdf2f2;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .copy-button,
+      .copy-tip {
+        transition: none;
+      }
+    }
+
+    .wa-bubble {
+      background: var(--whatsapp-bubble);
+      border-radius: 0.75rem;
+      padding: 1.1rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      border-inline-start: 5px solid #2e7d32;
+    }
+
+    .family-card.yellow-bg .wa-bubble { border-inline-start-color: #f9a825; }
+    .family-card.red-bg .wa-bubble { border-inline-start-color: #c62828; }
+
+    .wa-bubble h2 {
+      font-size: 1.1rem;
+      margin-block-end: 0.75rem;
+      color: #16241d;
+    }
+
+    .wa-subhead {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-block: 0.85rem 0.35rem;
+    }
+
+    .wa-bubble ul, .wa-bubble ol {
+      padding-inline-start: 1.25rem;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .wa-bubble li {
+      margin-block-end: 0.3rem;
+    }
+
+    .doctor-questions-box {
+      background: #f1f8f5;
+      border: 1px solid #cde4da;
+      border-radius: 0.6rem;
+      padding: 0.75rem 0.9rem;
+      margin-block-start: 0.75rem;
+    }
+
+    .doctor-questions-box .wa-subhead {
+      margin-block-start: 0;
+      color: #114b3e;
+    }
+
+    .not-stated-note {
+      font-size: 0.82rem;
+      color: #5c6b63;
+      margin-block-start: 0.75rem;
+    }
+
+    .disclaimer {
+      font-size: 0.8rem;
+      color: #4b5550;
+      margin-block-start: 0.9rem;
+      padding-block-start: 0.65rem;
+      border-block-start: 1px solid #e7ece9;
+      font-weight: 600;
+    }
+
+    .disclaimer-en,
+    .disclaimer-local {
+      display: block;
+    }
+
+    .disclaimer-local {
+      margin-block-start: 0.25rem;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      padding-block: 0.5rem 1.5rem;
+    }
+
+    .loading {
+      opacity: 0.72;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Voice Health Check-In</h1>
+    <p class="subtitle">Tap once and speak calmly in Telugu, Hindi, or English</p>
+  </header>
+
+  <main>
+    <!-- ── 1. Elder Section (Calm Voice Interaction & Gentle Suggestions) ── -->
+    <section class="card elder-section" aria-labelledby="elderSectionHeading">
+      <h2 id="elderSectionHeading">How Are You Feeling Today?</h2>
+
+      <div class="lang-bar" role="group" aria-label="Preferred reply language">
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
+        <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false" lang="hi">हिन्दी</button>
+        <button type="button" class="lang-btn" data-lang="te" aria-pressed="false" lang="te">తెలుగు</button>
+      </div>
+
+      <button
+        type="button"
+        class="mic-btn"
+        id="micBtn"
+        aria-pressed="false"
+        aria-describedby="micLabel"
+        aria-label="Tap to start speaking about how you feel"
+      >
+        <span aria-hidden="true">🎤</span>
+        <span class="mic-btn-text" id="micBtnText">Speak</span>
+      </button>
+
+      <p class="mic-hint" id="micLabel">Tap the circle and speak for up to 15 seconds</p>
+      <p class="mic-hint" id="consentNotice" style="font-size:0.85rem;color:#556;margin-top:0.25rem;">Your check-in summary will be shared with your family.</p>
+
+      <div class="status-banner" id="statusBanner" aria-live="polite" hidden></div>
+
+      <!-- Calm Elder Reply Card -->
+      <div class="elder-reply" id="elderReplyCard" hidden>
+        <h3>Suggestion for You</h3>
+        <p class="elder-suggestion-text" id="elderSuggestionText"></p>
+        <div class="voice-controls">
+          <button type="button" class="voice-btn" id="replayVoiceBtn">
+            <span aria-hidden="true">🔊</span> Hear Advice Again
+          </button>
+          <button type="button" class="voice-btn" id="stopVoiceBtn" hidden>
+            <span aria-hidden="true">⏹</span> Stop Voice
+          </button>
+          <span class="voice-state" id="voiceStateText" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <!-- Quick Demo Examples (calm labels — no alarming colors in elder panel) -->
+      <div class="demo-block">
+        <p class="demo-caption">Quick Check-In Examples</p>
+        <div class="demo-buttons" id="coreDemoButtons">
+          <button type="button" class="demo-btn" data-scenario="green">Mild 1-Day Example</button>
+          <button type="button" class="demo-btn" data-scenario="yellow">3-Day Unwell Example</button>
+          <button type="button" class="demo-btn" data-scenario="red">Same-Day Check Example</button>
+        </div>
+      </div>
+
+      <div class="issue-tester">
+        <label for="healthIssueSelect">Test Another Health Domain Example</label>
+        <div class="issue-row">
+          <select id="healthIssueSelect" class="issue-select">
+            <option value="">Loading examples…</option>
+          </select>
+          <button type="button" class="issue-btn" id="testHealthIssueBtn">Try Example</button>
+        </div>
+      </div>
+
+      <details class="domains-details" id="domainsDetails">
+        <summary id="domainsSummary">Supported Health Domains</summary>
+        <ul class="domains-list" id="domainsList">
+          <li>Loading supported health domains…</li>
+        </ul>
+      </details>
+    </section>
+
+    <!-- ── 2. Under the Hood (Caregiver / Rule Engine Trace) ── -->
+    <section class="card debug-section" id="debugSection" hidden aria-labelledby="debugHeading">
+      <h2 id="debugHeading">Under the Hood</h2>
+      <p class="trace-row"><strong>Transcript:</strong> <span id="transcript">—</span></p>
+      <p class="trace-row"><strong>Detected Language:</strong> <span id="detectedLang">—</span></p>
+      <p class="trace-row">
+        <strong>Rule Result:</strong>
+        <span id="levelBadge" class="level-badge">—</span>
+      </p>
+      <p class="trace-row"><strong>Matched Domains:</strong> <span id="riskCategories">—</span></p>
+      <p class="trace-row" id="riskReason">—</p>
+      <details class="debug-details">
+        <summary>Extracted JSON</summary>
+        <pre role="region" aria-label="Extracted structured JSON" tabindex="0"><code id="extractedJson">{}</code></pre>
+      </details>
+    </section>
+
+    <!-- ── 3. Family Alert Card (WhatsApp Message Panel) ── -->
+    <section class="card family-card" id="familyCard" hidden aria-labelledby="familyHeadline">
+      <div class="wa-header">
+        <span class="wa-title">Family Summary Card</span>
+        <span class="wa-tag" id="familyLevelTag">SUMMARY</span>
+      </div>
+      <div class="wa-body">
+        <div class="wa-actions">
+          <span class="copy">
+            <button type="button" class="copy-button" command="--copy" commandfor="familyCopyTarget">Copy for WhatsApp</button>
+            <span class="copy-tip" role="status"></span>
+          </span>
+        </div>
+        <div class="wa-bubble" id="familyCopyTarget">
+          <h2 id="familyHeadline">—</h2>
+
+          <h3 class="wa-subhead">Reasons</h3>
+          <ul id="familyReasons"></ul>
+
+          <h3 class="wa-subhead">What to do today</h3>
+          <ul id="familyActions"></ul>
+
+          <div class="doctor-questions-box">
+            <h3 class="wa-subhead">2 Questions to Ask the Doctor</h3>
+            <ol id="familyDoctorQuestions"></ol>
+          </div>
+
+          <p class="not-stated-note" id="familyNotStated" hidden></p>
+          <p class="disclaimer" id="familyDisclaimer">This is a guide, not a diagnosis. Please see a doctor.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Thresholds are illustrative (WHO Integrated Care for Older People / MoHFW India primary-care red-flag screening patterns; verify clinically before production). This is a guide, not a diagnosis. Please see a doctor.
+  </footer>
+
+  <script>
+    const API = (window.location.protocol === 'file:' || window.location.port === '5173')
+      ? 'http://localhost:8000'
+      : '';
+
+    let selectedLanguage = 'en';
+    let currentElderText = '';
+    let currentElderAudio = null;
+    let currentElderLang = 'en';
+    let activeAudioEl = null;
+
+    // Recording state
+    let mediaRecorder = null;
+    let recordedChunks = [];
+    let recordingStream = null;
+    let recordTimerId = null;
+    let autoStopTimerId = null;
+    let recordSeconds = 0;
+
+    const LANG_BCP47 = { en: 'en-IN', hi: 'hi-IN', te: 'te-IN' };
+
+    const micBtn = document.getElementById('micBtn');
+    const micBtnText = document.getElementById('micBtnText');
+    const micLabel = document.getElementById('micLabel');
+    const statusBanner = document.getElementById('statusBanner');
+    const replayVoiceBtn = document.getElementById('replayVoiceBtn');
+    const stopVoiceBtn = document.getElementById('stopVoiceBtn');
+    const voiceStateText = document.getElementById('voiceStateText');
+
+    function setStatus(message) {
+      if (!message) {
+        statusBanner.textContent = '';
+        statusBanner.hidden = true;
+        return;
+      }
+      statusBanner.textContent = message;
+      statusBanner.hidden = false;
+    }
+
+    function stopAudioPlayback() {
+      if (activeAudioEl) {
+        activeAudioEl.pause();
+        activeAudioEl.currentTime = 0;
+        activeAudioEl = null;
+      }
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      stopVoiceBtn.hidden = true;
+      voiceStateText.textContent = '';
+    }
+
+    function stripEmoji(text) {
+      return String(text || '').replace(/[\u{1F300}-\u{1FAFF}]/gu, '').trim();
+    }
+
+    function playBrowserSpeech(text, lang) {
+      const clean = stripEmoji(text);
+      if (!clean || !('speechSynthesis' in window)) {
+        voiceStateText.textContent = '';
+        stopVoiceBtn.hidden = true;
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(clean);
+      const targetCode = LANG_BCP47[lang] || 'en-IN';
+      utterance.lang = targetCode;
+      utterance.rate = 0.9;
+
+      const voices = window.speechSynthesis.getVoices();
+      const matchedVoice =
+        voices.find(v => v.lang.toLowerCase() === targetCode.toLowerCase()) ||
+        voices.find(v => v.lang.toLowerCase().startsWith((lang || 'en').toLowerCase()));
+      if (matchedVoice) {
+        utterance.voice = matchedVoice;
+      }
+
+      utterance.onstart = () => {
+        stopVoiceBtn.hidden = false;
+        voiceStateText.textContent = 'Speaking advice…';
+      };
+      utterance.onend = () => {
+        stopVoiceBtn.hidden = true;
+        voiceStateText.textContent = '';
+      };
+      utterance.onerror = () => {
+        stopVoiceBtn.hidden = true;
+        voiceStateText.textContent = '';
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function playElderReplyAudio(audioData, fallbackText, lang) {
+      stopAudioPlayback();
+      if (!audioData) {
+        playBrowserSpeech(fallbackText, lang);
+        return;
+      }
+
+      const trimmed = String(audioData).trim();
+      let src = '';
+      if (/^data:audio\/(wav|mpeg|mp3|ogg|webm);base64,[A-Za-z0-9+/=]+$/i.test(trimmed)) {
+        src = trimmed;
+      } else if (/^[A-Za-z0-9+/=]+$/.test(trimmed)) {
+        src = `data:audio/wav;base64,${trimmed}`;
+      } else {
+        playBrowserSpeech(fallbackText, lang);
+        return;
+      }
+
+      const audio = new Audio(src);
+      activeAudioEl = audio;
+      stopVoiceBtn.hidden = false;
+      voiceStateText.textContent = 'Speaking advice…';
+
+      audio.addEventListener('ended', () => {
+        activeAudioEl = null;
+        stopVoiceBtn.hidden = true;
+        voiceStateText.textContent = '';
+      });
+      audio.addEventListener('error', () => {
+        activeAudioEl = null;
+        playBrowserSpeech(fallbackText, lang);
+      });
+
+      audio.play().catch(() => {
+        activeAudioEl = null;
+        playBrowserSpeech(fallbackText, lang);
+      });
+    }
+
+    function setLanguage(lang) {
+      selectedLanguage = lang;
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.lang === lang));
+      });
+    }
+
+    async function loadHealthOptions() {
+      const select = document.getElementById('healthIssueSelect');
+      const domainsSummary = document.getElementById('domainsSummary');
+      const domainsList = document.getElementById('domainsList');
+
+      try {
+        const [scenRes, catRes] = await Promise.all([
+          fetch(`${API}/api/scenarios`),
+          fetch(`${API}/api/categories`),
+        ]);
+
+        if (scenRes.ok) {
+          const scenarios = await scenRes.json();
+          const healthIssues = scenarios.filter(s => s.group === 'health_issues');
+          select.innerHTML = '';
+          healthIssues.forEach(s => {
+            const opt = document.createElement('option');
+            opt.value = s.id;
+            opt.textContent = s.label;
+            select.appendChild(opt);
+          });
+        }
+
+        if (catRes.ok) {
+          const categories = await catRes.json();
+          domainsSummary.textContent = `Supported Health Domains (${categories.length})`;
+          domainsList.innerHTML = '';
+          categories.forEach(cat => {
+            const li = document.createElement('li');
+            const strong = document.createElement('strong');
+            strong.textContent = cat.name;
+            li.appendChild(strong);
+            if (Array.isArray(cat.common_conditions) && cat.common_conditions.length) {
+              li.appendChild(
+                document.createTextNode(`: ${cat.common_conditions.slice(0, 4).join(', ')}`)
+              );
+            }
+            domainsList.appendChild(li);
+          });
+        }
+      } catch (e) {
+        console.error('Failed to load scenarios/categories:', e);
+      }
+    }
+
+    async function runScenario(id) {
+      const body = new FormData();
+      body.append('scenario_id', id);
+      body.append('language', selectedLanguage);
+      await doCheckin(body);
+    }
+
+    async function doCheckin(formData) {
+      document.body.classList.add('loading');
+      setStatus('');
+      try {
+        const res = await fetch(`${API}/api/checkin`, { method: 'POST', body: formData });
+        let data = null;
+        try {
+          data = await res.json();
+        } catch {
+          data = null;
+        }
+        if (!res.ok) {
+          const fallbackMsg = res.status === 413
+            ? 'Recording is too large (max 10 MB).'
+            : 'Could not complete check-in. Please try again.';
+          setStatus((data && data.error) || fallbackMsg);
+          return;
+        }
+        if (!data) {
+          setStatus('Unexpected server response. Please try again.');
+          return;
+        }
+        renderResult(data);
+      } catch (e) {
+        setStatus('Could not reach the backend service. Please check if it is running.');
+        console.error(e);
+      } finally {
+        document.body.classList.remove('loading');
+      }
+    }
+
+    function fillList(el, items, fallbackText) {
+      el.innerHTML = '';
+      const list = Array.isArray(items) && items.length ? items : [fallbackText];
+      list.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = String(item);
+        el.appendChild(li);
+      });
+    }
+
+    function renderResult(data) {
+      // 1. Calm Elder Suggestion Panel + Auto Voice Reply
+      const replyCard = document.getElementById('elderReplyCard');
+      const suggestionEl = document.getElementById('elderSuggestionText');
+      currentElderText = data.elder_text || 'Please visit a doctor to be safe.';
+      currentElderAudio = data.elder_audio || null;
+      currentElderLang = data.language || selectedLanguage || 'en';
+
+      suggestionEl.textContent = currentElderText;
+      suggestionEl.setAttribute('lang', currentElderLang);
+      replyCard.hidden = false;
+
+      playElderReplyAudio(currentElderAudio, currentElderText, currentElderLang);
+
+      // 2. Under the Hood (Caregiver / Judge View)
+      const dbg = document.getElementById('debugSection');
+      dbg.hidden = false;
+      document.getElementById('debugHeading').textContent = data.demo_mode
+        ? 'Under the Hood (Demo Mode)'
+        : 'Under the Hood';
+      document.getElementById('transcript').textContent = data.transcript || '—';
+      document.getElementById('detectedLang').textContent = data.language || '—';
+
+      const badge = document.getElementById('levelBadge');
+      const emergencyTag = data.risk.emergency ? ' · EMERGENCY' : '';
+      badge.textContent = `${data.risk.level}${emergencyTag} (score ${data.risk.score})`;
+      badge.className = `level-badge level-${data.risk.level}`;
+
+      const cats = Array.isArray(data.risk.categories) && data.risk.categories.length
+        ? data.risk.categories.join(', ')
+        : 'general';
+      document.getElementById('riskCategories').textContent = cats;
+      document.getElementById('riskReason').textContent =
+        `${data.risk.level} because: ${data.risk.reasons.join(' + ') || 'no escalation factors'}`;
+      document.getElementById('extractedJson').textContent = JSON.stringify(data.extracted, null, 2);
+
+      // 3. Family Alert Card (WhatsApp Message Panel)
+      const card = document.getElementById('familyCard');
+      card.hidden = false;
+      card.classList.remove('yellow-bg', 'red-bg');
+      if (data.risk.level === 'YELLOW') card.classList.add('yellow-bg');
+      if (data.risk.level === 'RED') card.classList.add('red-bg');
+
+      const fc = data.family_card || {};
+      const notifiedTag = data.family_notified ? ' · Family Notified' : '';
+      document.getElementById('familyLevelTag').textContent = `${data.risk.level} · Score ${data.risk.score}${notifiedTag}`;
+      document.getElementById('familyHeadline').textContent = fc.headline || 'Family Health Check-In Summary';
+
+      fillList(
+        document.getElementById('familyReasons'),
+        fc.reasons || data.risk.reasons,
+        'No specific risk factors stated.'
+      );
+      fillList(
+        document.getElementById('familyActions'),
+        fc.what_to_do,
+        'Check in with them today and contact a clinic if needed.'
+      );
+      fillList(
+        document.getElementById('familyDoctorQuestions'),
+        fc.doctor_questions,
+        'What warning signs over the next 24 hours mean we should visit a clinic?'
+      );
+
+      const notStatedEl = document.getElementById('familyNotStated');
+      const notStated = Array.isArray(fc.not_stated) ? fc.not_stated : data.risk.not_stated;
+      if (Array.isArray(notStated) && notStated.length) {
+        notStatedEl.textContent = `Not mentioned in check-in: ${notStated.join(', ')}`;
+        notStatedEl.hidden = false;
+      } else {
+        notStatedEl.hidden = true;
+      }
+
+      const disclaimerEl = document.getElementById('familyDisclaimer');
+      const englishDisclaimer = fc.disclaimer || 'This is a guide, not a diagnosis. Please see a doctor.';
+      disclaimerEl.textContent = '';
+
+      const enLine = document.createElement('span');
+      enLine.className = 'disclaimer-en';
+      enLine.textContent = englishDisclaimer;
+      disclaimerEl.appendChild(enLine);
+
+      if (fc.disclaimer_local && fc.disclaimer_local !== englishDisclaimer) {
+        const localLine = document.createElement('span');
+        localLine.className = 'disclaimer-local';
+        localLine.setAttribute('lang', currentElderLang);
+        localLine.textContent = fc.disclaimer_local;
+        disclaimerEl.appendChild(localLine);
+      }
+    }
+
+    // ── Microphone recording flow (Tap to start, Tap again or 18s auto-stop) ──
+    function pickSupportedMimeType() {
+      if (typeof MediaRecorder === 'undefined') return '';
+      const candidates = [
+        'audio/webm;codecs=opus',
+        'audio/webm',
+        'audio/mp4',
+        'audio/ogg;codecs=opus',
+      ];
+      return candidates.find(type => MediaRecorder.isTypeSupported(type)) || '';
+    }
+
+    function cleanupRecordingUI() {
+      if (recordTimerId) { clearInterval(recordTimerId); recordTimerId = null; }
+      if (autoStopTimerId) { clearTimeout(autoStopTimerId); autoStopTimerId = null; }
+      if (recordingStream) {
+        recordingStream.getTracks().forEach(t => t.stop());
+        recordingStream = null;
+      }
+      micBtn.classList.remove('recording');
+      micBtn.setAttribute('aria-pressed', 'false');
+      micBtn.setAttribute('aria-label', 'Tap to start speaking about how you feel');
+      micBtnText.textContent = 'Speak';
+      micLabel.textContent = 'Tap the circle and speak for up to 15 seconds';
+    }
+
+    function stopRecording() {
+      if (mediaRecorder && mediaRecorder.state === 'recording') {
+        micLabel.textContent = 'Processing your voice check-in…';
+        mediaRecorder.stop();
+      }
+    }
+
+    async function startRecording() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+        setStatus('Voice recording is not supported in this browser. Please try one of the check-in examples below.');
+        return;
+      }
+
+      stopAudioPlayback();
+      setStatus('');
+
+      try {
+        recordingStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        recordedChunks = [];
+        const mimeType = pickSupportedMimeType();
+        mediaRecorder = mimeType
+          ? new MediaRecorder(recordingStream, { mimeType })
+          : new MediaRecorder(recordingStream);
+
+        mediaRecorder.addEventListener('dataavailable', event => {
+          if (event.data && event.data.size > 0) {
+            recordedChunks.push(event.data);
+          }
+        });
+
+        mediaRecorder.addEventListener('stop', async () => {
+          const actualMime = (mediaRecorder && mediaRecorder.mimeType) || 'audio/webm';
+          const ext = actualMime.includes('mp4') ? 'm4a' : actualMime.includes('ogg') ? 'ogg' : 'webm';
+          const blob = new Blob(recordedChunks, { type: actualMime });
+          cleanupRecordingUI();
+
+          if (!blob.size) {
+            setStatus('No sound was captured. Please tap Speak and try again.');
+            return;
+          }
+
+          const formData = new FormData();
+          formData.append('audio', blob, `checkin.${ext}`);
+          formData.append('language', selectedLanguage);
+          await doCheckin(formData);
+        });
+
+        mediaRecorder.start();
+        recordSeconds = 0;
+        micBtn.classList.add('recording');
+        micBtn.setAttribute('aria-pressed', 'true');
+        micBtn.setAttribute('aria-label', 'Listening now. Tap again when you finish speaking.');
+        micBtnText.textContent = 'Done';
+        micLabel.textContent = 'Listening calmly… 0:00 (tap circle when finished)';
+
+        recordTimerId = setInterval(() => {
+          recordSeconds += 1;
+          const secs = String(recordSeconds).padStart(2, '0');
+          micLabel.textContent = `Listening calmly… 0:${secs} (tap circle when finished)`;
+        }, 1000);
+
+        autoStopTimerId = setTimeout(stopRecording, 18000);
+      } catch (err) {
+        cleanupRecordingUI();
+        console.error('Mic error:', err);
+        setStatus('Microphone permission was not granted. Please allow microphone access or use an example below.');
+      }
+    }
+
+    // ── Event listeners (no inline onclick) ──
+    micBtn.addEventListener('click', () => {
+      if (mediaRecorder && mediaRecorder.state === 'recording') {
+        stopRecording();
+      } else {
+        startRecording();
+      }
+    });
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
+    });
+
+    document.querySelectorAll('.demo-btn').forEach(btn => {
+      btn.addEventListener('click', () => runScenario(btn.dataset.scenario));
+    });
+
+    document.getElementById('testHealthIssueBtn').addEventListener('click', () => {
+      const select = document.getElementById('healthIssueSelect');
+      if (select && select.value) {
+        runScenario(select.value);
+      }
+    });
+
+    replayVoiceBtn.addEventListener('click', () => {
+      if (currentElderText) {
+        playElderReplyAudio(currentElderAudio, currentElderText, currentElderLang);
+      }
+    });
+
+    stopVoiceBtn.addEventListener('click', stopAudioPlayback);
+
+    // ── One-tap "Copy for WhatsApp" (Invoker Commands + fallback) ──
+    const copyTimers = new WeakMap();
+    let lastCopyMsg = '';
+
+    function legacyCopy(text) {
+      const previousFocus = document.activeElement;
+      const field = Object.assign(document.createElement('textarea'), { value: text });
+      field.setAttribute('readonly', '');
+      field.style.cssText = 'position:fixed;inset-block-start:0;opacity:0';
+      document.body.append(field);
+      field.select();
+      try {
+        return Boolean(document.execCommand('copy'));
+      } catch {
+        return false;
+      } finally {
+        field.remove();
+        previousFocus?.focus({ preventScroll: true });
+      }
+    }
+
+    function reportCopy(button, ok) {
+      const tip = button.nextElementSibling;
+      clearTimeout(copyTimers.get(button));
+      button.removeAttribute('data-copied');
+      button.removeAttribute('data-failed');
+      let message = ok ? 'Copied' : 'Copy failed';
+      if (message === lastCopyMsg) message += '\u00A0';
+      lastCopyMsg = message;
+      if (tip) tip.textContent = '';
+      void button.offsetWidth;
+      button.setAttribute(ok ? 'data-copied' : 'data-failed', '');
+      if (tip) {
+        requestAnimationFrame(() => {
+          tip.textContent = message;
+        });
+      }
+      copyTimers.set(button, setTimeout(() => {
+        button.removeAttribute('data-copied');
+        button.removeAttribute('data-failed');
+        if (tip) tip.textContent = '';
+      }, 2000));
+    }
+
+    async function copyFamilyCard(button, target) {
+      if (!button || !target) return;
+      const text = target.innerText.trim();
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        reportCopy(button, true);
+      } catch {
+        reportCopy(button, legacyCopy(text));
+      }
+    }
+
+    document.addEventListener('command', (event) => {
+      if (event.command === '--copy') {
+        copyFamilyCard(event.source, event.target);
+      }
+    }, true);
+
+    if (!('CommandEvent' in window)) {
+      document.addEventListener('click', (event) => {
+        if (event.defaultPrevented) return;
+        const button = event.target.closest('button[command="--copy"]');
+        if (!button) return;
+        const target = document.getElementById(button.getAttribute('commandfor'));
+        if (target) copyFamilyCard(button, target);
+      });
+    }
+
+    loadHealthOptions();
+  </script>
+</body>
+</html>

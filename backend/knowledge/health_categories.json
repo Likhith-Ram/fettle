@@ -1,0 +1,882 @@
+[
+  {
+    "id": "fever_vector",
+    "name": "Fever & Vector-Borne Illnesses",
+    "common_conditions": [
+      "Dengue",
+      "Malaria",
+      "Chikungunya",
+      "Typhoid",
+      "Viral Fever",
+      "Scrub Typhus"
+    ],
+    "symptom_keywords": [
+      "fever",
+      "chills",
+      "shivering",
+      "rigors",
+      "body ache",
+      "joint pain with fever",
+      "retro-orbital pain",
+      "headache with fever",
+      "high temperature",
+      "eye pain with fever"
+    ],
+    "danger_symptoms": {
+      "high fever above 103": [
+        "high fever above 103",
+        "fever above 103",
+        "fever over 103",
+        "104 fever",
+        "105 fever",
+        "very high fever"
+      ],
+      "fever with stiff neck": [
+        "fever with stiff neck",
+        "stiff neck with fever",
+        "neck stiffness with fever",
+        "fever cannot bend neck",
+        "fever can't bend neck"
+      ],
+      "bleeding gums or nose with fever": [
+        "bleeding gums or nose with fever",
+        "bleeding gums with fever",
+        "nosebleed with fever",
+        "gums bleeding",
+        "nose bleeding with fever"
+      ],
+      "rash with fever and bruising": [
+        "rash with fever and bruising",
+        "fever with rash and bruising",
+        "purple spots with fever",
+        "petechiae with fever"
+      ],
+      "confusion with fever": [
+        "confusion with fever",
+        "confused with fever",
+        "delirium with fever",
+        "talking nonsense with fever"
+      ]
+    },
+    "moderate_escalations": {
+      "persistent fever with severe body/joint ache": [
+        "persistent fever with severe body/joint ache",
+        "chills",
+        "rigors",
+        "shivering with fever",
+        "joint pain with fever",
+        "severe body ache with fever",
+        "retro-orbital pain"
+      ]
+    },
+    "doctor_questions": [
+      "Which day of fever warrants a blood check or in-person clinic visit?",
+      "What signs of low fluids or platelet drop should we watch for at home?"
+    ]
+  },
+  {
+    "id": "respiratory",
+    "name": "Respiratory & Breathing Issues",
+    "common_conditions": [
+      "Influenza",
+      "Pneumonia",
+      "Bronchitis",
+      "Asthma/COPD flare",
+      "COVID-19",
+      "Tuberculosis (TB) screening signs"
+    ],
+    "symptom_keywords": [
+      "cough",
+      "cold",
+      "sore throat",
+      "phlegm",
+      "sputum",
+      "wheezing",
+      "chest congestion",
+      "runny nose",
+      "sneezing",
+      "breathlessness",
+      "throat pain"
+    ],
+    "danger_symptoms": {
+      "breathlessness": [
+        "breathlessness",
+        "trouble breathing",
+        "difficulty in breathing",
+        "out of breath",
+        "cannot catch breath",
+        "feeling breathless"
+      ],
+      "breathing difficulty": [
+        "breathing difficulty",
+        "difficulty breathing",
+        "shortness of breath",
+        "hard to breathe",
+        "cannot breathe",
+        "gasping for air",
+        "breathless at rest"
+      ],
+      "bluish lips or face": [
+        "bluish lips or face",
+        "blue lips",
+        "bluish lips",
+        "blue face",
+        "bluish nails"
+      ],
+      "choking": [
+        "choking",
+        "choking on food",
+        "unable to breathe or speak"
+      ],
+      "wheezing at rest": [
+        "wheezing at rest",
+        "severe wheezing",
+        "whistling breathing at rest"
+      ],
+      "coughing up blood": [
+        "coughing up blood",
+        "blood in cough",
+        "blood in sputum",
+        "spitting blood"
+      ]
+    },
+    "moderate_escalations": {
+      "cough lasting over 2 weeks": [
+        "cough lasting over 2 weeks",
+        "cough for 2 weeks",
+        "cough for two weeks",
+        "cough over 2 weeks",
+        "chronic cough"
+      ],
+      "cough with night sweats or weight loss": [
+        "cough with night sweats or weight loss",
+        "night sweats with cough",
+        "cough and night sweats",
+        "cough and weight loss"
+      ],
+      "noisy breathing or chest tightness": [
+        "noisy breathing or chest tightness",
+        "noisy breathing",
+        "rattling chest",
+        "mild chest tightness with cough"
+      ]
+    },
+    "doctor_questions": [
+      "Should we check oxygen levels at home, and what reading needs urgent care?",
+      "Given the cough duration, is a chest exam or sputum check advisable?"
+    ]
+  },
+  {
+    "id": "gastrointestinal",
+    "name": "Stomach, Digestion & Liver",
+    "common_conditions": [
+      "Gastroenteritis",
+      "Food Poisoning",
+      "Cholera/Severe Diarrhea",
+      "Hepatitis/Jaundice",
+      "Gastritis/Ulcer",
+      "Appendicitis signs"
+    ],
+    "symptom_keywords": [
+      "stomach pain",
+      "abdominal pain",
+      "vomiting",
+      "nausea",
+      "diarrhea",
+      "loose motion",
+      "loose motions",
+      "acidity",
+      "bloating",
+      "constipation",
+      "jaundice",
+      "yellow eyes",
+      "indigestion",
+      "gas"
+    ],
+    "danger_symptoms": {
+      "repeated vomiting": [
+        "repeated vomiting",
+        "continuous vomiting",
+        "vomiting everything",
+        "cannot keep fluids down",
+        "persistent vomiting"
+      ],
+      "blood in vomit": [
+        "blood in vomit",
+        "vomiting blood",
+        "coffee ground vomit"
+      ],
+      "blood in stool": [
+        "blood in stool",
+        "bloody stool",
+        "blood in motion",
+        "red stool"
+      ],
+      "black tarry stool": [
+        "black tarry stool",
+        "black stool",
+        "tarry stool",
+        "dark black motion"
+      ],
+      "unable to drink water": [
+        "unable to drink water",
+        "cannot drink water",
+        "unable to keep water down",
+        "refusing fluids"
+      ],
+      "severe abdominal pain": [
+        "severe abdominal pain",
+        "severe stomach pain",
+        "unbearable stomach pain",
+        "sharp lower right belly pain"
+      ],
+      "severe diarrhea with weakness": [
+        "severe diarrhea with weakness",
+        "severe loose motion with weakness",
+        "watery diarrhea with extreme weakness",
+        "dehydration from diarrhea"
+      ],
+      "not urinating for 12 hours": [
+        "not urinating for 12 hours",
+        "no urine for 12 hours",
+        "has not passed urine",
+        "not passing urine"
+      ]
+    },
+    "moderate_escalations": {
+      "yellow eyes or skin (jaundice)": [
+        "yellow eyes or skin (jaundice)",
+        "yellow eyes",
+        "yellow skin",
+        "jaundice",
+        "dark tea colored urine with yellow eyes"
+      ],
+      "watery diarrhea over 2 days": [
+        "watery diarrhea over 2 days",
+        "loose motion over 2 days",
+        "diarrhea for 3 days",
+        "loose motions for days"
+      ]
+    },
+    "doctor_questions": [
+      "How can we safely keep fluids up in small sips, and what signs of dehydration mean go to hospital?",
+      "Does this stomach symptom or yellowing need an urgent physical exam?"
+    ]
+  },
+  {
+    "id": "cardiac",
+    "name": "Heart & Blood Pressure",
+    "common_conditions": [
+      "Angina",
+      "Heart Attack warning signs",
+      "Arrhythmia/Palpitations",
+      "Hypertensive crisis",
+      "Heart failure fluid retention"
+    ],
+    "symptom_keywords": [
+      "chest pain",
+      "chest heaviness",
+      "palpitations",
+      "fast heartbeat",
+      "high blood pressure",
+      "bp high",
+      "ankle swelling",
+      "racing heart",
+      "chest discomfort"
+    ],
+    "attention_keywords": [
+      "palpitations",
+      "racing heart",
+      "fast heartbeat",
+      "high blood pressure",
+      "bp high",
+      "ankle swelling"
+    ],
+    "danger_symptoms": {
+      "chest pain": [
+        "chest pain",
+        "chest discomfort",
+        "chest heaviness",
+        "pain in chest",
+        "chest is paining"
+      ],
+      "severe chest pain": [
+        "severe chest pain",
+        "crushing chest pain",
+        "heavy chest pain",
+        "chest pain with sweating"
+      ],
+      "chest tightness": [
+        "chest tightness",
+        "tightness in chest",
+        "chest heaviness with sweating",
+        "pressure in chest"
+      ],
+      "chest pain spreading to arm or jaw": [
+        "chest pain spreading to arm or jaw",
+        "chest pain spreading to arm",
+        "pain spreading to left arm",
+        "chest pain to jaw",
+        "chest pain to neck or back"
+      ],
+      "irregular heartbeat with dizziness": [
+        "irregular heartbeat with dizziness",
+        "fast heartbeat with dizziness",
+        "palpitations with dizziness",
+        "skipping beats with giddiness"
+      ],
+      "heart palpitations with fainting": [
+        "heart palpitations with fainting",
+        "palpitations with fainting",
+        "racing heart and fainted"
+      ],
+      "sudden severe body swelling": [
+        "sudden severe body swelling",
+        "sudden swelling of whole body",
+        "rapid leg and belly swelling"
+      ]
+    },
+    "moderate_escalations": {
+      "high blood pressure with headache": [
+        "high blood pressure with headache",
+        "bp high with headache",
+        "very high bp",
+        "high bp reading"
+      ],
+      "new leg or ankle swelling": [
+        "new leg or ankle swelling",
+        "ankle swelling",
+        "swollen feet",
+        "swollen ankles",
+        "legs swelling"
+      ]
+    },
+    "doctor_questions": [
+      "Should we check blood pressure and pulse right now, and what readings require immediate emergency care?",
+      "Are any heart or blood pressure checks needed today given their age?"
+    ]
+  },
+  {
+    "id": "neurological",
+    "name": "Brain, Nerves & Balance",
+    "common_conditions": [
+      "Stroke (FAST)",
+      "Seizure/Epilepsy",
+      "Meningitis signs",
+      "Vertigo/Syncope",
+      "Severe Migraine"
+    ],
+    "symptom_keywords": [
+      "headache",
+      "dizziness",
+      "giddiness",
+      "spinning",
+      "vertigo",
+      "numbness",
+      "tingling",
+      "confusion",
+      "memory loss",
+      "fainting",
+      "tremor",
+      "shaking"
+    ],
+    "attention_keywords": [
+      "dizziness",
+      "giddiness",
+      "vertigo",
+      "numbness",
+      "memory loss"
+    ],
+    "danger_symptoms": {
+      "confusion": [
+        "confusion",
+        "confused",
+        "disoriented",
+        "not recognizing family",
+        "sudden memory loss"
+      ],
+      "seizure": [
+        "seizure",
+        "seizures",
+        "fits",
+        "convulsions",
+        "jerking fits"
+      ],
+      "unconsciousness": [
+        "unconsciousness",
+        "unconscious",
+        "passed out",
+        "unresponsive"
+      ],
+      "unable to wake up": [
+        "unable to wake up",
+        "cannot wake up",
+        "won't wake up",
+        "not waking up"
+      ],
+      "slurred speech": [
+        "slurred speech",
+        "trouble speaking",
+        "cannot speak clearly",
+        "speech slurring"
+      ],
+      "face drooping": [
+        "face drooping",
+        "drooping face",
+        "mouth crooked",
+        "one side of face drooping"
+      ],
+      "numbness on one side": [
+        "numbness on one side",
+        "one side numb",
+        "arm or leg numb on one side"
+      ],
+      "weakness on one side": [
+        "weakness on one side",
+        "one side weak",
+        "cannot lift one arm",
+        "arm weakness on one side"
+      ],
+      "sudden severe headache": [
+        "sudden severe headache",
+        "worst headache of life",
+        "thunderclap headache",
+        "sudden unbearable headache"
+      ],
+      "sudden vision loss": [
+        "sudden vision loss",
+        "sudden blindness",
+        "cannot see suddenly",
+        "lost vision suddenly"
+      ],
+      "sudden inability to walk": [
+        "sudden inability to walk",
+        "suddenly cannot walk",
+        "lost balance suddenly"
+      ],
+      "fainting": [
+        "fainting",
+        "fainted",
+        "blacked out",
+        "collapsed"
+      ],
+      "severe dizziness": [
+        "severe dizziness",
+        "severe giddiness",
+        "unable to stand from spinning"
+      ]
+    },
+    "moderate_escalations": {
+      "persistent dizziness or spinning": [
+        "persistent dizziness or spinning",
+        "persistent giddiness",
+        "room spinning",
+        "vertigo lasting hours",
+        "ongoing dizziness"
+      ]
+    },
+    "doctor_questions": [
+      "How can we prevent a fall while they feel dizzy, and when should they be seen urgently?",
+      "Could any recent blood pressure or blood sugar change be linked to this giddiness or headache?"
+    ]
+  },
+  {
+    "id": "metabolic_endocrine",
+    "name": "Blood Sugar, Thyroid & Hydration",
+    "common_conditions": [
+      "Diabetes (Hypoglycemia / Hyperglycemia / DKA)",
+      "Thyroid issues",
+      "Severe Dehydration"
+    ],
+    "symptom_keywords": [
+      "sugar",
+      "blood sugar",
+      "diabetes",
+      "diabetic",
+      "excessive thirst",
+      "frequent urination",
+      "sweating with shakiness",
+      "fatigue",
+      "weakness",
+      "thyroid",
+      "heat stroke",
+      "sunstroke",
+      "heat exhaustion"
+    ],
+    "attention_keywords": [
+      "blood sugar",
+      "diabetic",
+      "excessive thirst",
+      "heat exhaustion"
+    ],
+    "danger_symptoms": {
+      "heat stroke": [
+        "heat stroke",
+        "sunstroke",
+        "hot dry skin with confusion"
+      ],
+      "very high blood sugar": [
+        "very high blood sugar",
+        "blood sugar above 300",
+        "sugar above 400",
+        "extremely high sugar"
+      ],
+      "very low blood sugar": [
+        "very low blood sugar",
+        "blood sugar below 70",
+        "sugar dropped low",
+        "hypoglycemia"
+      ],
+      "fruity breath with confusion": [
+        "fruity breath with confusion",
+        "fruity smell on breath",
+        "sweet smelling breath with confusion"
+      ],
+      "excessive thirst with confusion": [
+        "excessive thirst with confusion",
+        "extreme thirst and confused"
+      ],
+      "sweating and shaking with confusion": [
+        "sweating and shaking with confusion",
+        "cold sweat and shakiness with confusion",
+        "shaky and confused"
+      ]
+    },
+    "moderate_escalations": {
+      "uncontrolled blood sugar reading": [
+        "uncontrolled blood sugar reading",
+        "high blood sugar",
+        "sugar fluctuating",
+        "blood sugar not controlled"
+      ],
+      "diabetic foot sore or ulcer": [
+        "diabetic foot sore or ulcer",
+        "foot ulcer",
+        "non healing foot sore",
+        "diabetic foot wound"
+      ]
+    },
+    "doctor_questions": [
+      "How often should we check blood sugar today, and what range means go to emergency care?",
+      "Should any foot sore or ongoing weakness be checked in person this week?"
+    ]
+  },
+  {
+    "id": "urinary_renal",
+    "name": "Urinary & Kidney Health",
+    "common_conditions": [
+      "Urinary Tract Infection (UTI)",
+      "Kidney Stones",
+      "Acute Urinary Retention",
+      "Kidney swelling"
+    ],
+    "symptom_keywords": [
+      "urine",
+      "urination",
+      "burning urination",
+      "flank pain",
+      "kidney pain",
+      "frequent urination",
+      "cloudy urine",
+      "painful urination"
+    ],
+    "danger_symptoms": {
+      "blood in urine": [
+        "blood in urine",
+        "red urine",
+        "pink urine",
+        "passing blood in urine"
+      ],
+      "unable to urinate with pain": [
+        "unable to urinate with pain",
+        "cannot pass urine with pain",
+        "blocked urine with pain"
+      ],
+      "not urinating for 12 hours": [
+        "not urinating for 12 hours",
+        "no urine for 12 hours",
+        "not passing urine"
+      ]
+    },
+    "moderate_escalations": {
+      "burning urination with fever or back pain": [
+        "burning urination with fever or back pain",
+        "burning urination with fever",
+        "burning urine and back pain",
+        "kidney pain with fever"
+      ]
+    },
+    "doctor_questions": [
+      "Should we collect a urine sample before visiting the clinic?",
+      "What signs of a spreading kidney infection or blockage mean we should seek urgent care?"
+    ]
+  },
+  {
+    "id": "musculoskeletal_trauma",
+    "name": "Falls, Bones, Joints & Injuries",
+    "common_conditions": [
+      "Falls",
+      "Fractures",
+      "Osteoarthritis/Joint Pain",
+      "Back Pain",
+      "Burns",
+      "Deep Wounds"
+    ],
+    "symptom_keywords": [
+      "fall",
+      "fell",
+      "joint pain",
+      "knee pain",
+      "back pain",
+      "swelling",
+      "sprain",
+      "fracture",
+      "wound",
+      "cut",
+      "burn",
+      "bruise",
+      "injury"
+    ],
+    "attention_keywords": [
+      "fall",
+      "fell",
+      "fracture",
+      "burn",
+      "wound"
+    ],
+    "danger_symptoms": {
+      "fall with head injury": [
+        "fall with head injury",
+        "fell and hit head",
+        "hit head in fall",
+        "head injury after fall"
+      ],
+      "fall unable to move": [
+        "fall unable to move",
+        "fell and cannot get up",
+        "cannot move after fall",
+        "cannot stand after fall"
+      ],
+      "heavy bleeding from wound": [
+        "heavy bleeding from wound",
+        "deep cut bleeding heavily",
+        "profuse bleeding from wound"
+      ],
+      "bone visible through skin": [
+        "bone visible through skin",
+        "open fracture",
+        "bone sticking out"
+      ],
+      "severe burn": [
+        "severe burn",
+        "large burn",
+        "deep burn",
+        "burn with blisters over large area"
+      ],
+      "bleeding that won't stop": [
+        "bleeding that won't stop",
+        "bleeding won't stop",
+        "uncontrolled bleeding",
+        "continuous bleeding"
+      ]
+    },
+    "moderate_escalations": {
+      "infected wound with pus or warmth": [
+        "infected wound with pus or warmth",
+        "wound with pus",
+        "pus from wound",
+        "warm swollen wound"
+      ],
+      "unable to put weight on leg after fall": [
+        "unable to put weight on leg after fall",
+        "cannot bear weight",
+        "unable to walk on leg after fall"
+      ]
+    },
+    "doctor_questions": [
+      "Should we avoid moving the injured limb or get an X-ray before letting them walk?",
+      "What signs of delayed concussion or wound infection should we monitor over the next 48 hours?"
+    ]
+  },
+  {
+    "id": "skin_allergic",
+    "name": "Skin & Allergic Reactions",
+    "common_conditions": [
+      "Anaphylaxis",
+      "Drug Allergy",
+      "Shingles (Herpes Zoster)",
+      "Cellulitis",
+      "Fungal/Bacterial Skin Infection"
+    ],
+    "symptom_keywords": [
+      "rash",
+      "itching",
+      "hives",
+      "allergy",
+      "swelling",
+      "blister",
+      "skin infection",
+      "boil",
+      "redness",
+      "rashes"
+    ],
+    "danger_symptoms": {
+      "swelling of face or throat": [
+        "swelling of face or throat",
+        "swollen face",
+        "swollen lips",
+        "throat swelling"
+      ],
+      "tongue swelling": [
+        "tongue swelling",
+        "swollen tongue"
+      ],
+      "rash spreading fast": [
+        "rash spreading fast",
+        "fast spreading rash",
+        "hives spreading rapidly"
+      ],
+      "difficulty breathing after food or medicine": [
+        "difficulty breathing after food or medicine",
+        "allergic reaction breathing trouble",
+        "breathing trouble after medicine"
+      ]
+    },
+    "moderate_escalations": {
+      "painful blistering rash on one side of body": [
+        "painful blistering rash on one side of body",
+        "blisters on one side",
+        "burning rash on one side"
+      ],
+      "spreading warm red skin patch": [
+        "spreading warm red skin patch",
+        "red warm swelling on skin",
+        "spreading skin redness"
+      ]
+    },
+    "doctor_questions": [
+      "Could this rash or swelling be linked to a new food, soap, or medicine they started recently?",
+      "Does this skin patch or blistering need an early in-person look?"
+    ]
+  },
+  {
+    "id": "ent_eye_oral",
+    "name": "Ear, Nose, Throat, Eye & Dental",
+    "common_conditions": [
+      "Ear Infection",
+      "Sinusitis",
+      "Tonsillitis",
+      "Conjunctivitis",
+      "Acute Glaucoma/Vision Loss",
+      "Dental Abscess"
+    ],
+    "symptom_keywords": [
+      "ear pain",
+      "ear discharge",
+      "sinus",
+      "eye pain",
+      "red eye",
+      "blurred vision",
+      "toothache",
+      "gum swelling",
+      "difficulty swallowing",
+      "earache"
+    ],
+    "attention_keywords": [
+      "blurred vision",
+      "eye pain"
+    ],
+    "danger_symptoms": {
+      "difficulty swallowing": [
+        "difficulty swallowing",
+        "unable to swallow",
+        "cannot swallow water or saliva"
+      ],
+      "sudden vision loss": [
+        "sudden vision loss",
+        "sudden loss of vision",
+        "cannot see out of one eye"
+      ],
+      "severe eye pain with blurred vision": [
+        "severe eye pain with blurred vision",
+        "eye pain with halos or blurred vision",
+        "sudden painful red eye with blurred vision"
+      ]
+    },
+    "moderate_escalations": {
+      "tooth or jaw swelling with fever": [
+        "tooth or jaw swelling with fever",
+        "swollen jaw with fever",
+        "gum swelling with fever",
+        "dental swelling with fever"
+      ],
+      "ear discharge with pain": [
+        "ear discharge with pain",
+        "pus from ear with pain",
+        "fluid leaking from ear with pain"
+      ]
+    },
+    "doctor_questions": [
+      "Should this eye, ear, or jaw symptom be checked promptly by a specialist?",
+      "What changes in vision or swallowing require immediate emergency care?"
+    ]
+  },
+  {
+    "id": "bites_toxic",
+    "name": "Bites, Stings & Poisoning",
+    "common_conditions": [
+      "Snake Bite",
+      "Scorpion Sting",
+      "Dog/Animal Bite (Rabies risk)",
+      "Insect Envenomation",
+      "Chemical/Poisoning"
+    ],
+    "symptom_keywords": [
+      "bite",
+      "sting",
+      "snake",
+      "scorpion",
+      "dog bite",
+      "monkey bite",
+      "cat bite",
+      "poison",
+      "swallowed chemical",
+      "bitten"
+    ],
+    "danger_symptoms": {
+      "snake bite": [
+        "snake bite",
+        "bitten by snake",
+        "snakebite"
+      ],
+      "scorpion sting": [
+        "scorpion sting",
+        "stung by scorpion"
+      ],
+      "dog bite": [
+        "dog bite",
+        "bitten by dog",
+        "stray dog bite"
+      ],
+      "animal bite": [
+        "animal bite",
+        "monkey bite",
+        "cat bite",
+        "rat bite",
+        "bitten by animal"
+      ],
+      "swallowed poison or chemical": [
+        "swallowed poison or chemical",
+        "drank poison",
+        "swallowed chemical",
+        "pesticide poisoning",
+        "cleaning liquid swallowed"
+      ]
+    },
+    "moderate_escalations": {},
+    "doctor_questions": [
+      "Should we go directly to the nearest emergency hospital for anti-venom, wound care, or rabies shots?",
+      "What first-aid steps are safe to do (and avoid) while heading to the hospital?"
+    ]
+  }
+]

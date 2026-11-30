@@ -1,0 +1,39 @@
+# Health Check-In — Docker Compose
+# Usage:
+#   1. Copy .env.example to .env and add your SARVAM_API_KEY
+#   2. docker compose up --build
+#   3. Open http://localhost:3000
+
+services:
+  backend:
+    build: ./backend
+    container_name: checkin-backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - PYTHONDONTWRITEBYTECODE=1
+      - PYTHONUNBUFFERED=1
+    volumes:
+      # Hot-reload during development
+      - ./backend:/app
+      - ./demo_audio:/app/demo_audio:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/')"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  frontend:
+    build: ./frontend
+    container_name: checkin-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
