@@ -117,12 +117,6 @@ _ELDER_SUGGESTIONS: dict[str, dict[str, str]] = {
     },
 }
 
-_FAMILY_NOTIFIED_SUFFIX: dict[str, str] = {
-    "en": "I have informed your family.",
-    "hi": "\u092E\u0948\u0902\u0928\u0947 \u0906\u092A\u0915\u0947 \u092A\u0930\u093F\u0935\u093E\u0930 \u0915\u094B \u092C\u0924\u093E \u0926\u093F\u092F\u093E \u0939\u0948\u0964",  # NEEDS NATIVE REVIEW
-    "te": "\u0C28\u0C47\u0C28\u0C41 \u0C2E\u0C40 \u0C15\u0C41\u0C1F\u0C41\u0C02\u0C2C\u0C3E\u0C28\u0C3F\u0C15\u0C3F \u0C24\u0C46\u0C32\u0C3F\u0C2F\u0C1C\u0C47\u0C36\u0C3E\u0C28\u0C41.",  # NEEDS NATIVE REVIEW
-}
-
 _UNCLEAR_ELDER_SUGGESTIONS: dict[str, str] = {
     "en": (
         "I could not hear clearly. Please tap the mic and try again slowly, "
@@ -415,20 +409,17 @@ def get_elder_suggestion(
     language: str = "en",
     *,
     unclear: bool = False,
-    family_notified: bool = False,
 ) -> str:
     """Return calm spoken suggestion text for the elder. Max 2 tips.
 
     Parameters
     ----------
     level : str
-        Internal risk level: ``"green"``, ``"yellow"``, ``"red"``, or ``"emergency"``.
+        Internal risk level: ``"green"``, ``"yellow"``, ``"red"``, ``"emergency"``, or ``"crisis"``.
     language : str
         Language code: ``"en"``, ``"hi"``, ``"te"`` (or BCP-47 like ``"te-IN"``).
     unclear : bool
         When True, returns the calm "please try again" suggestion.
-    family_notified : bool
-        When True, appends a calm line confirming the family was informed.
     """
     lang = normalize_language(language)
     if unclear:
@@ -437,13 +428,6 @@ def get_elder_suggestion(
         lvl = level.lower().strip()
         suggestions = _ELDER_SUGGESTIONS.get(lvl, _ELDER_SUGGESTIONS["yellow"])
         text = suggestions.get(lang, suggestions["en"])
-
-    if family_notified:
-        suffix = _FAMILY_NOTIFIED_SUFFIX.get(lang, _FAMILY_NOTIFIED_SUFFIX["en"])
-        if "\U0001F64F" in text:
-            text = text.replace("\U0001F64F", f"{suffix} \U0001F64F")
-        else:
-            text = f"{text} {suffix}"
 
     return _sanitize_elder_text(text)
 

@@ -1021,8 +1021,7 @@
       if (data.risk.level === 'RED') card.classList.add('red-bg');
 
       const fc = data.family_card || {};
-      const notifiedTag = data.family_notified ? ' · Family Notified' : '';
-      document.getElementById('familyLevelTag').textContent = `${data.risk.level} · Score ${data.risk.score}${notifiedTag}`;
+      document.getElementById('familyLevelTag').textContent = `${data.risk.level} · Score ${data.risk.score}`;
       document.getElementById('familyHeadline').textContent = fc.headline || 'Family Health Check-In Summary';
 
       fillList(

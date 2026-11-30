@@ -23,7 +23,6 @@ from config import ALLOWED_ORIGINS, DEMO_MODE, FAMILY_LANGUAGE, MAX_AUDIO_BYTES,
 from extract import SAFE_DEFAULTS, extract_health_data_with_status
 from health_issues import list_all_categories, match_categories
 from lexicon import scan_transcript_safety_net
-from notify import format_family_notification, notify_family
 from rules import classify
 from stt import transcribe_audio
 from templates import get_elder_suggestion, get_family_card, normalize_language
@@ -323,7 +322,6 @@ class CheckinResponse(BaseModel):
     elder_text: Optional[str] = None
     elder_audio: Optional[str] = None
     family_card: Optional[dict] = None
-    family_notified: bool = False
     demo_mode: bool = False
 
 
@@ -346,7 +344,7 @@ async def _build_response_from_extracted(
     family_language: str | None = None,
     demo_mode: bool = False,
 ) -> CheckinResponse:
-    """Classify *extracted*, notify family if warranted, and build elder + family outputs."""
+    """Classify *extracted* and build calm elder response + family card."""
     risk = classify(extracted)
     categories = (
         risk.categories
@@ -380,15 +378,10 @@ async def _build_response_from_extracted(
         unclear=unclear,
     )
 
-    family_notified = False
-    if level in ("YELLOW", "RED") and not demo_mode:
-        family_notified = await notify_family(format_family_notification(family_card))
-
     elder_text = get_elder_suggestion(
         tier,
         language,
         unclear=unclear,
-        family_notified=family_notified,
     )
     elder_audio = (
         None
@@ -411,7 +404,6 @@ async def _build_response_from_extracted(
         elder_text=elder_text,
         elder_audio=elder_audio,
         family_card=family_card,
-        family_notified=family_notified,
         demo_mode=demo_mode,
     )
 
@@ -446,15 +438,10 @@ async def _build_unclear_yellow_response(
         card_lang,
         unclear=True,
     )
-    family_notified = False
-    if not demo_mode:
-        family_notified = await notify_family(format_family_notification(family_card))
-
     elder_text = get_elder_suggestion(
         "YELLOW",
         language,
         unclear=True,
-        family_notified=family_notified,
     )
     elder_audio = (
         None
@@ -476,7 +463,6 @@ async def _build_unclear_yellow_response(
         elder_text=elder_text,
         elder_audio=elder_audio,
         family_card=family_card,
-        family_notified=family_notified,
         demo_mode=demo_mode,
     )
 
@@ -501,15 +487,10 @@ async def _build_crisis_response(
         card_lang,
         unclear=False,
     )
-    family_notified = False
-    if not demo_mode:
-        family_notified = await notify_family(format_family_notification(family_card))
-
     elder_text = get_elder_suggestion(
         "crisis",
         language,
         unclear=False,
-        family_notified=family_notified,
     )
     elder_audio = (
         None
@@ -531,7 +512,6 @@ async def _build_crisis_response(
         elder_text=elder_text,
         elder_audio=elder_audio,
         family_card=family_card,
-        family_notified=family_notified,
         demo_mode=demo_mode,
     )
 

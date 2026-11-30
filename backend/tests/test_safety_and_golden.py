@@ -2,7 +2,7 @@
 Golden transcript & safety-fix tests covering:
   - RED vs emergency split (108/hospital vs same-day doctor)
   - Severity-sorted reasons (danger signs never dropped by [:3])
-  - Family notification (notify.py) + honest elder wording
+  - Honest elder wording (never falsely claims notification was sent)
   - Extraction negation, weeks/months/today durations, third-party age
   - Age 75+ tier, FAMILY_LANGUAGE override, DEMO_MODE hash matching, timeouts
 """
@@ -26,7 +26,6 @@ import extract
 import health_issues
 import lexicon
 import main
-import notify
 import rules
 import stt
 import templates
@@ -103,45 +102,15 @@ def test_age_75_plus_tier():
     assert r75.score == 2 and r75.level == "YELLOW"
 
 
-# ─── 2. Family notification & honest elder wording ────────────────────────────
+# ─── 2. Honest elder wording (never falsely promises notification sent) ───────
 
 def test_elder_wording_honest_about_family_notification():
-    """Elder text only says 'I have informed your family' when family_notified=True."""
-    without_notify = templates.get_elder_suggestion("yellow", "en", family_notified=False)
-    with_notify = templates.get_elder_suggestion("yellow", "en", family_notified=True)
-    assert "informed your family" not in without_notify.lower()
-    assert "informed your family" in with_notify.lower()
-
-
-def test_notify_family_returns_false_when_unconfigured(monkeypatch):
-    monkeypatch.delenv("FAMILY_TG_TOKEN", raising=False)
-    monkeypatch.delenv("FAMILY_TG_CHAT_ID", raising=False)
-    ok = asyncio.run(notify.notify_family("Test alert"))
-    assert ok is False
-
-
-def test_notify_family_sends_telegram_when_configured(monkeypatch):
-    monkeypatch.setenv("FAMILY_TG_TOKEN", "fake-token")
-    monkeypatch.setenv("FAMILY_TG_CHAT_ID", "123456")
-
-    class _FakeResp:
-        status_code = 200
-
-    class _FakeClient:
-        def __init__(self, *args, **kwargs):
-            pass
-        async def __aenter__(self):
-            return self
-        async def __aexit__(self, *args):
-            return False
-        async def post(self, url, json=None):
-            assert "botfake-token/sendMessage" in url
-            assert json["chat_id"] == "123456"
-            return _FakeResp()
-
-    with patch("notify.httpx.AsyncClient", _FakeClient):
-        ok = asyncio.run(notify.notify_family("Update on Amma"))
-    assert ok is True
+    """Elder text never falsely states 'I have informed your family' or promises unverified alerts."""
+    for tier in ("green", "yellow", "red", "emergency", "crisis"):
+        for lang in ("en", "hi", "te"):
+            msg = templates.get_elder_suggestion(tier, lang)
+            assert "informed your family" not in msg.lower()
+            assert "everything will be fine" not in msg.lower()
 
 
 # ─── 3. Golden transcripts: negation, weeks, third-party age (EN/HI/TE) ───────
@@ -363,28 +332,6 @@ def test_reload_knowledge_keeps_previous_on_corrupt_json(monkeypatch):
     with patch("health_issues._load_categories_from_json", side_effect=ValueError("bad json")):
         health_issues.reload_knowledge()
     assert len(health_issues.HEALTH_CATEGORIES) == before_count
-
-
-def test_notify_family_never_logs_bot_token_on_error(monkeypatch, caplog):
-    """Network errors in Telegram notify must not leak the secret FAMILY_TG_TOKEN in logs."""
-    secret_token = "123456789:SECRET_BOT_TOKEN_XYZ"
-    monkeypatch.setenv("FAMILY_TG_TOKEN", secret_token)
-    monkeypatch.setenv("FAMILY_TG_CHAT_ID", "99999")
-
-    class _FailingClient:
-        def __init__(self, *args, **kwargs):
-            pass
-        async def __aenter__(self):
-            return self
-        async def __aexit__(self, *args):
-            return False
-        async def post(self, url, json=None):
-            raise RuntimeError(f"Connection failed for {url}")
-
-    with patch("notify.httpx.AsyncClient", _FailingClient), caplog.at_level("WARNING"):
-        ok = asyncio.run(notify.notify_family("Test alert"))
-    assert ok is False
-    assert secret_token not in caplog.text
 
 
 def test_checkin_security_headers_no_store():

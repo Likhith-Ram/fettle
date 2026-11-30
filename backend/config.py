@@ -76,7 +76,6 @@ RULES_CONFIG = {
 DEMO_MODE = os.getenv("DEMO_MODE", "0") == "1"
 SARVAM_TIMEOUT_SECONDS = float(os.getenv("SARVAM_TIMEOUT_SECONDS", "15"))
 FAMILY_LANGUAGE = os.getenv("FAMILY_LANGUAGE", "").strip().lower()  # "" = match elder language
-ELDER_NAME = os.getenv("ELDER_NAME", "Amma/Nanna").strip() or "Elder"
 
 # Comma-separated allowed CORS origins (defaults cover Docker, Vite, and local dev)
 ALLOWED_ORIGINS = [
