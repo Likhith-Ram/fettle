@@ -14,11 +14,10 @@ from __future__ import annotations
 import asyncio
 import io
 import logging
-import os
 import re
 from pathlib import Path
 
-from config import SARVAM_API_KEY, SARVAM_TIMEOUT_SECONDS, STT_MODE, STT_MODEL
+from config import SARVAM_TIMEOUT_SECONDS, STT_MODE, STT_MODEL, env_flag, get_api_key
 
 logger = logging.getLogger(__name__)
 
@@ -35,18 +34,6 @@ def _safe_error(error_msg: str) -> dict:
     """Return a fallback dict with an ``error`` key attached."""
     logger.error("STT error: %s", error_msg)
     return {**_SAFE_FALLBACK, "error": error_msg}
-
-
-def _is_mock_stt() -> bool:
-    """Return True when MOCK_STT is enabled via environment variable."""
-    return os.getenv("MOCK_STT", "").strip().lower() in ("1", "true", "yes")
-
-
-def _get_api_key() -> str:
-    """Return the configured Sarvam API key."""
-    if "SARVAM_API_KEY" in os.environ:
-        return os.environ["SARVAM_API_KEY"]
-    return SARVAM_API_KEY
 
 
 def _normalize_lang_code(raw_code: str | None) -> str:
@@ -137,14 +124,14 @@ async def transcribe_audio(
         ``{"transcript": str, "language": str, "language_code": str}`` on success.
         ``{"transcript": "", "language": "unknown", "error": str}`` on failure.
     """
-    if _is_mock_stt():
+    if env_flag("MOCK_STT"):
         logger.info("MOCK_STT enabled — returning canned transcript")
         return _MOCK_RESPONSE.copy()
 
     if not audio_bytes:
         return _safe_error("No audio data provided")
 
-    api_key = _get_api_key()
+    api_key = get_api_key()
     if not api_key:
         return _safe_error("SARVAM_API_KEY is not configured")
 

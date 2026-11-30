@@ -17,18 +17,18 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
-import os
 import re
 from typing import Literal, Optional
 
 from pydantic import BaseModel, Field, ValidationError
 
-from config import LLM_MODEL, SARVAM_API_KEY, SARVAM_TIMEOUT_SECONDS
+from config import LLM_MODEL, SARVAM_TIMEOUT_SECONDS, env_flag, get_api_key
 from lexicon import (
     MULTILINGUAL_DANGER_MAP,
     MULTILINGUAL_SYMPTOM_MAP,
     SPOKEN_NUMBERS,
     is_negated,
+    scan_transcript_safety_net,
 )
 
 logger = logging.getLogger(__name__)
@@ -70,6 +70,13 @@ class HealthExtraction(BaseModel):
     )
     temperature_f: Optional[float] = Field(
         None, ge=85.0, le=115.0, description="Body temperature in Fahrenheit if stated"
+    )
+    medicine_requested: bool = Field(
+        False, description="True if speaker asks for a tablet/medicine recommendation"
+    )
+    known_conditions: list[str] = Field(
+        default_factory=list,
+        description="Chronic conditions or allergies explicitly mentioned (e.g. diabetes, high bp, kidney, liver, ulcer, blood_thinner, asthma, pregnancy, allergy)",
     )
 
 
@@ -131,6 +138,15 @@ _JSON_SCHEMA_SPEC: dict = {
                     "type": ["number", "null"],
                     "description": "Body temperature in Fahrenheit if stated (convert Celsius to Fahrenheit), or null.",
                 },
+                "medicine_requested": {
+                    "type": "boolean",
+                    "description": "True if speaker asks what tablet or medicine to take; otherwise false.",
+                },
+                "known_conditions": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Known chronic conditions or states explicitly mentioned (diabetes, high bp, kidney, liver, ulcer, blood_thinner, asthma, pregnancy, allergy).",
+                },
             },
             "required": [
                 "age",
@@ -141,6 +157,8 @@ _JSON_SCHEMA_SPEC: dict = {
                 "medicine_mentioned",
                 "danger_symptoms",
                 "temperature_f",
+                "medicine_requested",
+                "known_conditions",
             ],
             "additionalProperties": False,
         },
@@ -156,28 +174,18 @@ _SYSTEM_PROMPT = (
     "Convert spoken numbers in any language to integers. "
     "Convert durations to integer days: 'today' or 'since this morning' = 1, a week = 7, a month = 30. "
     "If a body temperature is stated, convert Celsius to Fahrenheit and set temperature_f (otherwise null). "
+    "Set medicine_requested to true if the speaker asks what tablet, pill, or medicine to take; otherwise false. "
+    "List any explicitly mentioned conditions or allergies in known_conditions (e.g. diabetes, high bp, kidney, liver, ulcer, blood_thinner, asthma, pregnancy, allergy). "
     "Translate all stated symptoms and primary_complaint into concise lowercase English phrases in the symptoms array, "
     "and always leave danger_symptoms as [] (rules classify risk, not you). "
-    "For medicine_mentioned: use 'leftover_pill' if they mention taking an old, saved, "
+    "For medicine_mentioned: use 'leftover_pill' if they took/have an old, saved, "
     "leftover, or home/neighbour tablet/pill; 'injection' for any injection/shot; "
-    "'other_medicine' for other medicines; 'none' if no medicine or they took none."
+    "'other_medicine' only if they already took another medicine; 'none' if they have taken none or are only asking."
 )
 
 # ---------------------------------------------------------------------------
 # Helpers & Mock mode — shared lexicon regex extraction for offline testing
 # ---------------------------------------------------------------------------
-
-
-def _is_mock_extract() -> bool:
-    """Return True when MOCK_EXTRACT is enabled via environment variable."""
-    return os.getenv("MOCK_EXTRACT", "").strip().lower() in ("1", "true", "yes")
-
-
-def _get_api_key() -> str:
-    """Return the configured Sarvam API key."""
-    if "SARVAM_API_KEY" in os.environ:
-        return os.environ["SARVAM_API_KEY"]
-    return SARVAM_API_KEY
 
 
 def _replace_spoken_numbers(text: str) -> str:
@@ -291,7 +299,12 @@ def _mock_extract(transcript: str) -> dict:
         if 95.0 <= raw_val <= 112.0:
             result["temperature_f"] = raw_val
 
-    # Medicine
+    # Medicine intent & chronic conditions from shared lexicon
+    net = scan_transcript_safety_net(transcript)
+    result["medicine_requested"] = net["medicine_requested"]
+    result["known_conditions"] = net["known_conditions"]
+
+    # Medicine already taken
     if any(
         w in text
         for w in (
@@ -302,7 +315,9 @@ def _mock_extract(transcript: str) -> dict:
         result["medicine_mentioned"] = "leftover_pill"
     elif any(w in text for w in ("injection", "इंजेक्शन", "ఇంజెక్షన్", "సూది")):
         result["medicine_mentioned"] = "injection"
-    elif any(w in text for w in ("medicine", "tablet", "pill", "दवाई", "गोली", "మందు", "మాత్ర")):
+    elif not result["medicine_requested"] and any(
+        w in text for w in ("medicine", "tablet", "pill", "दवाई", "गोली", "మందు", "మాత్ర")
+    ):
         result["medicine_mentioned"] = "other_medicine"
 
     # Danger symptoms (skip negated phrases)
@@ -382,6 +397,7 @@ def _has_extracted_info(extracted: dict) -> bool:
         or extracted.get("symptom_days") is not None
         or extracted.get("household_sick_count") is not None
         or extracted.get("temperature_f") is not None
+        or extracted.get("medicine_requested") is True
         or extracted.get("medicine_mentioned", "none") != "none"
     )
 
@@ -413,14 +429,14 @@ async def extract_health_data_with_status(
         logger.warning("Unusable short transcript — returning safe defaults")
         return dict(SAFE_DEFAULTS), False, "Transcript too short to understand"
 
-    if _is_mock_extract():
+    if env_flag("MOCK_EXTRACT"):
         logger.info("MOCK_EXTRACT enabled — using regex extraction")
         extracted = _mock_extract(transcript)
         if not _has_extracted_info(extracted):
             return dict(SAFE_DEFAULTS), False, "No health details recognized in transcript"
         return extracted, True, None
 
-    api_key = _get_api_key()
+    api_key = get_api_key()
     if not api_key:
         logger.error("SARVAM_API_KEY is not configured — returning safe defaults")
         return dict(SAFE_DEFAULTS), False, "SARVAM_API_KEY is not configured"

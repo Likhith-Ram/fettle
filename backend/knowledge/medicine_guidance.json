@@ -1,0 +1,281 @@
+{
+  "domains": {
+    "fever_vector": {
+      "allow_otc": true,
+      "block_if_symptoms": ["yellow eyes", "jaundice", "vomiting", "bleeding", "rash"],
+      "safe_options": {
+        "en": [
+          "Ask a pharmacist or doctor about plain single-ingredient paracetamol only for mild fever, alongside plenty of clean fluids."
+        ],
+        "hi": [
+          "हल्के बुखार में साफ पानी के साथ सादी सिंगल-इन्ग्रेडिएंट पेरासिटामोल के बारे में फार्मासिस्ट या डॉक्टर से पूछें।"
+        ],
+        "te": [
+          "తేలికపాటి జ్వరం కోసం మంచినీరు తాగుతూనే, సాధారణ పారాసెటమాల్ మాత్ర గురించి ఫార్మసిస్ట్ లేదా డాక్టర్‌ని అడగండి."
+        ]
+      },
+      "avoid": {
+        "en": [
+          "Avoid ibuprofen, diclofenac, nimesulide, leftover antibiotics, or antivirals in fever — especially during dengue or viral season."
+        ],
+        "hi": [
+          "बुखार में आइबुप्रोफेन, डिक्लोफेनाक, निमेसुलाइड, बची हुई एंटीबायोटिक या एंटीवायरल दवा न लें।"
+        ],
+        "te": [
+          "జ్వరంలో ఐబూప్రోఫెన్, డైక్లోఫెనాక్, పాత యాంటీబయోటిక్స్ లేదా యాంటీవైరల్ మందులు స్వయంగా వేసుకోకండి."
+        ]
+      }
+    },
+    "respiratory": {
+      "allow_otc": true,
+      "block_if_symptoms": ["wheezing", "chest tightness", "breathlessness", "breathing difficulty"],
+      "safe_options": {
+        "en": [
+          "Use warm salt-water gargles and plain steam; ask a pharmacist about a simple soothing lozenge or non-drowsy antihistamine."
+        ],
+        "hi": [
+          "गुनगुने नमक के पानी से गरारे और सादी भाप लें; फार्मासिस्ट से साधारण लॉज़ेंज या नॉन-ड्राउज़ी एंटीहिस्टामाइन के बारे में पूछें।"
+        ],
+        "te": [
+          "గోరువెచ్చని ఉప్పునీటి పుక్కిలింపు మరియు ఆవిరి పట్టండి; సాధారణ లోజెంజ్ లేదా మత్తు లేని అలర్జీ మాత్ర గురించి ఫార్మసిస్ట్‌ని అడగండి."
+        ]
+      },
+      "avoid": {
+        "en": [
+          "Avoid leftover antibiotics, antivirals, steroid tablets, or multi-drug decongestant cold pills if you have high BP."
+        ],
+        "hi": [
+          "बची हुई एंटीबायोटिक, एंटीवायरल, स्टेरॉयड गोलियां न लें; हाई बीपी हो तो जुकाम की डीकन्जेस्टेंट दवाओं से बचें।"
+        ],
+        "te": [
+          "పాత యాంటీబయోటిక్స్, యాంటీవైరల్ లేదా స్టెరాయిడ్ మాత్రలు వాడకండి; బీపీ ఉంటే జలుబు డీకంజెస్టెంట్ మాత్రలు జాగ్రత్తగా ఉండాలి."
+        ]
+      }
+    },
+    "gastrointestinal": {
+      "allow_otc": true,
+      "block_if_symptoms": ["vomiting", "yellow eyes", "jaundice", "blood in vomit", "blood in stool", "severe abdominal pain"],
+      "safe_options": {
+        "en": [
+          "For loose motions, sip WHO Oral Rehydration Salts (ORS) mixed in clean water; for mild acidity, ask a pharmacist about a plain oral antacid."
+        ],
+        "hi": [
+          "दस्त में साफ पानी में डब्ल्यूएचओ ओआरएस (ORS) घोल धीरे-धीरे पिएं; हल्की एसिडिटी के लिए सादे एंटासिड के बारे में पूछें।"
+        ],
+        "te": [
+          "విరేచనాలకు శుభ్రమైన నీటిలో ORS కలిపి కొద్దికొద్దిగా తాగండి; తేలికపాటి ఎసిడిటీకి సాధారణ యాంటాసిడ్ గురించి ఫార్మసిస్ట్‌ని అడగండి."
+        ]
+      },
+      "avoid": {
+        "en": [
+          "Avoid taking strong painkillers (NSAIDs), unprescribed antibiotics, or leftover stomach tablets that can mask stomach inflammation."
+        ],
+        "hi": [
+          "तेज दर्द निवारक गोलियां, बिना जांच एंटीबायोटिक या पुरानी पेट की दवाएं न लें।"
+        ],
+        "te": [
+          "గట్టి నొప్పి మాత్రలు, డాక్టర్ సలహా లేని యాంటీబయోటిక్స్ లేదా పాత కడుపు మాత్రలు వేసుకోకండి."
+        ]
+      }
+    },
+    "cardiac": {
+      "allow_otc": false,
+      "safe_options": {
+        "en": [],
+        "hi": [],
+        "te": []
+      },
+      "avoid": {
+        "en": [
+          "Avoid all self-chosen OTC painkillers, decongestants, or changing daily heart/BP medicines without speaking to a doctor first."
+        ],
+        "hi": [
+          "डॉक्टर से बात किए बिना कोई दर्द निवारक, जुकाम की गोली न लें और न ही रोज़ की बीपी/दिल की दवा बदलें।"
+        ],
+        "te": [
+          "డాక్టర్‌ని సంప్రదించకుండా ఎలాంటి నొప్పి మాత్రలు వేసుకోవద్దు మరియు రోజువారీ బీపీ లేదా గుండె మందులు మార్చవద్దు."
+        ]
+      }
+    },
+    "neurological": {
+      "allow_otc": true,
+      "block_if_symptoms": ["dizziness", "giddiness", "vertigo", "confusion", "fainting", "seizure", "numbness", "slurred speech", "face drooping"],
+      "safe_options": {
+        "en": [
+          "For a simple mild headache with no dizziness or weakness, rest hydrated and ask a pharmacist about plain paracetamol if you have no liver issues."
+        ],
+        "hi": [
+          "चक्कर या कमजोरी के बिना हल्के सिरदर्द में आराम करें, पानी पिएं और लिवर की समस्या न होने पर सादी पेरासिटामोल के बारे में पूछें।"
+        ],
+        "te": [
+          "తలతిరగడం లేదా నీరసం లేని సాధారణ తలనొప్పికి విశ్రాంతి తీసుకొని, లివర్ సమస్య లేకపోతే సాధారణ పారాసెటమాల్ గురించి ఫార్మసిస్ట్‌ని అడగండి."
+        ]
+      },
+      "avoid": {
+        "en": [
+          "Avoid sleeping pills, leftover headache prescriptions, or painkillers if you feel dizzy or unsteady."
+        ],
+        "hi": [
+          "चक्कर या अस्थिरता होने पर नींद की गोली, पुरानी दवाएं या दर्द निवारक न लें।"
+        ],
+        "te": [
+          "తలతిరగడం ఉంటే నిద్ర మాత్రలు, పాత తలనొప్పి మందులు లేదా నొప్పి మాత్రలు వాడకండి."
+        ]
+      }
+    },
+    "metabolic_endocrine": {
+      "allow_otc": false,
+      "safe_options": {
+        "en": [],
+        "hi": [],
+        "te": []
+      },
+      "avoid": {
+        "en": [
+          "Avoid adjusting diabetes/thyroid doses on your own, sugar-sweetened syrups, or unguided painkillers that can affect kidneys."
+        ],
+        "hi": [
+          "शुगर/थायरॉइड की दवा की मात्रा खुद न बदलें, मीठे सिरप से बचें और बिना डॉक्टर पूछे दर्द की गोली न लें।"
+        ],
+        "te": [
+          "షుగర్ లేదా థైరాయిడ్ మందుల మోతాదును స్వయంగా మార్చవద్దు, తీపి సిరప్‌లు మరియు డాక్టర్ సలహా లేని నొప్పి మాత్రలు వాడకండి."
+        ]
+      }
+    },
+    "urinary_renal": {
+      "allow_otc": false,
+      "safe_options": {
+        "en": [],
+        "hi": [],
+        "te": []
+      },
+      "avoid": {
+        "en": [
+          "Avoid leftover UTI antibiotics or OTC painkillers (NSAIDs), which can strain kidneys and hide urine test results."
+        ],
+        "hi": [
+          "बची हुई यूरिन इंफेक्शन की एंटीबायोटिक या दर्द की गोलियां न लें, ये किडनी पर असर डाल सकती हैं।"
+        ],
+        "te": [
+          "పాత మూత్ర ఇన్ఫెక్షన్ యాంటీబయోటిక్స్ లేదా నొప్పి మాత్రలు వేసుకోకండి; ఇవి కిడ్నీలపై భారం పెంచుతాయి."
+        ]
+      }
+    },
+    "musculoskeletal_trauma": {
+      "allow_otc": true,
+      "block_if_symptoms": ["fall", "fell", "fracture", "burn", "wound", "cut", "bleeding", "head injury"],
+      "safe_options": {
+        "en": [
+          "For mild muscle or joint ache without injury or open skin, rest with a cool/warm compress and ask a pharmacist about a gentle topical gel or plain paracetamol."
+        ],
+        "hi": [
+          "बिना चोट या खुले घाव वाले हल्के जोड़ों/बदन दर्द में सिकाई और आराम करें; फार्मासिस्ट से हल्की मालिश जेल या सादी पेरासिटामोल के बारे में पूछें।"
+        ],
+        "te": [
+          "గాయం లేని తేలికపాటి కండరాల లేదా కీళ్ళ నొప్పికి విశ్రాంతి మరియు కాపడం పెట్టి, సాధారణ పైపూత జెల్ లేదా పారాసెటమాల్ గురించి ఫార్మసిస్ట్‌ని అడగండి."
+        ]
+      },
+      "avoid": {
+        "en": [
+          "Avoid oral NSAID painkillers (like ibuprofen/diclofenac) without a doctor check in older adults, kidney/BP history, or after any fall."
+        ],
+        "hi": [
+          "गिरने के बाद या अधिक उम्र/बीपी/किडनी की स्थिति में डॉक्टर से पूछे बिना दर्द निवारक गोलियां न लें।"
+        ],
+        "te": [
+          "పడిపోయిన తర్వాత లేదా పెద్ద వయసు, బీపీ, కిడ్నీ సమస్యలు ఉంటే డాక్టర్ సలహా లేకుండా నొప్పి మాత్రలు వేసుకోకండి."
+        ]
+      }
+    },
+    "skin_allergic": {
+      "allow_otc": true,
+      "block_if_symptoms": ["swollen face", "swollen lips", "tongue swelling", "blister", "breathing"],
+      "safe_options": {
+        "en": [
+          "Keep skin clean with a cool damp cloth; ask a pharmacist about plain calamine lotion or a mild non-drowsy antihistamine for minor itching."
+        ],
+        "hi": [
+          "त्वचा पर ठंडा गीला कपड़ा रखें; हल्की खुजली के लिए फार्मासिस्ट से सादा कैलामाइन लोशन या हल्की एंटी-एलर्जी गोली के बारे में पूछें।"
+        ],
+        "te": [
+          "చర్మాన్ని చల్లని తడి గుడ్డతో శుభ్రంగా ఉంచండి; తేలికపాటి దురదకు సాధారణ కలామైన్ లోషన్ లేదా మత్తు లేని అలర్జీ మాత్ర గురించి ఫార్మసిస్ట్‌ని అడగండి."
+        ]
+      },
+      "avoid": {
+        "en": [
+          "Avoid leftover steroid creams or repeating any new soap, food, or tablet that appeared just before the rash."
+        ],
+        "hi": [
+          "पुरानी स्टेरॉयड क्रीम न लगाएं और चकत्ते शुरू होने से पहले ली गई नई दवा या चीज़ दोबारा न लें।"
+        ],
+        "te": [
+          "పాత స్టెరాయిడ్ క్రీములు రాయవద్దు మరియు దద్దుర్లు రావడానికి ముందు వాడిన కొత్త మందు లేదా పదార్థాన్ని మళ్ళీ తీసుకోవద్దు."
+        ]
+      }
+    },
+    "ent_eye_oral": {
+      "allow_otc": true,
+      "block_if_symptoms": ["blurred vision", "eye pain", "red eye", "ear discharge", "swollen jaw", "difficulty swallowing"],
+      "safe_options": {
+        "en": [
+          "Use warm salt-water rinses for minor throat or gum discomfort; ask a pharmacist or dentist about plain paracetamol while booking a check-up."
+        ],
+        "hi": [
+          "गले या मसूड़ों की हल्की तकलीफ में गुनगुने नमक पानी से कुल्ला करें; जांच के साथ सादी पेरासिटामोल के बारे में पूछें।"
+        ],
+        "te": [
+          "గొంతు లేదా చిగుళ్ళ అసౌకర్యానికి గోరువెచ్చని ఉప్పునీటి పుక్కిలింపు చేయండి; డాక్టర్ అపాయింట్‌మెంట్‌తో పాటు సాధారణ పారాసెటమాల్ గురించి ఫార్మసిస్ట్‌ని అడగండి."
+        ]
+      },
+      "avoid": {
+        "en": [
+          "Avoid putting leftover antibiotic or steroid drops into eyes or ears without an in-person exam."
+        ],
+        "hi": [
+          "बिना जांच कराए आंख या कान में कोई भी पुरानी एंटीबायोटिक या स्टेरॉयड ड्रॉप न डालें।"
+        ],
+        "te": [
+          "పరీక్ష చేయించకుండా కళ్ళలో లేదా చెవులలో పాత యాంటీబయోటిక్ లేదా స్టెరాయిడ్ చుక్కల మందు వేయవద్దు."
+        ]
+      }
+    },
+    "bites_toxic": {
+      "allow_otc": false,
+      "safe_options": {
+        "en": [],
+        "hi": [],
+        "te": []
+      },
+      "avoid": {
+        "en": [
+          "Avoid home pastes, herbal remedies, or waiting with OTC tablets — bites, stings, and chemical exposure need hospital/clinic evaluation directly."
+        ],
+        "hi": [
+          "काटने या जहर के मामले में घरेलू लेप या आम गोलियों से काम न चलाएं — सीधे अस्पताल या क्लिनिक जाएं।"
+        ],
+        "te": [
+          "పాము, కుక్క కాటు లేదా విషపూరిత పదార్థాలకు ఇంటి పసర్లు లేదా సాధారణ మాత్రలు వాడకండి — నేరుగా ఆసుపత్రికి వెళ్ళండి."
+        ]
+      }
+    },
+    "general": {
+      "allow_otc": false,
+      "safe_options": {
+        "en": [],
+        "hi": [],
+        "te": []
+      },
+      "avoid": {
+        "en": [
+          "Avoid guessing a tablet before matching clear symptoms; ask a pharmacist or doctor after sharing your age and regular medicines."
+        ],
+        "hi": [
+          "स्पष्ट लक्षण बताए बिना कोई गोली अंदाज़े से न लें; अपनी उम्र और नियमित दवाओं की जानकारी देकर डॉक्टर या फार्मासिस्ट से पूछें।"
+        ],
+        "te": [
+          "స్పష్టమైన లక్షణాలు చెప్పకుండా సొంతంగా ఏ మాత్ర వేసుకోవద్దు; మీ వయసు మరియు రోజూ వాడే మందులు చెప్పి డాక్టర్ లేదా ఫార్మసిస్ట్‌ని అడగండి."
+        ]
+      }
+    }
+  }
+}

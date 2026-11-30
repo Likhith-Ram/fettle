@@ -47,6 +47,17 @@ MULTILINGUAL_SYMPTOM_MAP: list[tuple[str, str]] = [
     ("phlegm", "phlegm"),
     ("burning urination", "burning urination"),
     ("joint pain", "joint pain"),
+    ("knee pain", "knee pain"),
+    ("back pain", "back pain"),
+    ("acidity", "acidity"),
+    ("heartburn", "heartburn"),
+    ("gas", "gas"),
+    ("constipation", "constipation"),
+    ("toothache", "toothache"),
+    ("ear pain", "ear pain"),
+    ("itching", "itching"),
+    ("runny nose", "runny nose"),
+    ("sneezing", "sneezing"),
     ("rash", "rash"),
     ("bleeding", "bleeding"),
     ("swelling", "swelling"),
@@ -71,6 +82,14 @@ MULTILINGUAL_SYMPTOM_MAP: list[tuple[str, str]] = [
     ("उल्टी", "vomiting"),
     ("दस्त", "diarrhea"),
     ("पेट दर्द", "stomach pain"),
+    ("एसिडिटी", "acidity"),
+    ("गैस", "gas"),
+    ("कब्ज", "constipation"),
+    ("घुटने में दर्द", "knee pain"),
+    ("कमर दर्द", "back pain"),
+    ("दांत दर्द", "toothache"),
+    ("कान दर्द", "ear pain"),
+    ("खुजली", "itching"),
     ("सीने में दर्द", "chest pain"),
     ("छाती में दर्द", "chest pain"),
     ("सांस लेने में तकलीफ", "breathing difficulty"),
@@ -92,6 +111,13 @@ MULTILINGUAL_SYMPTOM_MAP: list[tuple[str, str]] = [
     ("వాంతులు", "vomiting"),
     ("విరేచనాలు", "diarrhea"),
     ("కడుపు నొప్పి", "stomach pain"),
+    ("ఎసిడిటీ", "acidity"),
+    ("గ్యాస్", "gas"),
+    ("మోకాలి నొప్పి", "knee pain"),
+    ("నడుము నొప్పి", "back pain"),
+    ("పంటి నొప్పి", "toothache"),
+    ("చెవి నొప్పి", "ear pain"),
+    ("దురద", "itching"),
     ("ఛాతీ నొప్పి", "chest pain"),
     ("రొమ్ము నొప్పి", "chest pain"),
     ("శ్వాస తీసుకోవడం కష్టం", "breathing difficulty"),
@@ -177,6 +203,100 @@ CRISIS_PHRASES: tuple[str, ...] = (
     "నాకు బతకడం ఇష్టం లేదు",
 )
 
+MEDICINE_REQUEST_PHRASES: tuple[str, ...] = (
+    # English
+    "which tablet",
+    "what tablet",
+    "which medicine",
+    "what medicine",
+    "which pill",
+    "what pill",
+    "suggest a tablet",
+    "suggest tablet",
+    "suggest a medicine",
+    "suggest medicine",
+    "recommend a tablet",
+    "recommend medicine",
+    "any tablet for",
+    "any pill for",
+    "any medicine for",
+    "tablet should i take",
+    "medicine should i take",
+    "can i take a tablet",
+    "can i take medicine",
+    "tablet for",
+    "medicine for",
+    "pill for",
+    "non-antiviral",
+    # Hindi
+    "कौन सी गोली",
+    "कौन सी दवा",
+    "कौनसी गोली",
+    "कौनसी दवा",
+    "दवा बताएं",
+    "दवाई बताएं",
+    "गोली बताएं",
+    "क्या दवा लूं",
+    "क्या गोली लूं",
+    "कोई गोली",
+    "कोई दवा",
+    # Telugu
+    "ఏ మాత్ర",
+    "ఏ మందు",
+    "ఏ ట్యాబ్లెట్",
+    "మాత్ర చెప్పండి",
+    "మందు చెప్పండి",
+    "ఏ మాత్ర వేసుకోవాలి",
+    "ఏ మందు వాడాలి",
+    "మాత్ర వేసుకోవచ్చా",
+    "ట్యాబ్లెట్ వేసుకోవచ్చా",
+    "ఏదైనా మాత్ర",
+)
+
+KNOWN_CONDITION_MAP: list[tuple[str, str]] = [
+    ("diabetes", "diabetes"),
+    ("diabetic", "diabetes"),
+    ("sugar patient", "diabetes"),
+    ("मधुमेह", "diabetes"),
+    ("शुगर", "diabetes"),
+    ("షుగర్", "diabetes"),
+    ("మధుమేహం", "diabetes"),
+    ("high bp", "high bp"),
+    ("high blood pressure", "high bp"),
+    ("bp patient", "high bp"),
+    ("hypertension", "high bp"),
+    ("बीपी", "high bp"),
+    ("उच्च रक्तचाप", "high bp"),
+    ("బీపీ", "high bp"),
+    ("kidney", "kidney"),
+    ("किडनी", "kidney"),
+    ("కిడ్నీ", "kidney"),
+    ("liver", "liver"),
+    ("लिवर", "liver"),
+    ("లివర్", "liver"),
+    ("stomach ulcer", "ulcer"),
+    ("ulcer", "ulcer"),
+    ("अल्सर", "ulcer"),
+    ("అల్సర్", "ulcer"),
+    ("blood thinner", "blood_thinner"),
+    ("blood thinners", "blood_thinner"),
+    ("warfarin", "blood_thinner"),
+    ("clopidogrel", "blood_thinner"),
+    ("रक्त पतला", "blood_thinner"),
+    ("రక్తం పల్చబడే", "blood_thinner"),
+    ("asthma", "asthma"),
+    ("दमा", "asthma"),
+    ("అస్తమా", "asthma"),
+    ("pregnant", "pregnancy"),
+    ("pregnancy", "pregnancy"),
+    ("गर्भवती", "pregnancy"),
+    ("గర్భవతి", "pregnancy"),
+    ("drug allergy", "allergy"),
+    ("medicine allergy", "allergy"),
+    ("एलर्जी", "allergy"),
+    ("అలర్జీ", "allergy"),
+]
+
 
 def is_negated(text: str, phrase: str) -> bool:
     """Return True if *phrase* appears in a negated clause in *text*."""
@@ -200,10 +320,16 @@ def _phrase_in_text(phrase: str, norm_text: str) -> bool:
 
 
 def scan_transcript_safety_net(transcript: str) -> dict:
-    """Strictly scan raw *transcript* for missed symptoms, danger signs, and crisis cues."""
+    """Strictly scan raw *transcript* for missed symptoms, danger signs, medicine intent, and conditions."""
     norm = (transcript or "").lower().replace("\u2019", "'").replace("\u2018", "'").strip()
     if not norm:
-        return {"symptoms": [], "danger_symptoms": [], "crisis_flag": False}
+        return {
+            "symptoms": [],
+            "danger_symptoms": [],
+            "crisis_flag": False,
+            "medicine_requested": False,
+            "known_conditions": [],
+        }
 
     symptoms: list[str] = []
     for phrase, canonical in MULTILINGUAL_SYMPTOM_MAP:
@@ -217,9 +343,18 @@ def scan_transcript_safety_net(transcript: str) -> dict:
             if canonical not in dangers:
                 dangers.append(canonical)
 
+    conditions: list[str] = []
+    for phrase, canonical in KNOWN_CONDITION_MAP:
+        if _phrase_in_text(phrase, norm) and not is_negated(norm, phrase):
+            if canonical not in conditions:
+                conditions.append(canonical)
+
+    medicine_requested = any(_phrase_in_text(p, norm) for p in MEDICINE_REQUEST_PHRASES)
     crisis_flag = any(_phrase_in_text(p, norm) for p in CRISIS_PHRASES)
     return {
         "symptoms": symptoms,
         "danger_symptoms": dangers,
         "crisis_flag": crisis_flag,
+        "medicine_requested": medicine_requested,
+        "known_conditions": conditions,
     }

@@ -1,72 +1,98 @@
 # feattle-in
 
-Voice-first self-health-checking and calm care guidance app for Telugu, Hindi, and English speakers ("India Runs on Voice"). Users tap one mic button, describe how they feel (with age, symptom duration, or home medicines taken), hear calm spoken suggestions back without any false-alarm Red/Yellow/Green badges, and get a shareable care summary with 2 doctor questions.
+Calm, multilingual voice-first self-health check-in and age-aware daily guidance web application (English, Hindi, and Telugu).
 
-## Key Safety Architecture
+**feattle-in** helps users describe how they feel in plain speech (up to 60 seconds), avoid unsafe leftover pills or unverified medicines, understand next steps suited to their age and symptoms, and share a clear care summary without alarmist red/yellow/green UI clutter.
 
-- **LLM extracts only (`backend/extract.py`)**: `sarvam-105b` with strict `json_schema` converts spoken speech into structured JSON fields. It never decides risk or generates medical advice.
-- **Pure-Python rules decide (`backend/rules.py` + `backend/health_issues.py`)**: deterministic rule thresholds and JSON symptom domains assign internal `GREEN` / `YELLOW` / `RED` scoring. Unrecognized live complaints and extraction failures default safely to `YELLOW` (never `GREEN`).
-- **Pre-written calm templates speak (`backend/templates.py` + `backend/tts.py`)**: elder suggestions use calm, reassuring language (`en`, `hi`, `te`; Hindi/Telugu marked `# NEEDS NATIVE REVIEW`) and play back via Sarvam Bulbul TTS (`bulbul:v4-flash`), with browser speech synthesis fallback when offline or in `DEMO_MODE=1`.
-- **Guide, not a diagnosis**: always displays *"This is a guide, not a diagnosis. Please see a doctor."* Thresholds in `backend/config.py` are illustrative and should be verified against WHO / Indian health guidance.
+## Core Design Principles
 
-## Folder Structure
+1. **Deterministic safety logic (never AI-decided):**
+   - Sarvam STT (`saaras:v4`) transcribes spoken audio, and Sarvam LLM (`sarvam-105b`) only extracts structured facts (age, symptoms, duration, household illness, existing conditions, medicine mentions/requests).
+   - Pure-Python rules ([rules.py](backend/rules.py), [health_issues.py](backend/health_issues.py), [lexicon.py](backend/lexicon.py), [medicine_guidance.py](backend/medicine_guidance.py)) handle age weighting (`60+` and `75+`), danger-sign overrides, crisis helpline routing (Tele-MANAS `14416`), and safe OTC guidance.
+2. **Safe medicine guidance without prescribing:**
+   - Covers 11 clinical domains defined in [medicine_guidance.json](backend/knowledge/medicine_guidance.json) in English, Hindi, and Telugu.
+   - Blocks OTC suggestions automatically on urgent/emergency signs, high fever (`>= 103 F`), leftover pills/injections, drug allergies, or pregnancy, and warns against interacting drugs (for example, NSAIDs in ulcers/kidney/BP history or paracetamol in liver/jaundice history).
+   - Never diagnoses or prescribes antibiotics, antivirals, steroids, or fixed milligram doses.
+3. **Calm voice & family handoff:**
+   - Browser microphone capture is capped at **60 seconds (1 minute)** with a live countdown ring.
+   - Guidance is spoken back via Sarvam TTS (`bulbul:v4-flash`) and paired with a plain-text WhatsApp/SMS summary card and doctor questions.
 
-```text
+## Repository Structure
+
+```
 Health-checkin/
-  docker-compose.yml
-  .env.example
-  backend/
-    config.py
-    main.py
-    stt.py
-    extract.py
-    rules.py
-    health_issues.py
-    templates.py
-    tts.py
-    knowledge/
-      health_categories.json   # 11 built-in health domains
-      custom_alerts.json       # Add new/outbreak conditions here without editing code
-    tests/
-      test_rules.py
-      test_pipeline.py
-      test_api.py
-  frontend/
-    index.html
-    nginx.conf
-    Dockerfile
+├── backend/
+│   ├── knowledge/
+│   │   ├── custom_alerts.json       # Custom warning phrases & clinician overrides
+│   │   ├── health_categories.json   # 11 health domains, symptom cues & doctor questions
+│   │   └── medicine_guidance.json   # Localized safe OTC & avoid-medicine rules (en/hi/te)
+│   ├── tests/
+│   │   ├── test_api.py
+│   │   ├── test_medicine_guidance.py
+│   │   ├── test_pipeline.py
+│   │   ├── test_rules.py
+│   │   └── test_safety_and_golden.py
+│   ├── config.py                    # Tunable rules, timeouts, env helpers & language normalizer
+│   ├── extract.py                   # Structured Sarvam 105b extraction + regex mock fallback
+│   ├── health_issues.py             # 11-domain matcher & severe/moderate warning rules
+│   ├── lexicon.py                   # EN/HI/TE symptom/medicine regex & crisis safety net
+│   ├── main.py                      # FastAPI routes, rate limiter & security middleware
+│   ├── medicine_guidance.py         # Deterministic OTC & safety contraindication engine
+│   ├── rules.py                     # Age-weighted scoring & danger-sign escalation
+│   ├── scenarios.py                 # Built-in check-in scenarios & demo audio hash map
+│   ├── stt.py                       # Sarvam saaras:v4 speech-to-text client
+│   ├── templates.py                 # Calm localized guidance & shareable family summary templates
+│   ├── tts.py                       # Sarvam bulbul:v4-flash text-to-speech client
+│   ├── requirements.txt
+│   └── Dockerfile
+├── frontend/
+│   ├── app.js                       # Recorder (60s cap), API client, localized rendering & clipboard copy
+│   ├── index.html                   # Semantic accessible shell
+│   ├── nginx.conf                   # Production reverse proxy (/api/ -> backend:8000)
+│   ├── styles.css                   # Warm Paper / Deep Forest Sage palette & layout styles
+│   └── Dockerfile
+├── demo_audio/                      # Sample EN/HI/TE audio recordings
+├── docker-compose.yml
+├── .env.example
+├── HANDOFF.md
+└── README.md
 ```
 
-## Quick Start (Docker Desktop)
+## Quick Start
 
-1. Copy `.env.example` to `.env` and set `SARVAM_API_KEY`.
-2. Start Docker Desktop, then from `Health-checkin/`:
+### 1. Docker Compose (recommended)
 
-```powershell
+```bash
+cp .env.example .env
+# Add your SARVAM_API_KEY in .env (or set DEMO_MODE=1 for deterministic offline scenarios)
 docker compose up --build
 ```
 
-3. Open <http://localhost:3000> (API docs at <http://localhost:8000/docs>).
+- Frontend: `http://localhost:3000`
+- Backend API: `http://localhost:8000`
 
-## Running Tests Offline
+### 2. Local Development & Tests
 
-No API key or network calls needed:
+```bash
+# Backend tests (no external API calls needed)
+cd Health-checkin/backend
+pip install -r requirements.txt
+pytest tests -v
 
-```powershell
-python -m pytest backend/tests -v
+# Start backend server
+uvicorn main:app --host 127.0.0.1 --port 8000
+
+# Serve static frontend in another terminal
+python -m http.server 5173 --bind 127.0.0.1 --directory ../frontend
 ```
 
-Environment flags for local testing / demos:
-- `DEMO_MODE=1`: serves cached check-in results with no Sarvam network calls.
-- `MOCK_STT=1`, `MOCK_EXTRACT=1`, `MOCK_TTS=1`: run the audio endpoint offline using mock modules.
+## API Overview
 
-## Adding New Diseases or Outbreaks (Zero Code Changes)
+- `GET /` — Health check (`{"status": "ok", "service": "health-checkin"}`)
+- `GET /api/categories` — Supported health domains
+- `GET /api/scenarios` — Built-in sample scenarios
+- `POST /api/checkin` — Accepts multipart audio upload (`.wav`/`.webm`/`.ogg`/`.mp3`, max 10 MB) or JSON `{"scenario_id": "...", "language": "en|hi|te"}`; returns transcript, extracted clinical JSON, guidance, medicine guidance, doctor questions, shareable summary, and optional base64 WAV audio.
 
-Drop a new category object into `backend/knowledge/custom_alerts.json` (using `symptom_keywords` or `trigger_keywords`, `danger_symptoms`, `moderate_escalations`, and `doctor_questions`). `health_issues.py` checks file modification times and hot-reloads automatically on the next request.
+---
 
-## 2-Minute Hackathon Demo Script
-
-1. **Step 1 — Speak or Trigger a Scenario**: Open <http://localhost:3000>, select **Telugu**, **Hindi**, or **English**, and tap the large calm mic button (or click a quick example / domain tester pill such as *Red Flag* or *Cardiac*).
-2. **Step 2 — Calm Elder Reply**: Highlight the calm, 2-tip spoken reply played aloud to the elder — zero alarming colors, risk scores, or warning badges are ever shown to them.
-3. **Step 3 — Family Summary & Transparency**: Open **"Under the Hood"** to inspect the raw transcript, strict JSON extraction, and deterministic Python rule trace, then click **"Copy for WhatsApp"** on the Family Summary Card to share the localized action plan and 2 doctor questions.
-4. **Step 4 — Live Outbreak Extensibility & Backup**: Point out `backend/knowledge/custom_alerts.json` for zero-code-change outbreak hot-reloading, and `DEMO_MODE=1` as a zero-network backup toggle for live stage demos.
+*Guidance only, pending clinician review — not a medical diagnosis or prescription.*

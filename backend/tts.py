@@ -13,10 +13,9 @@ from __future__ import annotations
 
 import asyncio
 import logging
-import os
 import re
 
-from config import SARVAM_API_KEY, SARVAM_TIMEOUT_SECONDS, TTS_MODEL, TTS_SPEAKER
+from config import SARVAM_TIMEOUT_SECONDS, TTS_MODEL, TTS_SPEAKER, env_flag, get_api_key
 
 logger = logging.getLogger(__name__)
 
@@ -51,18 +50,6 @@ def _clean_text_for_speech(text: str) -> str:
     # Strip common emoji ranges while preserving Latin, Devanagari, Telugu scripts & punctuation
     no_emoji = re.sub(r"[\U00010000-\U0010ffff]", "", text)
     return re.sub(r"\s+", " ", no_emoji).strip()
-
-
-def _is_mock_tts() -> bool:
-    """Return True when MOCK_TTS is enabled via environment variable."""
-    return os.getenv("MOCK_TTS", "").strip().lower() in ("1", "true", "yes")
-
-
-def _get_api_key() -> str:
-    """Return the configured Sarvam API key."""
-    if "SARVAM_API_KEY" in os.environ:
-        return os.environ["SARVAM_API_KEY"]
-    return SARVAM_API_KEY
 
 
 def _pick_compatible_speaker(
@@ -193,7 +180,7 @@ async def synthesize_speech(
     str | None
         Base64-encoded WAV audio on success, or ``None`` on failure.
     """
-    if _is_mock_tts():
+    if env_flag("MOCK_TTS"):
         logger.info("MOCK_TTS enabled — skipping TTS, returning None")
         return None
 
@@ -202,7 +189,7 @@ async def synthesize_speech(
         logger.warning("Empty text — skipping TTS")
         return None
 
-    api_key = _get_api_key()
+    api_key = get_api_key()
     if not api_key:
         logger.error("SARVAM_API_KEY is not configured — skipping TTS")
         return None

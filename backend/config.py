@@ -1,5 +1,5 @@
 """
-Central configuration for the Voice Health Check-In backend.
+Central configuration and shared environment/language helpers for the feattle-in backend.
 All tuneable constants live here so they can be changed without touching logic.
 """
 import os
@@ -73,8 +73,34 @@ RULES_CONFIG = {
 }
 
 # ── App & Security ───────────────────────────────────────────────────────────
-DEMO_MODE = os.getenv("DEMO_MODE", "0") == "1"
-SARVAM_TIMEOUT_SECONDS = float(os.getenv("SARVAM_TIMEOUT_SECONDS", "15"))
+SUPPORTED_LANGUAGES = {"en", "hi", "te"}
+
+
+def env_flag(name: str, default: bool = False) -> bool:
+    """Return boolean truthiness of an environment flag."""
+    raw = os.getenv(name)
+    if raw is None:
+        return default
+    return raw.strip().lower() in ("1", "true", "yes")
+
+
+def get_api_key() -> str:
+    """Return live SARVAM_API_KEY from environment or loaded config default."""
+    if "SARVAM_API_KEY" in os.environ:
+        return os.environ["SARVAM_API_KEY"]
+    return SARVAM_API_KEY
+
+
+def normalize_language(language: str | None) -> str:
+    """Normalize language codes like 'te-IN' or 'hi_IN' to 'en', 'hi', or 'te'."""
+    if not language:
+        return "en"
+    short = str(language).strip().lower().replace("_", "-").split("-", 1)[0]
+    return short if short in SUPPORTED_LANGUAGES else "en"
+
+
+DEMO_MODE = env_flag("DEMO_MODE", False)
+SARVAM_TIMEOUT_SECONDS = float(os.getenv("SARVAM_TIMEOUT_SECONDS", "30"))
 FAMILY_LANGUAGE = os.getenv("FAMILY_LANGUAGE", "").strip().lower()  # "" = match elder language
 
 # Comma-separated allowed CORS origins (defaults cover Docker, Vite, and local dev)

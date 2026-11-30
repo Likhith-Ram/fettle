@@ -3,1463 +3,161 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>feattle-in | Voice Self-Health Companion</title>
-  <style>
-    :root {
-      color-scheme: light dark;
-      --target-size: 40px;
-
-      /* Calm Botanical Care Palette — zero alarming red/yellow/green traffic lights */
-      --bg-page: #f3f7f5;
-      --bg-surface: #ffffff;
-      --bg-subtle: #edf4f1;
-      --bg-code: #f4f7f6;
-      --bg-whatsapp: #eae6df;
-
-      --text-main: #15221d;
-      --text-muted: #455950;
-      --text-on-accent: #ffffff;
-
-      --accent: #0f6b58;
-      --accent-hover: #0a5344;
-      --accent-soft: #e0f1ec;
-      --accent-border: #9ec8bc;
-      --listening: #16599c;
-      --listening-ring: rgba(22, 89, 156, 0.28);
-
-      --wa-bar: #0c5f4f;
-      --care-tag-bg: #e7f0ec;
-      --care-tag-text: #114c3f;
-      --care-tag-border: #b8d3c9;
-
-      --border-hairline: #d4e2db;
-      --focus-ring: #0c4a8a;
-      --shadow-card: 0 6px 24px rgba(15, 42, 34, 0.06);
-      --radius-lg: 1.25rem;
-      --radius-md: 0.85rem;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg-page: #101815;
-        --bg-surface: #17221e;
-        --bg-subtle: #1d2c26;
-        --bg-code: #141d1a;
-        --bg-whatsapp: #141c19;
-
-        --text-main: #edf4f0;
-        --text-muted: #abc0b5;
-        --text-on-accent: #ffffff;
-
-        --accent: #1e8770;
-        --accent-hover: #249e83;
-        --accent-soft: #1a352d;
-        --accent-border: #2e6656;
-        --listening: #2b75bd;
-        --listening-ring: rgba(43, 117, 189, 0.35);
-
-        --wa-bar: #134e43;
-        --care-tag-bg: #20372f;
-        --care-tag-text: #c2e8dc;
-        --care-tag-border: #335c4e;
-
-        --border-hairline: #283a33;
-        --focus-ring: #7ab8ff;
-        --shadow-card: 0 8px 28px rgba(0, 0, 0, 0.32);
-      }
-    }
-
-    @media (pointer: coarse) {
-      :root { --target-size: 48px; }
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    [hidden] { display: none !important; }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Telugu", "Noto Sans Devanagari", sans-serif;
-      background: var(--bg-page);
-      color: var(--text-main);
-      min-block-size: 100vh;
-      line-height: 1.55;
-      overflow-wrap: break-word;
-      padding: clamp(0.85rem, 3vw, 1.5rem);
-    }
-
-    header, main, footer {
-      inline-size: 100%;
-      max-inline-size: 34rem;
-      margin-inline: auto;
-    }
-
-    /* ── Header ── */
-    header {
-      text-align: center;
-      margin-block: 0.35rem 1.35rem;
-    }
-
-    .brand-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      padding: 0.3rem 0.75rem;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      color: var(--care-tag-text);
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      margin-block-end: 0.65rem;
-    }
-
-    h1 {
-      font-size: clamp(1.55rem, 4.2vw, 2rem);
-      font-weight: 750;
-      letter-spacing: -0.015em;
-      color: var(--text-main);
-      text-wrap: balance;
-      margin-block-end: 0.35rem;
-    }
-
-    h2, h3 { text-wrap: balance; }
-    p, li { text-wrap: pretty; }
-
-    .subtitle {
-      color: var(--text-muted);
-      font-size: 1rem;
-    }
-
-    :where(button, select, input, a, summary, [tabindex="0"]):focus-visible {
-      outline: 3px solid var(--focus-ring);
-      outline-offset: 3px;
-    }
-
-    :where(button, select) {
-      min-block-size: var(--target-size);
-      min-inline-size: var(--target-size);
-      font-family: inherit;
-    }
-
-    .icon-svg {
-      inline-size: 1.1em;
-      block-size: 1.1em;
-      flex-shrink: 0;
-    }
-
-    /* ── Cards ── */
-    .card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-hairline);
-      border-radius: var(--radius-lg);
-      padding: clamp(1.15rem, 3.5vw, 1.6rem);
-      box-shadow: var(--shadow-card);
-      margin-block-end: 1.25rem;
-    }
-
-    /* ── 1. Primary Elder Voice Check-In Card ── */
-    .elder-section {
-      text-align: center;
-    }
-
-    .elder-section h2 {
-      font-size: 1.3rem;
-      font-weight: 700;
-      color: var(--text-main);
-      margin-block-end: 0.9rem;
-    }
-
-    .lang-bar {
-      display: inline-flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      padding: 0.3rem;
-      border-radius: 999px;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-hairline);
-      margin-block-end: 1.35rem;
-    }
-
-    .lang-btn {
-      padding: 0.45rem 1.05rem;
-      border-radius: 999px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--text-main);
-      font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
-      touch-action: manipulation;
-      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
-    }
-
-    .lang-btn:hover:not([aria-pressed="true"]) {
-      background: var(--bg-surface);
-      border-color: var(--border-hairline);
-    }
-
-    .lang-btn[aria-pressed="true"] {
-      background: var(--accent);
-      color: var(--text-on-accent);
-      border-color: var(--accent);
-    }
-
-    .mic-wrap {
-      display: flex;
-      justify-content: center;
-      margin-block: 0.25rem 0.9rem;
-    }
-
-    .mic-btn {
-      inline-size: 154px;
-      block-size: 154px;
-      border-radius: 50%;
-      border: 4px solid var(--accent-soft);
-      background: var(--accent);
-      color: var(--text-on-accent);
-      cursor: pointer;
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 0.35rem;
-      box-shadow: 0 10px 26px rgba(15, 107, 88, 0.24);
-      transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
-      touch-action: manipulation;
-    }
-
-    .mic-btn svg {
-      inline-size: 2.75rem;
-      block-size: 2.75rem;
-    }
-
-    .mic-btn:hover {
-      background: var(--accent-hover);
-      transform: translateY(-1px);
-    }
-
-    .mic-btn:active {
-      transform: scale(0.97);
-    }
-
-    .mic-btn-text {
-      font-size: 1rem;
-      font-weight: 700;
-      letter-spacing: 0.015em;
-    }
-
-    .mic-btn.recording {
-      background: var(--listening);
-      border-color: rgba(255, 255, 255, 0.35);
-      box-shadow: 0 0 0 0 var(--listening-ring);
-      animation: calm-pulse 1.6s infinite;
-    }
-
-    @keyframes calm-pulse {
-      0%, 100% { box-shadow: 0 0 0 0 var(--listening-ring); }
-      50% { box-shadow: 0 0 0 18px rgba(22, 89, 156, 0); }
-    }
-
-    .mic-hint {
-      color: var(--text-main);
-      font-size: 1.05rem;
-      font-weight: 500;
-      min-block-size: 1.6em;
-      margin-block-end: 0.35rem;
-    }
-
-    .consent-note {
-      color: var(--text-muted);
-      font-size: 0.85rem;
-      margin-block-end: 0.75rem;
-    }
-
-    .status-banner {
-      margin-block: 0.65rem 0.85rem;
-      padding: 0.75rem 1rem;
-      border-radius: var(--radius-md);
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-hairline);
-      color: var(--text-main);
-      font-size: 0.95rem;
-      text-align: center;
-    }
-
-    /* ── Calm Care Suggestion Box (Elder Output) ── */
-    .elder-reply {
-      margin-block: 1.1rem 0.25rem;
-      padding: 1.25rem;
-      border-radius: var(--radius-md);
-      background: var(--bg-subtle);
-      border: 1.5px solid var(--accent-border);
-      text-align: left;
-    }
-
-    .elder-reply-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-      margin-block-end: 0.6rem;
-    }
-
-    .elder-reply h3 {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--care-tag-text);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .elder-suggestion-text {
-      font-size: 1.25rem;
-      line-height: 1.65;
-      font-weight: 500;
-      color: var(--text-main);
-      margin-block-end: 1rem;
-    }
-
-    .voice-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      align-items: center;
-    }
-
-    .voice-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.55rem 1.05rem;
-      border-radius: 999px;
-      border: 1.5px solid var(--accent);
-      background: var(--bg-surface);
-      color: var(--accent);
-      font-size: 0.92rem;
-      font-weight: 700;
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-
-    .voice-btn:hover {
-      background: var(--accent-soft);
-    }
-
-    .voice-state {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-
-    /* ── 2. Family Care Card (Clean WhatsApp-ready Summary, NO Traffic Lights) ── */
-    .family-card {
-      padding: 0;
-      overflow: hidden;
-      background: var(--bg-whatsapp);
-      border: 1px solid var(--border-hairline);
-    }
-
-    .wa-header {
-      background: var(--wa-bar);
-      color: #ffffff;
-      padding: 0.9rem 1.25rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-
-    .wa-title {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      font-size: 0.98rem;
-      font-weight: 700;
-    }
-
-    .wa-tag {
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 0.25rem 0.7rem;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      color: #ffffff;
-    }
-
-    .wa-body {
-      padding: 1rem 1.1rem 1.15rem;
-    }
-
-    .wa-actions {
-      display: flex;
-      justify-content: flex-end;
-      margin-block-end: 0.75rem;
-    }
-
-    .copy {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-
-    .copy-button {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      min-block-size: var(--target-size);
-      min-inline-size: var(--target-size);
-      padding: 0.5rem 0.95rem;
-      border-radius: 0.65rem;
-      border: 1.5px solid var(--accent);
-      background: var(--bg-surface);
-      color: var(--accent);
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
-      touch-action: manipulation;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .copy-button:hover { background: var(--accent-soft); }
-
-    .copy-button[data-copied] {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--care-tag-text);
-    }
-
-    .copy-tip {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--care-tag-text);
-      background: var(--bg-surface);
-      border: 1px solid var(--accent-border);
-      border-radius: 999px;
-      padding: 0.2rem 0.65rem;
-      opacity: 0;
-      transition: opacity 0.18s ease;
-      pointer-events: none;
-    }
-
-    .copy-button:is([data-copied], [data-failed]) + .copy-tip { opacity: 1; }
-
-    .wa-bubble {
-      background: var(--bg-surface);
-      border-radius: var(--radius-md);
-      padding: 1.2rem;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-      border: 1px solid var(--border-hairline);
-      border-inline-start: 4px solid var(--accent);
-    }
-
-    .wa-bubble h2 {
-      font-size: 1.15rem;
-      font-weight: 700;
-      margin-block-end: 0.85rem;
-      color: var(--text-main);
-    }
-
-    .wa-subhead {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin-block: 0.9rem 0.4rem;
-    }
-
-    .wa-bubble ul, .wa-bubble ol {
-      padding-inline-start: 1.25rem;
-      font-size: 0.96rem;
-      line-height: 1.55;
-    }
-
-    .wa-bubble li { margin-block-end: 0.35rem; }
-
-    .doctor-questions-box {
-      background: var(--bg-subtle);
-      border: 1px solid var(--accent-border);
-      border-radius: 0.7rem;
-      padding: 0.85rem 1rem;
-      margin-block-start: 0.95rem;
-    }
-
-    .doctor-questions-box .wa-subhead {
-      margin-block-start: 0;
-      color: var(--care-tag-text);
-    }
-
-    .not-stated-note {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      margin-block-start: 0.85rem;
-    }
-
-    .disclaimer {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      margin-block-start: 0.9rem;
-      padding-block-start: 0.75rem;
-      border-block-start: 1px solid var(--border-hairline);
-      font-weight: 600;
-    }
-
-    .disclaimer-en, .disclaimer-local { display: block; }
-    .disclaimer-local { margin-block-start: 0.25rem; }
-
-    /* ── 3. Secondary Disclosures (Content-First Accordions per modern-web-guidance) ── */
-    .accordion-group {
-      display: grid;
-      gap: 0.75rem;
-      margin-block-end: 1.25rem;
-    }
-
-    .accordion-item {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-hairline);
-      border-radius: var(--radius-md);
-      box-shadow: 0 2px 10px rgba(15, 42, 34, 0.04);
-      overflow: hidden;
-    }
-
-    .accordion-item > summary {
-      list-style: none;
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-      padding: 0.9rem 1.1rem;
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--text-main);
-      cursor: pointer;
-      min-block-size: var(--target-size);
-      user-select: none;
-    }
-
-    .accordion-item > summary::-webkit-details-marker { display: none; }
-
-    .accordion-item > summary:hover {
-      background: var(--bg-subtle);
-    }
-
-    .accordion-item > summary::before {
-      content: "";
-      inline-size: 1em;
-      block-size: 1em;
-      flex-shrink: 0;
-      background-color: currentColor;
-      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat center / contain;
-      rotate: -90deg;
-    }
-
-    .accordion-item[open] > summary::before {
-      rotate: 0deg;
-    }
-
-    .accordion-item[open] > summary {
-      border-block-end: 1px solid var(--border-hairline);
-    }
-
-    .accordion-item::details-content {
-      interpolate-size: allow-keywords;
-      overflow: clip;
-      contain: layout;
-    }
-
-    .accordion-item:not([open])::details-content {
-      block-size: 0;
-    }
-
-    .accordion-body {
-      padding: 1rem 1.15rem 1.15rem;
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-      .accordion-item > summary::before {
-        transition: rotate 0.2s ease;
-      }
-      .accordion-item::details-content {
-        transition: block-size, content-visibility, display;
-        transition-duration: 0.28s;
-        transition-timing-function: ease-in-out;
-        transition-behavior: allow-discrete;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .mic-btn.recording {
-        animation: none;
-        outline: 4px solid var(--listening-ring);
-      }
-      .mic-btn, .lang-btn, .copy-button, .copy-tip { transition: none; }
-    }
-
-    .demo-caption {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-block-end: 0.55rem;
-    }
-
-    .demo-buttons {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-      margin-block-end: 1rem;
-    }
-
-    .demo-btn {
-      padding: 0.55rem 0.9rem;
-      border-radius: 0.6rem;
-      border: 1.5px solid var(--border-hairline);
-      background: var(--bg-subtle);
-      color: var(--text-main);
-      cursor: pointer;
-      font-size: 0.88rem;
-      font-weight: 600;
-      touch-action: manipulation;
-    }
-
-    .demo-btn:hover {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    .issue-tester {
-      padding-block-start: 0.95rem;
-      border-block-start: 1px solid var(--border-hairline);
-      margin-block-end: 0.95rem;
-    }
-
-    .issue-tester label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-block-end: 0.45rem;
-    }
-
-    .issue-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      align-items: center;
-    }
-
-    .issue-select {
-      flex: 1 1 12rem;
-      min-inline-size: 0;
-      padding: 0.55rem 0.65rem;
-      border: 1.5px solid var(--border-hairline);
-      border-radius: 0.6rem;
-      font-size: 0.9rem;
-      background: var(--bg-surface);
-      color: var(--text-main);
-    }
-
-    .issue-btn {
-      padding: 0.55rem 1rem;
-      border-radius: 0.6rem;
-      border: 1.5px solid var(--accent);
-      background: var(--accent);
-      color: var(--text-on-accent);
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      touch-action: manipulation;
-    }
-
-    .issue-btn:hover { background: var(--accent-hover); }
-
-    .domains-list {
-      margin-block-start: 0.5rem;
-      padding-inline-start: 1.2rem;
-      font-size: 0.86rem;
-      color: var(--text-muted);
-      line-height: 1.55;
-    }
-
-    .domains-list li { margin-block-end: 0.3rem; }
-
-    /* ── Technical Inspection Body (Monochrome, ZERO RED/YELLOW/GREEN pills) ── */
-    .trace-row {
-      margin-block-end: 0.6rem;
-      font-size: 0.92rem;
-    }
-
-    .care-pill {
-      display: inline-flex;
-      align-items: center;
-      padding: 0.2rem 0.7rem;
-      border-radius: 999px;
-      background: var(--care-tag-bg);
-      color: var(--care-tag-text);
-      border: 1px solid var(--care-tag-border);
-      font-weight: 700;
-      font-size: 0.85rem;
-      vertical-align: middle;
-    }
-
-    pre {
-      background: var(--bg-code);
-      padding: 0.85rem;
-      border-radius: 0.6rem;
-      overflow-x: auto;
-      font-size: 0.8rem;
-      margin-block-start: 0.55rem;
-      border: 1px solid var(--border-hairline);
-      color: var(--text-main);
-    }
-
-    code {
-      overflow-wrap: anywhere;
-      white-space: pre-wrap;
-    }
-
-    footer {
-      text-align: center;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      padding-block: 0.5rem 1.5rem;
-    }
-
-    .loading {
-      opacity: 0.72;
-      pointer-events: none;
-    }
-
-    @media (forced-colors: active) {
-      .card, .accordion-item, .wa-bubble, .elder-reply, .care-pill, .lang-bar {
-        border: 1px solid CanvasText;
-        box-shadow: none;
-      }
-      .mic-btn, .lang-btn[aria-pressed="true"], .issue-btn {
-        border: 2px solid ButtonText;
-      }
-      :where(button, select, summary):focus-visible {
-        outline: 3px solid Highlight;
-      }
-    }
-  </style>
+  <title>feattle-in — Self-health voice guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-
-  <header>
-    <div class="brand-pill">
-      <svg class="icon-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 21s-7-4.5-9-9.5C1.6 8 3.6 4.5 7.2 4.5c2 0 3.7 1.1 4.8 2.6 1.1-1.5 2.8-2.6 4.8-2.6 3.6 0 5.6 3.5 4.2 7-2 5-9 9.5-9 9.5z"/>
-      </svg>
-      <span>feattle-in · Self-Care Guide</span>
-    </div>
-    <h1>feattle-in</h1>
-    <p class="subtitle">Tap once and speak calmly in Telugu, Hindi, or English</p>
-  </header>
-
-  <main>
-    <!-- ── 1. Primary Elder Section (Calm Voice Interaction & Spoken Guidance) ── -->
-    <section class="card elder-section" aria-labelledby="elderSectionHeading">
-      <h2 id="elderSectionHeading">How Are You Feeling Today?</h2>
+  <div class="shell">
+    <header class="topbar">
+      <div class="wordmark">
+        <span class="wordmark-dot" aria-hidden="true"></span>
+        <span>feattle-in</span>
+      </div>
 
       <div class="lang-bar" role="group" aria-label="Preferred reply language">
         <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
         <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false" lang="hi">हिन्दी</button>
         <button type="button" class="lang-btn" data-lang="te" aria-pressed="false" lang="te">తెలుగు</button>
       </div>
+    </header>
 
-      <div class="mic-wrap">
-        <button
-          type="button"
-          class="mic-btn"
-          id="micBtn"
-          aria-pressed="false"
-          aria-describedby="micLabel consentNotice"
-          aria-label="Tap to start speaking about how you feel"
-        >
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="9" y="2" width="6" height="12" rx="3"/>
-            <path d="M5 10v2a7 7 0 0 0 14 0v-2"/>
-            <line x1="12" y1="19" x2="12" y2="22"/>
-            <line x1="8" y1="22" x2="16" y2="22"/>
-          </svg>
-          <span class="mic-btn-text" id="micBtnText">Speak</span>
-        </button>
-      </div>
-
-      <p class="mic-hint" id="micLabel">Tap the circle and speak for up to 15 seconds</p>
-      <p class="consent-note" id="consentNotice">Your voice summary helps prepare a care note you can share with family.</p>
-
-      <div class="status-banner" id="statusBanner" aria-live="polite" hidden></div>
-
-      <!-- Calm Spoken Guidance -->
-      <div class="elder-reply" id="elderReplyCard" hidden>
-        <div class="elder-reply-head">
-          <h3>Calm Suggestion for You</h3>
+    <main>
+      <!-- ── 1. Self-Health Voice Check-In ── -->
+      <section class="card" aria-labelledby="mainHeading">
+        <div class="checkin-head">
+          <h1 id="mainHeading">Self-health voice check-in</h1>
+          <p class="lead">Describe how you feel in your own words, including your age, days unwell, and any tablets taken at home. Guidance adapts to your age and status without false alarms.</p>
         </div>
-        <p class="elder-suggestion-text" id="elderSuggestionText"></p>
-        <div class="voice-controls">
-          <button type="button" class="voice-btn" id="replayVoiceBtn">
-            <svg class="icon-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
-              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
-              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
-            </svg>
-            <span>Hear Advice Again</span>
-          </button>
-          <button type="button" class="voice-btn" id="stopVoiceBtn" hidden>
-            <svg class="icon-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="6" y="6" width="12" height="12" rx="2"/>
-            </svg>
-            <span>Stop Voice</span>
-          </button>
-          <span class="voice-state" id="voiceStateText" aria-live="polite"></span>
-        </div>
-      </div>
-    </section>
 
-    <!-- ── 2. Family Care Card (WhatsApp-Ready Care Summary) ── -->
-    <section class="card family-card" id="familyCard" hidden aria-labelledby="familyHeadline">
-      <div class="wa-header">
-        <span class="wa-title">
-          <svg class="icon-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-          </svg>
-          <span>Family Care Summary</span>
-        </span>
-        <span class="wa-tag" id="familyCareTag">Care Guidance</span>
-      </div>
-      <div class="wa-body">
-        <div class="wa-actions">
+        <div class="voice-stage">
+          <button
+            type="button"
+            class="mic-btn"
+            id="micBtn"
+            aria-pressed="false"
+            aria-describedby="micLabel consentNotice"
+            aria-label="Start voice check-in (up to 1 minute)"
+          >
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+              <rect x="9" y="2" width="6" height="12" rx="3"/>
+              <path d="M5 10v2a7 7 0 0 0 14 0v-2"/>
+              <line x1="12" y1="19" x2="12" y2="22"/>
+              <line x1="8" y1="22" x2="16" y2="22"/>
+            </svg>
+            <span id="micBtnText">Start check-in</span>
+          </button>
+
+          <div class="stage-copy">
+            <div class="stage-status-row">
+              <span class="rec-indicator" id="recDot" aria-hidden="true" hidden></span>
+              <span class="mic-hint" id="micLabel">Tap to speak for up to 1 minute</span>
+              <span class="timer-mono" id="recordTimer" aria-hidden="true">0:00 / 1:00</span>
+            </div>
+            <p class="consent-note" id="consentNotice">Helps you avoid unsafe self-medication and prepare clear doctor questions</p>
+          </div>
+        </div>
+
+        <div class="status-banner" id="statusBanner" aria-live="polite" hidden></div>
+
+        <div class="elder-reply" id="elderReplyCard" hidden>
+          <p class="reply-label">Guidance for you</p>
+          <p class="elder-suggestion-text" id="elderSuggestionText"></p>
+          <div class="voice-controls">
+            <button type="button" class="btn-secondary" id="replayVoiceBtn">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+              </svg>
+              <span>Listen again</span>
+            </button>
+            <button type="button" class="btn-secondary" id="stopVoiceBtn" hidden>
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                <rect x="6" y="6" width="12" height="12" rx="2"/>
+              </svg>
+              <span>Stop audio</span>
+            </button>
+            <span class="voice-state" id="voiceStateText" aria-live="polite"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── 2. Clinic & Family Care Summary Note ── -->
+      <section class="card" id="familyCard" hidden aria-labelledby="familyHeadline">
+        <div class="summary-head">
+          <div class="summary-meta">
+            <span class="care-tag" id="familyCareTag">Care guidance</span>
+          </div>
           <span class="copy">
-            <button type="button" class="copy-button" command="--copy" commandfor="familyCopyTarget">
-              <svg class="icon-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <button type="button" class="btn-secondary copy-button" command="--copy" commandfor="familyCopyTarget">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
                 <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
                 <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
               </svg>
-              <span>Copy for WhatsApp</span>
+              <span>Copy note</span>
             </button>
             <span class="copy-tip" role="status"></span>
           </span>
         </div>
 
-        <div class="wa-bubble" id="familyCopyTarget">
+        <div class="note-sheet" id="familyCopyTarget">
           <h2 id="familyHeadline">—</h2>
 
-          <h3 class="wa-subhead">Key Details Noted</h3>
-          <ul id="familyReasons"></ul>
-
-          <h3 class="wa-subhead">Recommended Care Steps</h3>
-          <ul id="familyActions"></ul>
+          <div class="note-columns">
+            <div class="note-panel">
+              <h3 class="subhead">Key details noted</h3>
+              <ul id="familyReasons"></ul>
+            </div>
+            <div class="note-panel">
+              <h3 class="subhead">Recommended steps</h3>
+              <ul id="familyActions"></ul>
+            </div>
+          </div>
 
           <div class="doctor-questions-box">
-            <h3 class="wa-subhead">2 Questions to Ask the Doctor</h3>
+            <h3 class="subhead">Questions to ask the doctor</h3>
             <ol id="familyDoctorQuestions"></ol>
+          </div>
+
+          <div class="medicine-box" id="medicineBox" hidden>
+            <div id="medSafeGroup" hidden>
+              <h3 class="subhead">Safe relief &amp; pharmacy check</h3>
+              <ul id="medSafeList"></ul>
+            </div>
+            <div id="medAvoidGroup" hidden>
+              <h3 class="subhead">Avoid self-medicating</h3>
+              <ul id="medAvoidList"></ul>
+            </div>
+            <p class="med-check-note" id="medPharmacistCheck"></p>
           </div>
 
           <p class="not-stated-note" id="familyNotStated" hidden></p>
           <p class="disclaimer" id="familyDisclaimer">This is a guide, not a diagnosis. Please see a doctor.</p>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ── 3. Secondary Tools & Technical Inspection (Collapsed by Default) ── -->
-    <section class="accordion-group" aria-label="Examples and technical details">
-      <details class="accordion-item" id="examplesAccordion">
-        <summary>Quick Examples &amp; Health Domains</summary>
-        <div class="accordion-body">
-          <p class="demo-caption">Sample Voice Scenarios</p>
-          <div class="demo-buttons" id="coreDemoButtons">
-            <button type="button" class="demo-btn" data-scenario="green">Mild 1-Day Example</button>
-            <button type="button" class="demo-btn" data-scenario="yellow">3-Day Unwell Example</button>
-            <button type="button" class="demo-btn" data-scenario="red">Same-Day Care Example</button>
-          </div>
-
-          <div class="issue-tester">
-            <label for="healthIssueSelect">Health Domain Example</label>
-            <div class="issue-row">
-              <select id="healthIssueSelect" class="issue-select">
-                <option value="">Loading examples…</option>
-              </select>
-              <button type="button" class="issue-btn" id="testHealthIssueBtn">Try Example</button>
-            </div>
-          </div>
-
-          <p class="demo-caption" id="domainsSummary">Supported Health Domains</p>
-          <ul class="domains-list" id="domainsList">
-            <li>Loading supported health domains…</li>
-          </ul>
-        </div>
-      </details>
-
+      <!-- ── 3. Technical Check-In Record (Collapsed) ── -->
       <details class="accordion-item" id="debugSection" hidden>
-        <summary id="debugHeading">Check-In Details (Under the Hood)</summary>
+        <summary id="debugHeading">Check-in record</summary>
         <div class="accordion-body">
-          <p class="trace-row"><strong>Transcript:</strong> <span id="transcript">—</span></p>
-          <p class="trace-row"><strong>Detected Language:</strong> <span id="detectedLang">—</span></p>
-          <p class="trace-row">
-            <strong>Care Path:</strong>
-            <span id="carePathPill" class="care-pill">—</span>
-          </p>
-          <p class="trace-row"><strong>Matched Domains:</strong> <span id="riskCategories">—</span></p>
-          <p class="trace-row" id="riskReason">—</p>
+          <p><span class="trace-label">Transcript:</span><span id="transcript">—</span></p>
+          <p><span class="trace-label">Language:</span><span id="detectedLang">—</span></p>
+          <p><span class="trace-label">Care path:</span><span id="carePathText">—</span></p>
+          <p><span class="trace-label">Health domains:</span><span id="riskCategories">—</span></p>
+          <p id="riskReason">—</p>
           <pre role="region" aria-label="Extracted structured JSON" tabindex="0"><code id="extractedJson">{}</code></pre>
         </div>
       </details>
-    </section>
-  </main>
+    </main>
 
-  <footer>
-    Heuristic screening guidance pending clinician review. This is a guide, not a diagnosis. Please see a doctor.
-  </footer>
+    <footer>
+      Guidance only, pending clinician review — not a medical diagnosis
+    </footer>
+  </div>
 
-  <script>
-    const API = (window.location.protocol === 'file:' || window.location.port === '5173')
-      ? 'http://localhost:8000'
-      : '';
-
-    let selectedLanguage = 'en';
-    let currentElderText = '';
-    let currentElderAudio = null;
-    let currentElderLang = 'en';
-    let activeAudioEl = null;
-
-    // Recording state
-    let mediaRecorder = null;
-    let recordedChunks = [];
-    let recordingStream = null;
-    let recordTimerId = null;
-    let autoStopTimerId = null;
-    let recordSeconds = 0;
-
-    const LANG_BCP47 = { en: 'en-IN', hi: 'hi-IN', te: 'te-IN' };
-
-    const micBtn = document.getElementById('micBtn');
-    const micBtnText = document.getElementById('micBtnText');
-    const micLabel = document.getElementById('micLabel');
-    const statusBanner = document.getElementById('statusBanner');
-    const replayVoiceBtn = document.getElementById('replayVoiceBtn');
-    const stopVoiceBtn = document.getElementById('stopVoiceBtn');
-    const voiceStateText = document.getElementById('voiceStateText');
-
-    function setStatus(message) {
-      if (!message) {
-        statusBanner.textContent = '';
-        statusBanner.hidden = true;
-        return;
-      }
-      statusBanner.textContent = message;
-      statusBanner.hidden = false;
-    }
-
-    function stopAudioPlayback() {
-      if (activeAudioEl) {
-        activeAudioEl.pause();
-        activeAudioEl.currentTime = 0;
-        activeAudioEl = null;
-      }
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-      }
-      stopVoiceBtn.hidden = true;
-      voiceStateText.textContent = '';
-    }
-
-    function stripEmoji(text) {
-      return String(text || '').replace(/[\u{1F300}-\u{1FAFF}]/gu, '').trim();
-    }
-
-    function playBrowserSpeech(text, lang) {
-      const clean = stripEmoji(text);
-      if (!clean || !('speechSynthesis' in window)) {
-        voiceStateText.textContent = '';
-        stopVoiceBtn.hidden = true;
-        return;
-      }
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(clean);
-      const targetCode = LANG_BCP47[lang] || 'en-IN';
-      utterance.lang = targetCode;
-      utterance.rate = 0.9;
-
-      const voices = window.speechSynthesis.getVoices();
-      const matchedVoice =
-        voices.find(v => v.lang.toLowerCase() === targetCode.toLowerCase()) ||
-        voices.find(v => v.lang.toLowerCase().startsWith((lang || 'en').toLowerCase()));
-      if (matchedVoice) {
-        utterance.voice = matchedVoice;
-      }
-
-      utterance.onstart = () => {
-        stopVoiceBtn.hidden = false;
-        voiceStateText.textContent = 'Speaking advice…';
-      };
-      utterance.onend = () => {
-        stopVoiceBtn.hidden = true;
-        voiceStateText.textContent = '';
-      };
-      utterance.onerror = () => {
-        stopVoiceBtn.hidden = true;
-        voiceStateText.textContent = '';
-      };
-
-      window.speechSynthesis.speak(utterance);
-    }
-
-    function playElderReplyAudio(audioData, fallbackText, lang) {
-      stopAudioPlayback();
-      if (!audioData) {
-        playBrowserSpeech(fallbackText, lang);
-        return;
-      }
-
-      const trimmed = String(audioData).trim();
-      let src = '';
-      if (/^data:audio\/(wav|mpeg|mp3|ogg|webm);base64,[A-Za-z0-9+/=]+$/i.test(trimmed)) {
-        src = trimmed;
-      } else if (/^[A-Za-z0-9+/=]+$/.test(trimmed)) {
-        src = `data:audio/wav;base64,${trimmed}`;
-      } else {
-        playBrowserSpeech(fallbackText, lang);
-        return;
-      }
-
-      const audio = new Audio(src);
-      activeAudioEl = audio;
-      stopVoiceBtn.hidden = false;
-      voiceStateText.textContent = 'Speaking advice…';
-
-      audio.addEventListener('ended', () => {
-        activeAudioEl = null;
-        stopVoiceBtn.hidden = true;
-        voiceStateText.textContent = '';
-      });
-      audio.addEventListener('error', () => {
-        activeAudioEl = null;
-        playBrowserSpeech(fallbackText, lang);
-      });
-
-      audio.play().catch(() => {
-        activeAudioEl = null;
-        playBrowserSpeech(fallbackText, lang);
-      });
-    }
-
-    function setLanguage(lang) {
-      selectedLanguage = lang;
-      document.querySelectorAll('.lang-btn').forEach(btn => {
-        btn.setAttribute('aria-pressed', String(btn.dataset.lang === lang));
-      });
-    }
-
-    function careLabelForRisk(risk) {
-      if (!risk) return 'Care Guidance';
-      if (risk.emergency) return 'Immediate Care Support';
-      const lvl = String(risk.level || '').toUpperCase();
-      if (lvl === 'RED') return 'Same-Day Clinic Care';
-      if (lvl === 'YELLOW') return 'Doctor Check Recommended';
-      return 'Home Comfort Care';
-    }
-
-    function stripTrafficLightWords(text) {
-      return String(text || '')
-        .replace(/\b(RED|YELLOW|GREEN|EMERGENCY)\b/gi, '')
-        .replace(/^\s*[—–-]\s*/, '')
-        .replace(/\s{2,}/g, ' ')
-        .trim();
-    }
-
-    async function loadHealthOptions() {
-      const select = document.getElementById('healthIssueSelect');
-      const domainsSummary = document.getElementById('domainsSummary');
-      const domainsList = document.getElementById('domainsList');
-
-      try {
-        const [scenRes, catRes] = await Promise.all([
-          fetch(`${API}/api/scenarios`),
-          fetch(`${API}/api/categories`),
-        ]);
-
-        if (scenRes.ok) {
-          const scenarios = await scenRes.json();
-          const healthIssues = scenarios.filter(s => s.group === 'health_issues');
-          select.innerHTML = '';
-          healthIssues.forEach(s => {
-            const opt = document.createElement('option');
-            opt.value = s.id;
-            opt.textContent = stripTrafficLightWords(s.label.replace(/\s*\((GREEN|YELLOW|RED|instant RED)\)/gi, ''));
-            select.appendChild(opt);
-          });
-        }
-
-        if (catRes.ok) {
-          const categories = await catRes.json();
-          domainsSummary.textContent = `Supported Health Domains (${categories.length})`;
-          domainsList.innerHTML = '';
-          categories.forEach(cat => {
-            const li = document.createElement('li');
-            const strong = document.createElement('strong');
-            strong.textContent = cat.name;
-            li.appendChild(strong);
-            if (Array.isArray(cat.common_conditions) && cat.common_conditions.length) {
-              li.appendChild(
-                document.createTextNode(`: ${cat.common_conditions.slice(0, 4).join(', ')}`)
-              );
-            }
-            domainsList.appendChild(li);
-          });
-        }
-      } catch (e) {
-        console.error('Failed to load scenarios/categories:', e);
-      }
-    }
-
-    async function runScenario(id) {
-      const body = new FormData();
-      body.append('scenario_id', id);
-      body.append('language', selectedLanguage);
-      await doCheckin(body);
-    }
-
-    async function doCheckin(formData) {
-      document.body.classList.add('loading');
-      setStatus('');
-      try {
-        const res = await fetch(`${API}/api/checkin`, { method: 'POST', body: formData });
-        let data = null;
-        try {
-          data = await res.json();
-        } catch {
-          data = null;
-        }
-        if (!res.ok) {
-          const fallbackMsg = res.status === 413
-            ? 'Recording is too large (max 10 MB).'
-            : 'Could not complete check-in. Please try again.';
-          setStatus((data && data.error) || fallbackMsg);
-          return;
-        }
-        if (!data) {
-          setStatus('Unexpected server response. Please try again.');
-          return;
-        }
-        renderResult(data);
-      } catch (e) {
-        setStatus('Could not reach the backend service. Please check if it is running.');
-        console.error(e);
-      } finally {
-        document.body.classList.remove('loading');
-      }
-    }
-
-    function fillList(el, items, fallbackText) {
-      el.innerHTML = '';
-      const list = Array.isArray(items) && items.length ? items : [fallbackText];
-      list.forEach(item => {
-        const li = document.createElement('li');
-        li.textContent = String(item);
-        el.appendChild(li);
-      });
-    }
-
-    function renderResult(data) {
-      const careLabel = careLabelForRisk(data.risk);
-
-      // 1. Calm Elder Suggestion Panel + Spoken Reply
-      const replyCard = document.getElementById('elderReplyCard');
-      const suggestionEl = document.getElementById('elderSuggestionText');
-      currentElderText = data.elder_text || 'Please visit a doctor to be safe.';
-      currentElderAudio = data.elder_audio || null;
-      currentElderLang = data.language || selectedLanguage || 'en';
-
-      suggestionEl.textContent = currentElderText;
-      suggestionEl.setAttribute('lang', currentElderLang);
-      replyCard.hidden = false;
-
-      playElderReplyAudio(currentElderAudio, currentElderText, currentElderLang);
-
-      // 2. Family Care Card (Unified Calm Visuals — NO RED/YELLOW/GREEN alerts)
-      const card = document.getElementById('familyCard');
-      card.hidden = false;
-
-      const fc = data.family_card || {};
-      document.getElementById('familyCareTag').textContent = careLabel;
-      document.getElementById('familyHeadline').textContent = fc.headline || 'Family Care Summary';
-
-      fillList(
-        document.getElementById('familyReasons'),
-        fc.reasons || data.risk.reasons,
-        'No specific risk factors stated.'
-      );
-      fillList(
-        document.getElementById('familyActions'),
-        fc.what_to_do,
-        'Check in with them today and contact a clinic if needed.'
-      );
-      fillList(
-        document.getElementById('familyDoctorQuestions'),
-        fc.doctor_questions,
-        'What warning signs over the next 24 hours mean we should visit a clinic?'
-      );
-
-      const notStatedEl = document.getElementById('familyNotStated');
-      const notStated = Array.isArray(fc.not_stated) ? fc.not_stated : data.risk.not_stated;
-      if (Array.isArray(notStated) && notStated.length) {
-        notStatedEl.textContent = `Not mentioned in check-in: ${notStated.join(', ')}`;
-        notStatedEl.hidden = false;
-      } else {
-        notStatedEl.hidden = true;
-      }
-
-      const disclaimerEl = document.getElementById('familyDisclaimer');
-      const englishDisclaimer = fc.disclaimer || 'This is a guide, not a diagnosis. Please see a doctor.';
-      disclaimerEl.textContent = '';
-
-      const enLine = document.createElement('span');
-      enLine.className = 'disclaimer-en';
-      enLine.textContent = englishDisclaimer;
-      disclaimerEl.appendChild(enLine);
-
-      if (fc.disclaimer_local && fc.disclaimer_local !== englishDisclaimer) {
-        const localLine = document.createElement('span');
-        localLine.className = 'disclaimer-local';
-        localLine.setAttribute('lang', currentElderLang);
-        localLine.textContent = fc.disclaimer_local;
-        disclaimerEl.appendChild(localLine);
-      }
-
-      // 3. Technical Check-In Details (Collapsed disclosure, no RED/YELLOW/GREEN badges)
-      const dbg = document.getElementById('debugSection');
-      dbg.hidden = false;
-      document.getElementById('debugHeading').textContent = data.demo_mode
-        ? 'Check-In Details (Demo Mode)'
-        : 'Check-In Details (Under the Hood)';
-      document.getElementById('transcript').textContent = data.transcript || '—';
-      document.getElementById('detectedLang').textContent = data.language || '—';
-      document.getElementById('carePathPill').textContent = careLabel;
-
-      const cats = Array.isArray(data.risk.categories) && data.risk.categories.length
-        ? data.risk.categories.join(', ')
-        : 'general';
-      document.getElementById('riskCategories').textContent = cats;
-      document.getElementById('riskReason').textContent =
-        `${careLabel}: ${data.risk.reasons.join(' + ') || 'routine comfort check-in'}`;
-      document.getElementById('extractedJson').textContent = JSON.stringify(data.extracted, null, 2);
-
-      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      replyCard.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
-    }
-
-    // ── Microphone recording flow (Tap to start, Tap again or 18s auto-stop) ──
-    function pickSupportedMimeType() {
-      if (typeof MediaRecorder === 'undefined') return '';
-      const candidates = [
-        'audio/webm;codecs=opus',
-        'audio/webm',
-        'audio/mp4',
-        'audio/ogg;codecs=opus',
-      ];
-      return candidates.find(type => MediaRecorder.isTypeSupported(type)) || '';
-    }
-
-    function cleanupRecordingUI() {
-      if (recordTimerId) { clearInterval(recordTimerId); recordTimerId = null; }
-      if (autoStopTimerId) { clearTimeout(autoStopTimerId); autoStopTimerId = null; }
-      if (recordingStream) {
-        recordingStream.getTracks().forEach(t => t.stop());
-        recordingStream = null;
-      }
-      micBtn.classList.remove('recording');
-      micBtn.setAttribute('aria-pressed', 'false');
-      micBtn.setAttribute('aria-label', 'Tap to start speaking about how you feel');
-      micBtnText.textContent = 'Speak';
-      micLabel.textContent = 'Tap the circle and speak for up to 15 seconds';
-    }
-
-    function stopRecording() {
-      if (mediaRecorder && mediaRecorder.state === 'recording') {
-        micLabel.textContent = 'Processing your voice check-in…';
-        mediaRecorder.stop();
-      }
-    }
-
-    async function startRecording() {
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
-        setStatus('Voice recording is not supported in this browser. Open Quick Examples below to try a sample.');
-        return;
-      }
-
-      stopAudioPlayback();
-      setStatus('');
-
-      try {
-        recordingStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        recordedChunks = [];
-        const mimeType = pickSupportedMimeType();
-        mediaRecorder = mimeType
-          ? new MediaRecorder(recordingStream, { mimeType })
-          : new MediaRecorder(recordingStream);
-
-        mediaRecorder.addEventListener('dataavailable', event => {
-          if (event.data && event.data.size > 0) {
-            recordedChunks.push(event.data);
-          }
-        });
-
-        mediaRecorder.addEventListener('stop', async () => {
-          const actualMime = (mediaRecorder && mediaRecorder.mimeType) || 'audio/webm';
-          const ext = actualMime.includes('mp4') ? 'm4a' : actualMime.includes('ogg') ? 'ogg' : 'webm';
-          const blob = new Blob(recordedChunks, { type: actualMime });
-          cleanupRecordingUI();
-
-          if (!blob.size) {
-            setStatus('No sound was captured. Please tap Speak and try again.');
-            return;
-          }
-
-          const formData = new FormData();
-          formData.append('audio', blob, `checkin.${ext}`);
-          formData.append('language', selectedLanguage);
-          await doCheckin(formData);
-        });
-
-        mediaRecorder.start();
-        recordSeconds = 0;
-        micBtn.classList.add('recording');
-        micBtn.setAttribute('aria-pressed', 'true');
-        micBtn.setAttribute('aria-label', 'Listening now. Tap again when you finish speaking.');
-        micBtnText.textContent = 'Done';
-        micLabel.textContent = 'Listening calmly… 0:00 (tap circle when finished)';
-
-        recordTimerId = setInterval(() => {
-          recordSeconds += 1;
-          const secs = String(recordSeconds).padStart(2, '0');
-          micLabel.textContent = `Listening calmly… 0:${secs} (tap circle when finished)`;
-        }, 1000);
-
-        autoStopTimerId = setTimeout(stopRecording, 18000);
-      } catch (err) {
-        cleanupRecordingUI();
-        console.error('Mic error:', err);
-        setStatus('Microphone permission was not granted. Allow microphone access or try an example below.');
-      }
-    }
-
-    // ── Event listeners ──
-    micBtn.addEventListener('click', () => {
-      if (mediaRecorder && mediaRecorder.state === 'recording') {
-        stopRecording();
-      } else {
-        startRecording();
-      }
-    });
-
-    document.querySelectorAll('.lang-btn').forEach(btn => {
-      btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
-    });
-
-    document.querySelectorAll('.demo-btn').forEach(btn => {
-      btn.addEventListener('click', () => runScenario(btn.dataset.scenario));
-    });
-
-    document.getElementById('testHealthIssueBtn').addEventListener('click', () => {
-      const select = document.getElementById('healthIssueSelect');
-      if (select && select.value) {
-        runScenario(select.value);
-      }
-    });
-
-    replayVoiceBtn.addEventListener('click', () => {
-      if (currentElderText) {
-        playElderReplyAudio(currentElderAudio, currentElderText, currentElderLang);
-      }
-    });
-
-    stopVoiceBtn.addEventListener('click', stopAudioPlayback);
-
-    // ── One-tap "Copy for WhatsApp" (Invoker Commands + fallback) ──
-    const copyTimers = new WeakMap();
-    let lastCopyMsg = '';
-
-    function legacyCopy(text) {
-      const previousFocus = document.activeElement;
-      const field = Object.assign(document.createElement('textarea'), { value: text });
-      field.setAttribute('readonly', '');
-      field.style.cssText = 'position:fixed;inset-block-start:0;opacity:0';
-      document.body.append(field);
-      field.select();
-      try {
-        return Boolean(document.execCommand('copy'));
-      } catch {
-        return false;
-      } finally {
-        field.remove();
-        previousFocus?.focus({ preventScroll: true });
-      }
-    }
-
-    function reportCopy(button, ok) {
-      const tip = button.nextElementSibling;
-      clearTimeout(copyTimers.get(button));
-      button.removeAttribute('data-copied');
-      button.removeAttribute('data-failed');
-      let message = ok ? 'Copied' : 'Copy failed';
-      if (message === lastCopyMsg) message += '\u00A0';
-      lastCopyMsg = message;
-      if (tip) tip.textContent = '';
-      void button.offsetWidth;
-      button.setAttribute(ok ? 'data-copied' : 'data-failed', '');
-      if (tip) {
-        requestAnimationFrame(() => {
-          tip.textContent = message;
-        });
-      }
-      copyTimers.set(button, setTimeout(() => {
-        button.removeAttribute('data-copied');
-        button.removeAttribute('data-failed');
-        if (tip) tip.textContent = '';
-      }, 2000));
-    }
-
-    async function copyFamilyCard(button, target) {
-      if (!button || !target) return;
-      const text = target.innerText.trim();
-      if (!text) return;
-      try {
-        await navigator.clipboard.writeText(text);
-        reportCopy(button, true);
-      } catch {
-        reportCopy(button, legacyCopy(text));
-      }
-    }
-
-    document.addEventListener('command', (event) => {
-      if (event.command === '--copy') {
-        copyFamilyCard(event.source, event.target);
-      }
-    }, true);
-
-    if (!('commandForElement' in HTMLButtonElement.prototype)) {
-      document.addEventListener('click', (event) => {
-        if (event.defaultPrevented) return;
-        const button = event.target.closest('button[command="--copy"]');
-        if (!button) return;
-        const target = document.getElementById(button.getAttribute('commandfor'));
-        if (target) copyFamilyCard(button, target);
-      });
-    }
-
-    loadHealthOptions();
-  </script>
+  <script src="app.js" defer></script>
 </body>
 </html>

@@ -14,20 +14,8 @@ from __future__ import annotations
 
 import re
 
+from config import normalize_language
 from health_issues import get_doctor_questions_for_categories
-
-# ─── Language normalization ────────────────────────────────────────────────────
-
-_SUPPORTED_LANGS = {"en", "hi", "te"}
-
-
-def normalize_language(language: str | None) -> str:
-    """Normalize language codes like 'te-IN' or 'hi-IN' to 'en', 'hi', or 'te'."""
-    if not language:
-        return "en"
-    code = str(language).strip().lower().replace("_", "-")
-    short = code.split("-", 1)[0]
-    return short if short in _SUPPORTED_LANGS else "en"
 
 
 # ─── Elder suggestion templates (max 2-3 sentences, calm, simple) ──────────────
@@ -409,8 +397,9 @@ def get_elder_suggestion(
     language: str = "en",
     *,
     unclear: bool = False,
+    medicine_spoken_note: str | None = None,
 ) -> str:
-    """Return calm spoken suggestion text for the elder. Max 2 tips.
+    """Return calm spoken suggestion text for the elder. Max 2-3 sentences.
 
     Parameters
     ----------
@@ -420,6 +409,8 @@ def get_elder_suggestion(
         Language code: ``"en"``, ``"hi"``, ``"te"`` (or BCP-47 like ``"te-IN"``).
     unclear : bool
         When True, returns the calm "please try again" suggestion.
+    medicine_spoken_note : str | None
+        Optional localized OTC/pharmacist guidance when user asked for medicine suggestions.
     """
     lang = normalize_language(language)
     if unclear:
@@ -428,6 +419,12 @@ def get_elder_suggestion(
         lvl = level.lower().strip()
         suggestions = _ELDER_SUGGESTIONS.get(lvl, _ELDER_SUGGESTIONS["yellow"])
         text = suggestions.get(lang, suggestions["en"])
+        if medicine_spoken_note:
+            note = medicine_spoken_note.strip()
+            if "\U0001F64F" in text:
+                text = text.replace("\U0001F64F", f"{note} \U0001F64F")
+            else:
+                text = f"{text} {note}"
 
     return _sanitize_elder_text(text)
 
@@ -499,6 +496,7 @@ def get_family_card(
     *,
     extracted: dict | None = None,
     unclear: bool = False,
+    medicine_guidance: dict | None = None,
 ) -> dict:
     """Return family card dict for the adult family member."""
     lvl = level.lower().strip()
@@ -529,6 +527,8 @@ def get_family_card(
         "not_stated": not_stated,
         "disclaimer": _DISCLAIMER,
     }
+    if medicine_guidance is not None:
+        card["medicine_guidance"] = medicine_guidance
     if lang in _DISCLAIMER_LOCAL:
         card["disclaimer_local"] = _DISCLAIMER_LOCAL[lang]
     return card
