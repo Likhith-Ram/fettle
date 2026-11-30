@@ -113,5 +113,15 @@ ALLOWED_ORIGINS = [
     if origin.strip()
 ]
 
+for _vercel_host in (
+    os.getenv("VERCEL_URL", ""),
+    os.getenv("VERCEL_PROJECT_PRODUCTION_URL", ""),
+):
+    _host = _vercel_host.strip()
+    if _host:
+        _origin = f"https://{_host}"
+        if _origin not in ALLOWED_ORIGINS:
+            ALLOWED_ORIGINS.append(_origin)
+
 MAX_AUDIO_BYTES = int(os.getenv("MAX_AUDIO_BYTES", str(10 * 1024 * 1024)))  # 10 MB
 RATE_LIMIT_RPM = int(os.getenv("RATE_LIMIT_RPM", "60"))  # per client IP on /api/checkin

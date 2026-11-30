@@ -12,15 +12,24 @@
 <body>
   <div class="shell">
     <header class="topbar">
-      <div class="wordmark">
+      <a class="wordmark" href="index.html">
         <span class="wordmark-dot" aria-hidden="true"></span>
         <span>feattle-in</span>
-      </div>
+      </a>
 
-      <div class="lang-bar" role="group" aria-label="Preferred reply language">
-        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
-        <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false" lang="hi">हिन्दी</button>
-        <button type="button" class="lang-btn" data-lang="te" aria-pressed="false" lang="te">తెలుగు</button>
+      <div class="topbar-controls">
+        <nav class="site-nav" aria-label="Primary">
+          <ul>
+            <li><a href="index.html" aria-current="page">Check-in</a></li>
+            <li><a href="how-it-works.html">How it works</a></li>
+          </ul>
+        </nav>
+
+        <div class="lang-bar" role="group" aria-label="Preferred reply language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
+          <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false" lang="hi">हिन्दी</button>
+          <button type="button" class="lang-btn" data-lang="te" aria-pressed="false" lang="te">తెలుగు</button>
+        </div>
       </div>
     </header>
 

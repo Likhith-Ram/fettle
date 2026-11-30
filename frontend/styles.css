@@ -140,6 +140,53 @@ button {
   font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--ink);
+  text-decoration: none;
+  min-block-size: var(--target);
+}
+
+.topbar-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+}
+
+.site-nav ul {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s-1);
+}
+
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--target);
+  padding: var(--s-2) var(--s-3);
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ink-2);
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: background-color 150ms var(--ease), color 150ms var(--ease), border-color 150ms var(--ease);
+}
+
+.site-nav a:hover {
+  color: var(--ink);
+  background: var(--paper-raised);
+}
+
+.site-nav a[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 600;
+  background: var(--paper-card);
+  border-color: var(--hairline-strong);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--sage-ink);
 }
 
 .wordmark-dot {
@@ -622,6 +669,212 @@ footer {
   padding-block: var(--s-2);
 }
 
+/* ── How It Works Page ── */
+.section-head {
+  margin-block-end: var(--s-4);
+}
+
+.section-head h2 {
+  font-size: 1.25rem;
+  line-height: 1.3;
+  color: var(--ink);
+  margin-block-end: var(--s-1);
+}
+
+.step-list {
+  list-style: none;
+  display: grid;
+  gap: var(--s-3);
+}
+
+.step-item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--s-4);
+  align-items: start;
+  padding: var(--s-4);
+  border-radius: 12px;
+  background: var(--paper-page);
+  border: 1px solid var(--hairline);
+}
+
+.step-index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 32px;
+  min-block-size: 32px;
+  border-radius: 8px;
+  background: var(--sage-wash);
+  color: var(--sage-ink);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.step-item h2 {
+  font-size: 1.0625rem;
+  line-height: 1.35;
+  color: var(--ink);
+  margin-block-end: var(--s-1);
+}
+
+.step-item p {
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+  max-inline-size: 58ch;
+}
+
+.pill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  list-style: none;
+  margin-block-start: var(--s-3);
+}
+
+.pill-item {
+  padding: var(--s-1) var(--s-3);
+  border-radius: 6px;
+  background: var(--paper-raised);
+  border: 1px solid var(--hairline);
+  font-size: 0.8125rem;
+  color: var(--ink-2);
+}
+
+.table-scroll {
+  overflow-x: auto;
+  border-radius: 10px;
+  border: 1px solid var(--hairline);
+  background: var(--paper-page);
+}
+
+.guide-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  text-align: start;
+}
+
+.guide-table caption {
+  text-align: start;
+  padding: var(--s-3) var(--s-4);
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+  border-block-end: 1px solid var(--hairline);
+}
+
+.guide-table th,
+.guide-table td {
+  padding: var(--s-3) var(--s-4);
+  vertical-align: top;
+  border-block-end: 1px solid var(--hairline);
+}
+
+.guide-table thead th {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  background: var(--paper-raised);
+}
+
+.guide-table tbody tr:last-child th,
+.guide-table tbody tr:last-child td {
+  border-block-end: 0;
+}
+
+.guide-table tbody th {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.guide-table td {
+  color: var(--ink-2);
+}
+
+.callout-panel {
+  margin-block-start: var(--s-4);
+  padding: var(--s-4);
+  border-radius: 10px;
+  background: var(--paper-raised);
+  border: 1px solid var(--hairline);
+  border-inline-start: 3px solid var(--sage);
+}
+
+.callout-panel h3 {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--sage-ink);
+  margin-block-end: var(--s-2);
+}
+
+.callout-panel p {
+  font-size: 0.9375rem;
+  color: var(--ink);
+  max-inline-size: 58ch;
+}
+
+.faq-group {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.faq-group .accordion-item {
+  margin-block-end: 0;
+}
+
+.accordion-body p {
+  color: var(--ink-2);
+  line-height: 1.55;
+  max-inline-size: 60ch;
+}
+
+.cta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--s-4);
+}
+
+.cta-row h2 {
+  font-size: 1.125rem;
+  line-height: 1.3;
+  color: var(--ink);
+  margin-block-end: var(--s-1);
+}
+
+.btn-primary-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  min-block-size: var(--target);
+  padding: var(--s-3) var(--s-5);
+  border-radius: 999px;
+  background: var(--sage);
+  color: var(--on-sage);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 150ms var(--ease), transform 140ms var(--ease);
+}
+
+.btn-primary-link:hover {
+  background: var(--sage-hover);
+}
+
+.btn-primary-link:active {
+  transform: scale(0.985);
+}
+
+@media (max-width: 520px) {
+  .step-item {
+    grid-template-columns: 1fr;
+    gap: var(--s-2);
+  }
+}
+
 .loading {
   opacity: 0.72;
   pointer-events: none;
@@ -640,20 +893,20 @@ footer {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mic-btn, .lang-btn, .btn-secondary, .copy-tip, .accordion-item > summary {
+  .mic-btn, .lang-btn, .btn-secondary, .btn-primary-link, .site-nav a, .copy-tip, .accordion-item > summary {
     transition: none;
   }
 }
 
 @media (forced-colors: active) {
-  .card, .voice-stage, .elder-reply, .note-panel, .doctor-questions-box, .accordion-item, .lang-bar {
+  .card, .voice-stage, .elder-reply, .note-panel, .doctor-questions-box, .accordion-item, .lang-bar, .step-item, .table-scroll, .callout-panel {
     border: 1px solid CanvasText;
     box-shadow: none;
   }
-  .mic-btn, .lang-btn[aria-pressed="true"], .btn-secondary {
+  .mic-btn, .btn-primary-link, .lang-btn[aria-pressed="true"], .btn-secondary, .site-nav a[aria-current="page"] {
     border: 1px solid ButtonText;
   }
-  :where(button, summary):focus-visible {
+  :where(button, a, summary, [tabindex="0"]):focus-visible {
     outline: 2px solid Highlight;
   }
 }

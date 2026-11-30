@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How It Works | feattle-in</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="wordmark" href="index.html">
+        <span class="wordmark-dot" aria-hidden="true"></span>
+        <span>feattle-in</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="index.html">Check-in</a></li>
+          <li><a href="how-it-works.html" aria-current="page">How it works</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="card">
+        <div class="checkin-head">
+          <h1 id="howHeading">How feattle-in works</h1>
+          <p class="lead">
+            A calm 60-second voice check-in built to guide your daily health decisions by age and symptoms — helping you avoid leftover pills and confusing false alarms.
+          </p>
+        </div>
+
+        <ol class="step-list">
+          <li class="step-item">
+            <span class="step-index" aria-hidden="true">01</span>
+            <div>
+              <h2>Speak naturally for up to 1 minute</h2>
+              <p>
+                Tap start and talk in English, <span lang="hi">हिन्दी</span>, or <span lang="te">తెలుగు</span>. Mention your age, how long you have felt unwell, any symptoms, existing health conditions, and whether you took or want to ask about a tablet. Recording stops automatically at 1:00.
+              </p>
+            </div>
+          </li>
+
+          <li class="step-item">
+            <span class="step-index" aria-hidden="true">02</span>
+            <div>
+              <h2>Facts extracted, never invented</h2>
+              <p>
+                Your speech is transcribed and parsed strictly for what you explicitly stated — age, duration, household illness, known conditions, danger symptoms, and medicine mentions. Unstated details stay blank instead of being guessed.
+              </p>
+            </div>
+          </li>
+
+          <li class="step-item">
+            <span class="step-index" aria-hidden="true">03</span>
+            <div>
+              <h2>Age-aware &amp; deterministic safety checks</h2>
+              <p>
+                Pure-Python rules evaluate age tiers (60+ and 75+), multi-day duration, leftover pills or injections, cross-symptom combinations across 11 health domains, and multilingual red-flag phrases — without red/yellow/green alarm theater.
+              </p>
+            </div>
+          </li>
+
+          <li class="step-item">
+            <span class="step-index" aria-hidden="true">04</span>
+            <div>
+              <h2>Calm voice reply, safe relief notes &amp; clinic summary</h2>
+              <p>
+                You hear gentle guidance spoken in your chosen language, see tailored doctor questions, get safe comfort-care or avoid-medicine reminders, and can copy a plain-text care note for family or a clinic visit.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <h2 id="medicineHeading">How medicine guidance stays safe</h2>
+          <p class="lead">
+            When you ask whether a basic over-the-counter tablet is suitable, rules check urgency, age, and medical history first. AI never generates drug names or doses.
+          </p>
+        </div>
+
+        <div class="table-scroll" role="region" aria-labelledby="medicineTableCaption" tabindex="0">
+          <table class="guide-table">
+            <caption id="medicineTableCaption">Deterministic checks applied before any safe relief suggestion is displayed</caption>
+            <thead>
+              <tr>
+                <th scope="col">Situation checked</th>
+                <th scope="col">What feattle-in shows</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Routine symptoms without warning signs</th>
+                <td>Comfort-first options (such as hydration salts, warm gargles, or plain paracetamol where safe) paired with pharmacy verification notes.</td>
+              </tr>
+              <tr>
+                <th scope="row">Existing kidney, liver, ulcer, BP, or diabetes history</th>
+                <td>Automatically filters out conflicting relief notes (for example, omitting paracetamol in liver history and warning against NSAIDs with ulcers, kidney disease, or blood pressure medication).</td>
+              </tr>
+              <tr>
+                <th scope="row">Leftover pill or unverified injection mentioned</th>
+                <td>Flags self-medication risk immediately and advises stopping leftover pills until a doctor or pharmacist checks them.</td>
+              </tr>
+              <tr>
+                <th scope="row">Urgent care signs, high fever (103 F+), allergy, or pregnancy</th>
+                <td>Blocks all OTC tablet suggestions and directs you toward prompt clinic or emergency evaluation instead.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout-panel">
+          <h3>What it never does</h3>
+          <p>
+            feattle-in never diagnoses illnesses and never suggests prescription medicines — including antibiotics, antivirals, steroids, or fixed milligram doses.
+          </p>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <h2 id="domainsHeading">Eleven everyday health areas covered</h2>
+          <p class="lead">
+            Cross-symptom checks and tailored questions to ask at a clinic cover common primary-care and urgent situations across three languages:
+          </p>
+        </div>
+
+        <ul class="pill-list">
+          <li class="pill-item">Fever &amp; infections</li>
+          <li class="pill-item">Breathing &amp; cough</li>
+          <li class="pill-item">Stomach &amp; liver</li>
+          <li class="pill-item">Heart &amp; blood pressure</li>
+          <li class="pill-item">Neurological &amp; stroke signs</li>
+          <li class="pill-item">Sugar &amp; hydration</li>
+          <li class="pill-item">Urinary symptoms</li>
+          <li class="pill-item">Falls &amp; injuries</li>
+          <li class="pill-item">Skin &amp; allergies</li>
+          <li class="pill-item">Ear, nose, eye &amp; dental</li>
+          <li class="pill-item">Bites &amp; poisoning</li>
+        </ul>
+      </section>
+
+      <section class="card" aria-labelledby="faqHeading">
+        <div class="section-head">
+          <h2 id="faqHeading">Common questions</h2>
+        </div>
+
+        <div class="faq-group">
+          <details class="accordion-item">
+            <summary>Why are there no red, yellow, or green alert lights?</summary>
+            <div class="accordion-body">
+              <p>
+                Color-coded warning lights can cause needless panic or give false reassurance. Instead, feattle-in states your care timing plainly — whether rest and hydration make sense, when to book a doctor visit, or when to seek immediate care — adjusted for your age and symptoms.
+              </p>
+            </div>
+          </details>
+
+          <details class="accordion-item">
+            <summary>Why does recording stop at 1 minute?</summary>
+            <div class="accordion-body">
+              <p>
+                A 60-second window keeps voice check-ins focused on key facts — your age, what hurts, how many days it has lasted, and what tablets you already took — so transcription stays fast and dependable even on slower connections.
+              </p>
+            </div>
+          </details>
+
+          <details class="accordion-item">
+            <summary>How does it handle mental distress or crisis statements?</summary>
+            <div class="accordion-body">
+              <p>
+                If speech includes self-harm or acute distress cues in English, Hindi, or Telugu, feattle-in overrides normal symptom scoring and surfaces immediate free support lines including Tele-MANAS (14416) and emergency services (112).
+              </p>
+            </div>
+          </details>
+
+          <details class="accordion-item">
+            <summary>What happens if background noise makes speech unclear?</summary>
+            <div class="accordion-body">
+              <p>
+                When speech is too short or unclear to extract reliable health facts, the rules intentionally avoid telling you everything is fine and ask you to speak again or check with a doctor.
+              </p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="card cta-row">
+        <div>
+          <h2>Ready for a daily check-in?</h2>
+          <p class="lead">Takes under a minute in English, <span lang="hi">हिन्दी</span>, or <span lang="te">తెలుగు</span>.</p>
+        </div>
+        <a class="btn-primary-link" href="index.html">
+          <span>Open voice check-in</span>
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </a>
+      </section>
+    </main>
+
+    <footer>
+      Guidance only, pending clinician review — not a medical diagnosis
+    </footer>
+  </div>
+</body>
+</html>
