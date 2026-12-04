@@ -28,7 +28,7 @@ TTS_MODEL = os.getenv("TTS_MODEL", "bulbul:v4-flash")
 TTS_SPEAKER = os.getenv("TTS_SPEAKER", "")
 
 # ── Rules Engine Thresholds ──────────────────────────────────────────────────
-# Heuristic triage thresholds pending clinician review.
+# Thresholds are illustrative. Verify against WHO / Indian health guidance and cite the source in the UI.
 RULES_CONFIG = {
     "symptom_days_threshold": 3,     # >= this many days unwell: +2
     "symptom_days_points": 2,

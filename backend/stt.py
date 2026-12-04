@@ -169,7 +169,7 @@ async def transcribe_audio(
         short_lang = _normalize_lang_code(raw_lang)
         return {
             "transcript": transcript.strip(),
-            "language": short_lang if short_lang != "unknown" else "en",
+            "language": short_lang,
             "language_code": raw_lang or "auto",
         }
 

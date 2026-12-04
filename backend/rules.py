@@ -32,7 +32,10 @@ class RiskResult:
 
 # ─── Classifier ─────────────────────────────────────────────────────────────────
 
-# Heuristic triage thresholds pending clinician review.
+# Thresholds are illustrative. Verify against WHO / Indian health guidance and cite the source in the UI.
+RULES_THRESHOLD_NOTICE = (
+    "Thresholds are illustrative. Verify against WHO / Indian health guidance and cite the source in the UI."
+)
 
 
 def _reason_priority(reason: str) -> int:

@@ -350,3 +350,61 @@ def test_multiword_negation_in_lexicon():
     assert lexicon.scan_transcript_safety_net("सीने में दर्द बिल्कुल नहीं है")["danger_symptoms"] == []
 
 
+
+def test_indic_suffix_negation_and_positive_reassertion_in_lexicon():
+    """Telugu suffix negation suppresses danger while repeat positive symptom still triggers."""
+    assert lexicon.scan_transcript_safety_net("నాకు ఛాతీ నొప్పిగా లేదు")["danger_symptoms"] == []
+    assert "chest pain" in lexicon.scan_transcript_safety_net(
+        "I had no chest pain yesterday, now I have chest pain"
+    )["danger_symptoms"]
+    assert lexicon.scan_transcript_safety_net(
+        "Can I take paracetamol for fever?"
+    )["medicine_requested"] is True
+
+
+def test_stt_omitted_language_returns_unknown_and_honors_fallback(monkeypatch):
+    """When Sarvam STT omits language_code, transcribe_audio returns 'unknown' and API uses fallback."""
+    monkeypatch.delenv("MOCK_STT", raising=False)
+    monkeypatch.setenv("SARVAM_API_KEY", "test-key")
+    monkeypatch.setenv("MOCK_EXTRACT", "1")
+    monkeypatch.setenv("MOCK_TTS", "1")
+
+    with patch("stt._call_sarvam_stt", return_value={"transcript": "मेरी उम्र 68 साल है, तीन दिन से बुखार है।"}):
+        stt_res = asyncio.run(stt.transcribe_audio(b"RIFF0000", filename="hi.wav"))
+    assert stt_res["language"] == "unknown"
+
+    with patch("main.transcribe_audio", new=AsyncMock(return_value=stt_res)):
+        client = TestClient(main.app)
+        resp = client.post(
+            "/api/checkin",
+            files={"audio": ("hi.wav", b"RIFF0000", "audio/wav")},
+            data={"language": "hi"},
+        )
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body["language"] == "hi"
+    assert any("\u0900" <= ch <= "\u097F" for ch in body["elder_text"])
+
+
+def test_extraction_failure_with_safety_net_never_returns_green(monkeypatch):
+    """If extraction LLM fails even when safety net matches mild symptoms, never classify GREEN."""
+    monkeypatch.setenv("MOCK_TTS", "1")
+
+    with patch("main.transcribe_audio", new=AsyncMock(return_value={
+        "transcript": "I have mild fever since yesterday",
+        "language": "en",
+    })), patch("main.extract_health_data_with_status", new=AsyncMock(return_value=(
+        dict(extract.SAFE_DEFAULTS),
+        False,
+        "Extraction timed out",
+    ))):
+        client = TestClient(main.app)
+        resp = client.post(
+            "/api/checkin",
+            files={"audio": ("fail.wav", b"RIFF0000", "audio/wav")},
+            data={"language": "en"},
+        )
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body["risk"]["level"] == "YELLOW"
+    assert "fever_vector" in body["risk"]["categories"]

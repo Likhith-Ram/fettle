@@ -227,6 +227,15 @@ MEDICINE_REQUEST_PHRASES: tuple[str, ...] = (
     "tablet for",
     "medicine for",
     "pill for",
+    "can i take paracetamol",
+    "can i take crocin",
+    "can i take dolo",
+    "suggest me a tablet",
+    "suggest me medicine",
+    "recommend me a tablet",
+    "which tablets",
+    "what tablets",
+    "take any tablet",
     "non-antiviral",
     # Hindi
     "कौन सी गोली",
@@ -298,17 +307,54 @@ KNOWN_CONDITION_MAP: list[tuple[str, str]] = [
 ]
 
 
+def _occurrence_negated(norm: str, start: int, end: int, phrase: str) -> bool:
+    """Return True if the single match *norm[start:end]* is negated within its clause."""
+    # Look back to the most recent sentence/clause separator (keep ',' if followed by 'nor').
+    prefix_raw = norm[max(0, start - 64) : start]
+    for sep in (".", ";", "!", "?", "।", "\u0964"):
+        if sep in prefix_raw:
+            prefix_raw = prefix_raw.rsplit(sep, 1)[-1]
+    if "," in prefix_raw:
+        after_comma = prefix_raw.rsplit(",", 1)[-1]
+        if not re.match(r"\s*nor\b", after_comma):
+            prefix_raw = after_comma
+
+    suffix_raw = norm[end : min(len(norm), end + 48)]
+    for sep in (".", ",", ";", "!", "?", "।", "\u0964"):
+        if sep in suffix_raw:
+            suffix_raw = suffix_raw.split(sep, 1)[0]
+
+    escaped = re.escape(phrase.lower())
+    clause_en = f"{prefix_raw}{norm[start:end]}"
+    en_neg = re.search(
+        rf"(?:no|not|neither|nor|without|never|don't have|do not have|denied|denies)\s+(?:\w+\s+){{0,2}}{escaped}$",
+        clause_en,
+    )
+    clause_indic = f"{norm[start:end]}{suffix_raw}"
+    hi_neg = re.search(
+        rf"^{escaped}\S*(?:\s+\S+){{0,2}}\s*(?:नहीं|ना|न)(?=\s|$)",
+        clause_indic,
+    )
+    te_neg = re.search(
+        rf"^{escaped}\S*(?:\s+\S+){{0,2}}\s*(?:లేదు|కాదు)(?=\s|$)",
+        clause_indic,
+    )
+    return bool(en_neg or hi_neg or te_neg)
+
+
 def is_negated(text: str, phrase: str) -> bool:
-    """Return True if *phrase* appears in a negated clause in *text*."""
+    """Return True only if *phrase* occurs in *text* and every occurrence is negated."""
     norm = text.lower().replace("\u2019", "'").replace("\u2018", "'")
     escaped = re.escape(phrase.lower())
-    en_neg = re.search(
-        rf"(?:no|not|neither|nor|without|never|don't have|do not have|denied|denies)\s+(?:\w+\s+){{0,2}}{escaped}",
-        norm,
+    pattern = (
+        rf"(?<!\w){escaped}(?!\w)"
+        if phrase.isascii()
+        else rf"(?<!\w){escaped}"
     )
-    hi_neg = re.search(rf"{escaped}(?:\s+\S+){{0,2}}\s*(?:नहीं|ना|न)(?=\s|$|[.,!?।\u0964])", norm)
-    te_neg = re.search(rf"{escaped}(?:\s+\S+){{0,2}}\s*(?:లేదు|కాదు)(?=\s|$|[.,!?।\u0964])", norm)
-    return bool(en_neg or hi_neg or te_neg)
+    matches = list(re.finditer(pattern, norm))
+    if not matches:
+        return False
+    return all(_occurrence_negated(norm, m.start(), m.end(), phrase) for m in matches)
 
 
 def _phrase_in_text(phrase: str, norm_text: str) -> bool:

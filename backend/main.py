@@ -25,6 +25,7 @@ from config import (
     FAMILY_LANGUAGE,
     MAX_AUDIO_BYTES,
     RATE_LIMIT_RPM,
+    SUPPORTED_LANGUAGES,
     env_flag,
     normalize_language,
 )
@@ -136,6 +137,7 @@ async def _build_response_from_extracted(
     extracted: dict,
     skip_tts: bool = False,
     elevate_unknown_general: bool = False,
+    force_min_yellow: bool = False,
     family_language: str | None = None,
     demo_mode: bool = False,
 ) -> CheckinResponse:
@@ -150,13 +152,18 @@ async def _build_response_from_extracted(
     is_emergency = bool(getattr(risk, "emergency", False))
     reasons = list(risk.reasons)
 
-    # For live unrecognized complaints that matched zero known categories or scoring rules,
-    # never default to a reassuring GREEN — advise a doctor check-in (YELLOW).
+    # For live unrecognized complaints or failed LLM extraction, never default
+    # to a reassuring GREEN — advise a doctor check-in (YELLOW).
     unclear = False
     if elevate_unknown_general and categories == ["general"] and level == "GREEN":
         level = "YELLOW"
         reasons.append(
             "Symptoms did not match known checklist domains — check with a doctor to be safe"
+        )
+    elif force_min_yellow and level == "GREEN":
+        level = "YELLOW"
+        reasons.append(
+            "Incomplete symptom details extracted — check with a doctor to be safe"
         )
 
     tier = "emergency" if is_emergency else level.lower()
@@ -529,9 +536,14 @@ async def checkin(request: Request):
         stt_result = await transcribe_audio(audio_bytes, filename=filename)
         transcript = (stt_result.get("transcript") or "").strip()
         stt_lang = stt_result.get("language")
+        stt_short = (
+            str(stt_lang).strip().lower().replace("_", "-").split("-", 1)[0]
+            if stt_lang
+            else ""
+        )
         response_lang = (
-            normalize_language(stt_lang)
-            if stt_lang and stt_lang not in ("unknown", "auto")
+            stt_short
+            if stt_short in SUPPORTED_LANGUAGES
             else fallback_lang
         )
 
@@ -581,6 +593,7 @@ async def checkin(request: Request):
             extracted=extracted,
             skip_tts=demo_mode,
             elevate_unknown_general=True,
+            force_min_yellow=not ok,
             family_language=family_language,
             demo_mode=demo_mode,
         )

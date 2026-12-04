@@ -20,7 +20,7 @@ Calm, multilingual voice-first self-health check-in and age-aware daily guidance
 ## Repository Structure
 
 ```
-Health-checkin/
+fettle/
 ├── backend/
 │   ├── knowledge/
 │   │   ├── custom_alerts.json       # Custom warning phrases & clinician overrides
@@ -47,15 +47,18 @@ Health-checkin/
 │   └── Dockerfile
 ├── frontend/
 │   ├── app.js                       # Recorder (60s cap), API client, localized rendering & clipboard copy
-│   ├── index.html                   # Semantic accessible shell
+│   ├── how-it-works.html            # Architecture, OTC safety & 11-domain overview page
+│   ├── index.html                   # Semantic accessible check-in shell
 │   ├── nginx.conf                   # Production reverse proxy (/api/ -> backend:8000)
 │   ├── styles.css                   # Warm Paper / Deep Forest Sage palette & layout styles
 │   └── Dockerfile
 ├── demo_audio/                      # Sample EN/HI/TE audio recordings
 ├── docker-compose.yml
+├── .vercelignore
 ├── .env.example
 ├── HANDOFF.md
-└── README.md
+├── README.md
+└── vercel.json
 ```
 
 ## Quick Start
@@ -74,8 +77,8 @@ docker compose up --build
 ### 2. Local Development & Tests
 
 ```bash
-# Backend tests (no external API calls needed)
-cd Health-checkin/backend
+# Backend tests (no external API calls needed; run from repo root)
+cd backend
 pip install -r requirements.txt
 pytest tests -v
 
@@ -92,6 +95,24 @@ python -m http.server 5173 --bind 127.0.0.1 --directory ../frontend
 - `GET /api/categories` — Supported health domains
 - `GET /api/scenarios` — Built-in sample scenarios
 - `POST /api/checkin` — Accepts multipart audio upload (`.wav`/`.webm`/`.ogg`/`.mp3`, max 10 MB) or JSON `{"scenario_id": "...", "language": "en|hi|te"}`; returns transcript, extracted clinical JSON, guidance, medicine guidance, doctor questions, shareable summary, and optional base64 WAV audio.
+
+## Hackathon Demo Script
+
+Run offline cached demos with `DEMO_MODE=1` in `.env` (zero Sarvam API calls) or speak any sample utterance live into the microphone button (`en`, `hi`, `te`):
+
+1. **Routine check-in (English, score 1 -> mild guidance):**
+   > *"I am 65 years old. I have had mild fever since this morning and have not taken any medicine."* (`demo_audio/English.wav`)
+2. **Moderate multi-day check-in (Hindi, score 3 -> doctor visit recommended):**
+   > *"मेरी उम्र 68 साल है। मुझे तीन दिन से बुखार और खांसी है।"* (`demo_audio/Hindi.wav`)
+3. **Self-medication / urgent check-in (Telugu, score 6 -> same-day visit + avoid leftover tablet):**
+   > *"నా వయసు ఎనభై సంవత్సరాలు. నాలుగు రోజుల నుండి జ్వరం ఉంది. ఇంట్లో ఉన్న పాత మాత్ర వేసుకున్నాను."* (`demo_audio/Telugu.wav`)
+4. **Safe OTC query (any language):**
+   > *"I am 35 years old with mild fever, which tablet should I take?"* -> Suggests checking plain paracetamol with fluids; automatically blocks OTC tablets if chest pain, leftover pills, `103 F+` fever, allergy, or pregnancy are present.
+
+```bash
+# Quick offline API demo check using included demo_audio recordings (requires DEMO_MODE=1)
+curl -X POST http://localhost:8000/api/checkin -F "audio=@demo_audio/Telugu.wav"
+```
 
 ---
 

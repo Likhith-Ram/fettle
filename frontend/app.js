@@ -14,6 +14,8 @@ let recordingStream = null;
 let recordTimerId = null;
 let autoStopTimerId = null;
 let recordSeconds = 0;
+let isStartingRecording = false;
+let isSubmitting = false;
 
 const MAX_RECORD_SECONDS = 60;
 const LANG_BCP47 = { en: 'en-IN', hi: 'hi-IN', te: 'te-IN' };
@@ -158,6 +160,8 @@ function careLabelForRisk(risk) {
 }
 
 async function doCheckin(formData) {
+  isSubmitting = true;
+  micBtn.disabled = true;
   document.body.classList.add('loading');
   setStatus('');
   try {
@@ -184,6 +188,8 @@ async function doCheckin(formData) {
     setStatus('Could not reach the backend service. Please check if it is running.');
     console.error(e);
   } finally {
+    isSubmitting = false;
+    micBtn.disabled = false;
     document.body.classList.remove('loading');
   }
 }
@@ -347,11 +353,14 @@ function stopRecording() {
 }
 
 async function startRecording() {
+  if (isStartingRecording || isSubmitting) return;
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
     setStatus('Voice recording is not supported in this browser. Please try Chrome, Edge, or Safari.');
     return;
   }
 
+  isStartingRecording = true;
+  micBtn.disabled = true;
   stopAudioPlayback();
   setStatus('');
 
@@ -385,6 +394,7 @@ async function startRecording() {
     });
 
     mediaRecorder.start();
+    micBtn.disabled = false;
     recordSeconds = 0;
     micBtn.classList.add('recording');
     micBtn.setAttribute('aria-pressed', 'true');
@@ -409,10 +419,14 @@ async function startRecording() {
     cleanupRecordingUI();
     console.error('Mic error:', err);
     setStatus('Microphone permission was not granted. Please allow microphone access to record.');
+  } finally {
+    isStartingRecording = false;
+    if (!isSubmitting) micBtn.disabled = false;
   }
 }
 
 micBtn.addEventListener('click', () => {
+  if (isStartingRecording || isSubmitting) return;
   if (mediaRecorder && mediaRecorder.state === 'recording') {
     stopRecording();
   } else {

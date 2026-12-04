@@ -2,10 +2,17 @@
 .env.*
 !.env.example
 .git
+.gitignore
 .venv
 __pycache__
 *.pyc
 .pytest_cache
 backend/tests
 demo_audio
+docker-compose.yml
+backend/Dockerfile
+frontend/Dockerfile
+frontend/nginx.conf
+HANDOFF.md
+README.md
 *.log
